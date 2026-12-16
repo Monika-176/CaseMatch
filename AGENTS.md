@@ -4,4 +4,4 @@ All UI changes, new pages and components must follow [the Judicial Navy & Gold d
 
 Check keyboard access, responsive layouts and both themes. Preserve the existing routes, authorization checks, API contracts, model behavior and synthetic-prototype disclosures when changing presentation.
 
-Commit each completed project change using the owner's configured Git identity.
+Commit each completed CaseMatch change using Monika's configured Git identity and push the commit to `main` in `Monika-176/CaseMatch`.
