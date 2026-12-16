@@ -1,0 +1,247 @@
+sample_id,description,category,subcategory,template_group,source
+C0001,The filing concerns property dispute. Registry received pleadings and supporting records.,CIVIL,property dispute,0,SYNTHETIC_TEMPLATE
+C0002,A dispute involving property dispute was submitted for judicial consideration.,CIVIL,property dispute,1,SYNTHETIC_TEMPLATE
+C0003,The registered matter relates to property dispute; supporting documents were provided.,CIVIL,property dispute,2,SYNTHETIC_TEMPLATE
+C0004,The applicant seeks relief in connection with property dispute.,CIVIL,property dispute,3,SYNTHETIC_TEMPLATE
+C0005,The case summary describes property dispute and requests appropriate orders.,CIVIL,property dispute,4,SYNTHETIC_TEMPLATE
+C0006,Proceedings arise from allegations or claims concerning property dispute.,CIVIL,property dispute,5,SYNTHETIC_TEMPLATE
+C0007,The filing concerns money recovery. Registry received pleadings and supporting records.,CIVIL,money recovery,0,SYNTHETIC_TEMPLATE
+C0008,A dispute involving money recovery was submitted for judicial consideration.,CIVIL,money recovery,1,SYNTHETIC_TEMPLATE
+C0009,The registered matter relates to money recovery; supporting documents were provided.,CIVIL,money recovery,2,SYNTHETIC_TEMPLATE
+C0010,The applicant seeks relief in connection with money recovery.,CIVIL,money recovery,3,SYNTHETIC_TEMPLATE
+C0011,The case summary describes money recovery and requests appropriate orders.,CIVIL,money recovery,4,SYNTHETIC_TEMPLATE
+C0012,Proceedings arise from allegations or claims concerning money recovery.,CIVIL,money recovery,5,SYNTHETIC_TEMPLATE
+C0013,The filing concerns contract dispute. Registry received pleadings and supporting records.,CIVIL,contract dispute,0,SYNTHETIC_TEMPLATE
+C0014,A dispute involving contract dispute was submitted for judicial consideration.,CIVIL,contract dispute,1,SYNTHETIC_TEMPLATE
+C0015,The registered matter relates to contract dispute; supporting documents were provided.,CIVIL,contract dispute,2,SYNTHETIC_TEMPLATE
+C0016,The applicant seeks relief in connection with contract dispute.,CIVIL,contract dispute,3,SYNTHETIC_TEMPLATE
+C0017,The case summary describes contract dispute and requests appropriate orders.,CIVIL,contract dispute,4,SYNTHETIC_TEMPLATE
+C0018,Proceedings arise from allegations or claims concerning contract dispute.,CIVIL,contract dispute,5,SYNTHETIC_TEMPLATE
+C0019,The filing concerns injunction. Registry received pleadings and supporting records.,CIVIL,injunction,0,SYNTHETIC_TEMPLATE
+C0020,A dispute involving injunction was submitted for judicial consideration.,CIVIL,injunction,1,SYNTHETIC_TEMPLATE
+C0021,The registered matter relates to injunction; supporting documents were provided.,CIVIL,injunction,2,SYNTHETIC_TEMPLATE
+C0022,The applicant seeks relief in connection with injunction.,CIVIL,injunction,3,SYNTHETIC_TEMPLATE
+C0023,The case summary describes injunction and requests appropriate orders.,CIVIL,injunction,4,SYNTHETIC_TEMPLATE
+C0024,Proceedings arise from allegations or claims concerning injunction.,CIVIL,injunction,5,SYNTHETIC_TEMPLATE
+C0025,The filing concerns partition. Registry received pleadings and supporting records.,CIVIL,partition,0,SYNTHETIC_TEMPLATE
+C0026,A dispute involving partition was submitted for judicial consideration.,CIVIL,partition,1,SYNTHETIC_TEMPLATE
+C0027,The registered matter relates to partition; supporting documents were provided.,CIVIL,partition,2,SYNTHETIC_TEMPLATE
+C0028,The applicant seeks relief in connection with partition.,CIVIL,partition,3,SYNTHETIC_TEMPLATE
+C0029,The case summary describes partition and requests appropriate orders.,CIVIL,partition,4,SYNTHETIC_TEMPLATE
+C0030,Proceedings arise from allegations or claims concerning partition.,CIVIL,partition,5,SYNTHETIC_TEMPLATE
+C0031,The filing concerns specific performance. Registry received pleadings and supporting records.,CIVIL,specific performance,0,SYNTHETIC_TEMPLATE
+C0032,A dispute involving specific performance was submitted for judicial consideration.,CIVIL,specific performance,1,SYNTHETIC_TEMPLATE
+C0033,The registered matter relates to specific performance; supporting documents were provided.,CIVIL,specific performance,2,SYNTHETIC_TEMPLATE
+C0034,The applicant seeks relief in connection with specific performance.,CIVIL,specific performance,3,SYNTHETIC_TEMPLATE
+C0035,The case summary describes specific performance and requests appropriate orders.,CIVIL,specific performance,4,SYNTHETIC_TEMPLATE
+C0036,Proceedings arise from allegations or claims concerning specific performance.,CIVIL,specific performance,5,SYNTHETIC_TEMPLATE
+C0037,The filing concerns theft. Registry received pleadings and supporting records.,CRIMINAL,theft,0,SYNTHETIC_TEMPLATE
+C0038,A dispute involving theft was submitted for judicial consideration.,CRIMINAL,theft,1,SYNTHETIC_TEMPLATE
+C0039,The registered matter relates to theft; supporting documents were provided.,CRIMINAL,theft,2,SYNTHETIC_TEMPLATE
+C0040,The applicant seeks relief in connection with theft.,CRIMINAL,theft,3,SYNTHETIC_TEMPLATE
+C0041,The case summary describes theft and requests appropriate orders.,CRIMINAL,theft,4,SYNTHETIC_TEMPLATE
+C0042,Proceedings arise from allegations or claims concerning theft.,CRIMINAL,theft,5,SYNTHETIC_TEMPLATE
+C0043,The filing concerns assault. Registry received pleadings and supporting records.,CRIMINAL,assault,0,SYNTHETIC_TEMPLATE
+C0044,A dispute involving assault was submitted for judicial consideration.,CRIMINAL,assault,1,SYNTHETIC_TEMPLATE
+C0045,The registered matter relates to assault; supporting documents were provided.,CRIMINAL,assault,2,SYNTHETIC_TEMPLATE
+C0046,The applicant seeks relief in connection with assault.,CRIMINAL,assault,3,SYNTHETIC_TEMPLATE
+C0047,The case summary describes assault and requests appropriate orders.,CRIMINAL,assault,4,SYNTHETIC_TEMPLATE
+C0048,Proceedings arise from allegations or claims concerning assault.,CRIMINAL,assault,5,SYNTHETIC_TEMPLATE
+C0049,The filing concerns cheating. Registry received pleadings and supporting records.,CRIMINAL,cheating,0,SYNTHETIC_TEMPLATE
+C0050,A dispute involving cheating was submitted for judicial consideration.,CRIMINAL,cheating,1,SYNTHETIC_TEMPLATE
+C0051,The registered matter relates to cheating; supporting documents were provided.,CRIMINAL,cheating,2,SYNTHETIC_TEMPLATE
+C0052,The applicant seeks relief in connection with cheating.,CRIMINAL,cheating,3,SYNTHETIC_TEMPLATE
+C0053,The case summary describes cheating and requests appropriate orders.,CRIMINAL,cheating,4,SYNTHETIC_TEMPLATE
+C0054,Proceedings arise from allegations or claims concerning cheating.,CRIMINAL,cheating,5,SYNTHETIC_TEMPLATE
+C0055,The filing concerns forgery. Registry received pleadings and supporting records.,CRIMINAL,forgery,0,SYNTHETIC_TEMPLATE
+C0056,A dispute involving forgery was submitted for judicial consideration.,CRIMINAL,forgery,1,SYNTHETIC_TEMPLATE
+C0057,The registered matter relates to forgery; supporting documents were provided.,CRIMINAL,forgery,2,SYNTHETIC_TEMPLATE
+C0058,The applicant seeks relief in connection with forgery.,CRIMINAL,forgery,3,SYNTHETIC_TEMPLATE
+C0059,The case summary describes forgery and requests appropriate orders.,CRIMINAL,forgery,4,SYNTHETIC_TEMPLATE
+C0060,Proceedings arise from allegations or claims concerning forgery.,CRIMINAL,forgery,5,SYNTHETIC_TEMPLATE
+C0061,The filing concerns criminal intimidation. Registry received pleadings and supporting records.,CRIMINAL,criminal intimidation,0,SYNTHETIC_TEMPLATE
+C0062,A dispute involving criminal intimidation was submitted for judicial consideration.,CRIMINAL,criminal intimidation,1,SYNTHETIC_TEMPLATE
+C0063,The registered matter relates to criminal intimidation; supporting documents were provided.,CRIMINAL,criminal intimidation,2,SYNTHETIC_TEMPLATE
+C0064,The applicant seeks relief in connection with criminal intimidation.,CRIMINAL,criminal intimidation,3,SYNTHETIC_TEMPLATE
+C0065,The case summary describes criminal intimidation and requests appropriate orders.,CRIMINAL,criminal intimidation,4,SYNTHETIC_TEMPLATE
+C0066,Proceedings arise from allegations or claims concerning criminal intimidation.,CRIMINAL,criminal intimidation,5,SYNTHETIC_TEMPLATE
+C0067,The filing concerns mischief. Registry received pleadings and supporting records.,CRIMINAL,mischief,0,SYNTHETIC_TEMPLATE
+C0068,A dispute involving mischief was submitted for judicial consideration.,CRIMINAL,mischief,1,SYNTHETIC_TEMPLATE
+C0069,The registered matter relates to mischief; supporting documents were provided.,CRIMINAL,mischief,2,SYNTHETIC_TEMPLATE
+C0070,The applicant seeks relief in connection with mischief.,CRIMINAL,mischief,3,SYNTHETIC_TEMPLATE
+C0071,The case summary describes mischief and requests appropriate orders.,CRIMINAL,mischief,4,SYNTHETIC_TEMPLATE
+C0072,Proceedings arise from allegations or claims concerning mischief.,CRIMINAL,mischief,5,SYNTHETIC_TEMPLATE
+C0073,The filing concerns murder. Registry received pleadings and supporting records.,SESSIONS,murder,0,SYNTHETIC_TEMPLATE
+C0074,A dispute involving murder was submitted for judicial consideration.,SESSIONS,murder,1,SYNTHETIC_TEMPLATE
+C0075,The registered matter relates to murder; supporting documents were provided.,SESSIONS,murder,2,SYNTHETIC_TEMPLATE
+C0076,The applicant seeks relief in connection with murder.,SESSIONS,murder,3,SYNTHETIC_TEMPLATE
+C0077,The case summary describes murder and requests appropriate orders.,SESSIONS,murder,4,SYNTHETIC_TEMPLATE
+C0078,Proceedings arise from allegations or claims concerning murder.,SESSIONS,murder,5,SYNTHETIC_TEMPLATE
+C0079,The filing concerns robbery. Registry received pleadings and supporting records.,SESSIONS,robbery,0,SYNTHETIC_TEMPLATE
+C0080,A dispute involving robbery was submitted for judicial consideration.,SESSIONS,robbery,1,SYNTHETIC_TEMPLATE
+C0081,The registered matter relates to robbery; supporting documents were provided.,SESSIONS,robbery,2,SYNTHETIC_TEMPLATE
+C0082,The applicant seeks relief in connection with robbery.,SESSIONS,robbery,3,SYNTHETIC_TEMPLATE
+C0083,The case summary describes robbery and requests appropriate orders.,SESSIONS,robbery,4,SYNTHETIC_TEMPLATE
+C0084,Proceedings arise from allegations or claims concerning robbery.,SESSIONS,robbery,5,SYNTHETIC_TEMPLATE
+C0085,The filing concerns attempt to murder. Registry received pleadings and supporting records.,SESSIONS,attempt to murder,0,SYNTHETIC_TEMPLATE
+C0086,A dispute involving attempt to murder was submitted for judicial consideration.,SESSIONS,attempt to murder,1,SYNTHETIC_TEMPLATE
+C0087,The registered matter relates to attempt to murder; supporting documents were provided.,SESSIONS,attempt to murder,2,SYNTHETIC_TEMPLATE
+C0088,The applicant seeks relief in connection with attempt to murder.,SESSIONS,attempt to murder,3,SYNTHETIC_TEMPLATE
+C0089,The case summary describes attempt to murder and requests appropriate orders.,SESSIONS,attempt to murder,4,SYNTHETIC_TEMPLATE
+C0090,Proceedings arise from allegations or claims concerning attempt to murder.,SESSIONS,attempt to murder,5,SYNTHETIC_TEMPLATE
+C0091,The filing concerns serious assault. Registry received pleadings and supporting records.,SESSIONS,serious assault,0,SYNTHETIC_TEMPLATE
+C0092,A dispute involving serious assault was submitted for judicial consideration.,SESSIONS,serious assault,1,SYNTHETIC_TEMPLATE
+C0093,The registered matter relates to serious assault; supporting documents were provided.,SESSIONS,serious assault,2,SYNTHETIC_TEMPLATE
+C0094,The applicant seeks relief in connection with serious assault.,SESSIONS,serious assault,3,SYNTHETIC_TEMPLATE
+C0095,The case summary describes serious assault and requests appropriate orders.,SESSIONS,serious assault,4,SYNTHETIC_TEMPLATE
+C0096,Proceedings arise from allegations or claims concerning serious assault.,SESSIONS,serious assault,5,SYNTHETIC_TEMPLATE
+C0097,The filing concerns divorce. Registry received pleadings and supporting records.,FAMILY,divorce,0,SYNTHETIC_TEMPLATE
+C0098,A dispute involving divorce was submitted for judicial consideration.,FAMILY,divorce,1,SYNTHETIC_TEMPLATE
+C0099,The registered matter relates to divorce; supporting documents were provided.,FAMILY,divorce,2,SYNTHETIC_TEMPLATE
+C0100,The applicant seeks relief in connection with divorce.,FAMILY,divorce,3,SYNTHETIC_TEMPLATE
+C0101,The case summary describes divorce and requests appropriate orders.,FAMILY,divorce,4,SYNTHETIC_TEMPLATE
+C0102,Proceedings arise from allegations or claims concerning divorce.,FAMILY,divorce,5,SYNTHETIC_TEMPLATE
+C0103,The filing concerns maintenance. Registry received pleadings and supporting records.,FAMILY,maintenance,0,SYNTHETIC_TEMPLATE
+C0104,A dispute involving maintenance was submitted for judicial consideration.,FAMILY,maintenance,1,SYNTHETIC_TEMPLATE
+C0105,The registered matter relates to maintenance; supporting documents were provided.,FAMILY,maintenance,2,SYNTHETIC_TEMPLATE
+C0106,The applicant seeks relief in connection with maintenance.,FAMILY,maintenance,3,SYNTHETIC_TEMPLATE
+C0107,The case summary describes maintenance and requests appropriate orders.,FAMILY,maintenance,4,SYNTHETIC_TEMPLATE
+C0108,Proceedings arise from allegations or claims concerning maintenance.,FAMILY,maintenance,5,SYNTHETIC_TEMPLATE
+C0109,The filing concerns child custody. Registry received pleadings and supporting records.,FAMILY,child custody,0,SYNTHETIC_TEMPLATE
+C0110,A dispute involving child custody was submitted for judicial consideration.,FAMILY,child custody,1,SYNTHETIC_TEMPLATE
+C0111,The registered matter relates to child custody; supporting documents were provided.,FAMILY,child custody,2,SYNTHETIC_TEMPLATE
+C0112,The applicant seeks relief in connection with child custody.,FAMILY,child custody,3,SYNTHETIC_TEMPLATE
+C0113,The case summary describes child custody and requests appropriate orders.,FAMILY,child custody,4,SYNTHETIC_TEMPLATE
+C0114,Proceedings arise from allegations or claims concerning child custody.,FAMILY,child custody,5,SYNTHETIC_TEMPLATE
+C0115,The filing concerns restitution of conjugal rights. Registry received pleadings and supporting records.,FAMILY,restitution of conjugal rights,0,SYNTHETIC_TEMPLATE
+C0116,A dispute involving restitution of conjugal rights was submitted for judicial consideration.,FAMILY,restitution of conjugal rights,1,SYNTHETIC_TEMPLATE
+C0117,The registered matter relates to restitution of conjugal rights; supporting documents were provided.,FAMILY,restitution of conjugal rights,2,SYNTHETIC_TEMPLATE
+C0118,The applicant seeks relief in connection with restitution of conjugal rights.,FAMILY,restitution of conjugal rights,3,SYNTHETIC_TEMPLATE
+C0119,The case summary describes restitution of conjugal rights and requests appropriate orders.,FAMILY,restitution of conjugal rights,4,SYNTHETIC_TEMPLATE
+C0120,Proceedings arise from allegations or claims concerning restitution of conjugal rights.,FAMILY,restitution of conjugal rights,5,SYNTHETIC_TEMPLATE
+C0121,The filing concerns judicial separation. Registry received pleadings and supporting records.,FAMILY,judicial separation,0,SYNTHETIC_TEMPLATE
+C0122,A dispute involving judicial separation was submitted for judicial consideration.,FAMILY,judicial separation,1,SYNTHETIC_TEMPLATE
+C0123,The registered matter relates to judicial separation; supporting documents were provided.,FAMILY,judicial separation,2,SYNTHETIC_TEMPLATE
+C0124,The applicant seeks relief in connection with judicial separation.,FAMILY,judicial separation,3,SYNTHETIC_TEMPLATE
+C0125,The case summary describes judicial separation and requests appropriate orders.,FAMILY,judicial separation,4,SYNTHETIC_TEMPLATE
+C0126,Proceedings arise from allegations or claims concerning judicial separation.,FAMILY,judicial separation,5,SYNTHETIC_TEMPLATE
+C0127,The filing concerns civil decree appeal. Registry received pleadings and supporting records.,CIVIL_APPEAL,civil decree appeal,0,SYNTHETIC_TEMPLATE
+C0128,A dispute involving civil decree appeal was submitted for judicial consideration.,CIVIL_APPEAL,civil decree appeal,1,SYNTHETIC_TEMPLATE
+C0129,The registered matter relates to civil decree appeal; supporting documents were provided.,CIVIL_APPEAL,civil decree appeal,2,SYNTHETIC_TEMPLATE
+C0130,The applicant seeks relief in connection with civil decree appeal.,CIVIL_APPEAL,civil decree appeal,3,SYNTHETIC_TEMPLATE
+C0131,The case summary describes civil decree appeal and requests appropriate orders.,CIVIL_APPEAL,civil decree appeal,4,SYNTHETIC_TEMPLATE
+C0132,Proceedings arise from allegations or claims concerning civil decree appeal.,CIVIL_APPEAL,civil decree appeal,5,SYNTHETIC_TEMPLATE
+C0133,The filing concerns civil order appeal. Registry received pleadings and supporting records.,CIVIL_APPEAL,civil order appeal,0,SYNTHETIC_TEMPLATE
+C0134,A dispute involving civil order appeal was submitted for judicial consideration.,CIVIL_APPEAL,civil order appeal,1,SYNTHETIC_TEMPLATE
+C0135,The registered matter relates to civil order appeal; supporting documents were provided.,CIVIL_APPEAL,civil order appeal,2,SYNTHETIC_TEMPLATE
+C0136,The applicant seeks relief in connection with civil order appeal.,CIVIL_APPEAL,civil order appeal,3,SYNTHETIC_TEMPLATE
+C0137,The case summary describes civil order appeal and requests appropriate orders.,CIVIL_APPEAL,civil order appeal,4,SYNTHETIC_TEMPLATE
+C0138,Proceedings arise from allegations or claims concerning civil order appeal.,CIVIL_APPEAL,civil order appeal,5,SYNTHETIC_TEMPLATE
+C0139,The filing concerns magistrate conviction appeal. Registry received pleadings and supporting records.,CRIMINAL_APPEAL,magistrate conviction appeal,0,SYNTHETIC_TEMPLATE
+C0140,A dispute involving magistrate conviction appeal was submitted for judicial consideration.,CRIMINAL_APPEAL,magistrate conviction appeal,1,SYNTHETIC_TEMPLATE
+C0141,The registered matter relates to magistrate conviction appeal; supporting documents were provided.,CRIMINAL_APPEAL,magistrate conviction appeal,2,SYNTHETIC_TEMPLATE
+C0142,The applicant seeks relief in connection with magistrate conviction appeal.,CRIMINAL_APPEAL,magistrate conviction appeal,3,SYNTHETIC_TEMPLATE
+C0143,The case summary describes magistrate conviction appeal and requests appropriate orders.,CRIMINAL_APPEAL,magistrate conviction appeal,4,SYNTHETIC_TEMPLATE
+C0144,Proceedings arise from allegations or claims concerning magistrate conviction appeal.,CRIMINAL_APPEAL,magistrate conviction appeal,5,SYNTHETIC_TEMPLATE
+C0145,The filing concerns criminal sentence appeal. Registry received pleadings and supporting records.,CRIMINAL_APPEAL,criminal sentence appeal,0,SYNTHETIC_TEMPLATE
+C0146,A dispute involving criminal sentence appeal was submitted for judicial consideration.,CRIMINAL_APPEAL,criminal sentence appeal,1,SYNTHETIC_TEMPLATE
+C0147,The registered matter relates to criminal sentence appeal; supporting documents were provided.,CRIMINAL_APPEAL,criminal sentence appeal,2,SYNTHETIC_TEMPLATE
+C0148,The applicant seeks relief in connection with criminal sentence appeal.,CRIMINAL_APPEAL,criminal sentence appeal,3,SYNTHETIC_TEMPLATE
+C0149,The case summary describes criminal sentence appeal and requests appropriate orders.,CRIMINAL_APPEAL,criminal sentence appeal,4,SYNTHETIC_TEMPLATE
+C0150,Proceedings arise from allegations or claims concerning criminal sentence appeal.,CRIMINAL_APPEAL,criminal sentence appeal,5,SYNTHETIC_TEMPLATE
+C0151,The filing concerns commercial contract. Registry received pleadings and supporting records.,COMMERCIAL,commercial contract,0,SYNTHETIC_TEMPLATE
+C0152,A dispute involving commercial contract was submitted for judicial consideration.,COMMERCIAL,commercial contract,1,SYNTHETIC_TEMPLATE
+C0153,The registered matter relates to commercial contract; supporting documents were provided.,COMMERCIAL,commercial contract,2,SYNTHETIC_TEMPLATE
+C0154,The applicant seeks relief in connection with commercial contract.,COMMERCIAL,commercial contract,3,SYNTHETIC_TEMPLATE
+C0155,The case summary describes commercial contract and requests appropriate orders.,COMMERCIAL,commercial contract,4,SYNTHETIC_TEMPLATE
+C0156,Proceedings arise from allegations or claims concerning commercial contract.,COMMERCIAL,commercial contract,5,SYNTHETIC_TEMPLATE
+C0157,The filing concerns partnership dispute. Registry received pleadings and supporting records.,COMMERCIAL,partnership dispute,0,SYNTHETIC_TEMPLATE
+C0158,A dispute involving partnership dispute was submitted for judicial consideration.,COMMERCIAL,partnership dispute,1,SYNTHETIC_TEMPLATE
+C0159,The registered matter relates to partnership dispute; supporting documents were provided.,COMMERCIAL,partnership dispute,2,SYNTHETIC_TEMPLATE
+C0160,The applicant seeks relief in connection with partnership dispute.,COMMERCIAL,partnership dispute,3,SYNTHETIC_TEMPLATE
+C0161,The case summary describes partnership dispute and requests appropriate orders.,COMMERCIAL,partnership dispute,4,SYNTHETIC_TEMPLATE
+C0162,Proceedings arise from allegations or claims concerning partnership dispute.,COMMERCIAL,partnership dispute,5,SYNTHETIC_TEMPLATE
+C0163,The filing concerns wage dispute. Registry received pleadings and supporting records.,LABOUR,wage dispute,0,SYNTHETIC_TEMPLATE
+C0164,A dispute involving wage dispute was submitted for judicial consideration.,LABOUR,wage dispute,1,SYNTHETIC_TEMPLATE
+C0165,The registered matter relates to wage dispute; supporting documents were provided.,LABOUR,wage dispute,2,SYNTHETIC_TEMPLATE
+C0166,The applicant seeks relief in connection with wage dispute.,LABOUR,wage dispute,3,SYNTHETIC_TEMPLATE
+C0167,The case summary describes wage dispute and requests appropriate orders.,LABOUR,wage dispute,4,SYNTHETIC_TEMPLATE
+C0168,Proceedings arise from allegations or claims concerning wage dispute.,LABOUR,wage dispute,5,SYNTHETIC_TEMPLATE
+C0169,The filing concerns termination dispute. Registry received pleadings and supporting records.,LABOUR,termination dispute,0,SYNTHETIC_TEMPLATE
+C0170,A dispute involving termination dispute was submitted for judicial consideration.,LABOUR,termination dispute,1,SYNTHETIC_TEMPLATE
+C0171,The registered matter relates to termination dispute; supporting documents were provided.,LABOUR,termination dispute,2,SYNTHETIC_TEMPLATE
+C0172,The applicant seeks relief in connection with termination dispute.,LABOUR,termination dispute,3,SYNTHETIC_TEMPLATE
+C0173,The case summary describes termination dispute and requests appropriate orders.,LABOUR,termination dispute,4,SYNTHETIC_TEMPLATE
+C0174,Proceedings arise from allegations or claims concerning termination dispute.,LABOUR,termination dispute,5,SYNTHETIC_TEMPLATE
+C0175,The filing concerns motor accident injury. Registry received pleadings and supporting records.,MCOP,motor accident injury,0,SYNTHETIC_TEMPLATE
+C0176,A dispute involving motor accident injury was submitted for judicial consideration.,MCOP,motor accident injury,1,SYNTHETIC_TEMPLATE
+C0177,The registered matter relates to motor accident injury; supporting documents were provided.,MCOP,motor accident injury,2,SYNTHETIC_TEMPLATE
+C0178,The applicant seeks relief in connection with motor accident injury.,MCOP,motor accident injury,3,SYNTHETIC_TEMPLATE
+C0179,The case summary describes motor accident injury and requests appropriate orders.,MCOP,motor accident injury,4,SYNTHETIC_TEMPLATE
+C0180,Proceedings arise from allegations or claims concerning motor accident injury.,MCOP,motor accident injury,5,SYNTHETIC_TEMPLATE
+C0181,The filing concerns motor accident death. Registry received pleadings and supporting records.,MCOP,motor accident death,0,SYNTHETIC_TEMPLATE
+C0182,A dispute involving motor accident death was submitted for judicial consideration.,MCOP,motor accident death,1,SYNTHETIC_TEMPLATE
+C0183,The registered matter relates to motor accident death; supporting documents were provided.,MCOP,motor accident death,2,SYNTHETIC_TEMPLATE
+C0184,The applicant seeks relief in connection with motor accident death.,MCOP,motor accident death,3,SYNTHETIC_TEMPLATE
+C0185,The case summary describes motor accident death and requests appropriate orders.,MCOP,motor accident death,4,SYNTHETIC_TEMPLATE
+C0186,Proceedings arise from allegations or claims concerning motor accident death.,MCOP,motor accident death,5,SYNTHETIC_TEMPLATE
+C0187,The filing concerns drug offence. Registry received pleadings and supporting records.,NDPS,drug offence,0,SYNTHETIC_TEMPLATE
+C0188,A dispute involving drug offence was submitted for judicial consideration.,NDPS,drug offence,1,SYNTHETIC_TEMPLATE
+C0189,The registered matter relates to drug offence; supporting documents were provided.,NDPS,drug offence,2,SYNTHETIC_TEMPLATE
+C0190,The applicant seeks relief in connection with drug offence.,NDPS,drug offence,3,SYNTHETIC_TEMPLATE
+C0191,The case summary describes drug offence and requests appropriate orders.,NDPS,drug offence,4,SYNTHETIC_TEMPLATE
+C0192,Proceedings arise from allegations or claims concerning drug offence.,NDPS,drug offence,5,SYNTHETIC_TEMPLATE
+C0193,The filing concerns POCSO offence. Registry received pleadings and supporting records.,POCSO,POCSO offence,0,SYNTHETIC_TEMPLATE
+C0194,A dispute involving POCSO offence was submitted for judicial consideration.,POCSO,POCSO offence,1,SYNTHETIC_TEMPLATE
+C0195,The registered matter relates to POCSO offence; supporting documents were provided.,POCSO,POCSO offence,2,SYNTHETIC_TEMPLATE
+C0196,The applicant seeks relief in connection with POCSO offence.,POCSO,POCSO offence,3,SYNTHETIC_TEMPLATE
+C0197,The case summary describes POCSO offence and requests appropriate orders.,POCSO,POCSO offence,4,SYNTHETIC_TEMPLATE
+C0198,Proceedings arise from allegations or claims concerning POCSO offence.,POCSO,POCSO offence,5,SYNTHETIC_TEMPLATE
+C0199,The filing concerns CBI assigned matter. Registry received pleadings and supporting records.,CBI,CBI assigned matter,0,SYNTHETIC_TEMPLATE
+C0200,A dispute involving CBI assigned matter was submitted for judicial consideration.,CBI,CBI assigned matter,1,SYNTHETIC_TEMPLATE
+C0201,The registered matter relates to CBI assigned matter; supporting documents were provided.,CBI,CBI assigned matter,2,SYNTHETIC_TEMPLATE
+C0202,The applicant seeks relief in connection with CBI assigned matter.,CBI,CBI assigned matter,3,SYNTHETIC_TEMPLATE
+C0203,The case summary describes CBI assigned matter and requests appropriate orders.,CBI,CBI assigned matter,4,SYNTHETIC_TEMPLATE
+C0204,Proceedings arise from allegations or claims concerning CBI assigned matter.,CBI,CBI assigned matter,5,SYNTHETIC_TEMPLATE
+C0205,The filing concerns bribery. Registry received pleadings and supporting records.,CORRUPTION,bribery,0,SYNTHETIC_TEMPLATE
+C0206,A dispute involving bribery was submitted for judicial consideration.,CORRUPTION,bribery,1,SYNTHETIC_TEMPLATE
+C0207,The registered matter relates to bribery; supporting documents were provided.,CORRUPTION,bribery,2,SYNTHETIC_TEMPLATE
+C0208,The applicant seeks relief in connection with bribery.,CORRUPTION,bribery,3,SYNTHETIC_TEMPLATE
+C0209,The case summary describes bribery and requests appropriate orders.,CORRUPTION,bribery,4,SYNTHETIC_TEMPLATE
+C0210,Proceedings arise from allegations or claims concerning bribery.,CORRUPTION,bribery,5,SYNTHETIC_TEMPLATE
+C0211,The filing concerns economic offence. Registry received pleadings and supporting records.,ECONOMIC,economic offence,0,SYNTHETIC_TEMPLATE
+C0212,A dispute involving economic offence was submitted for judicial consideration.,ECONOMIC,economic offence,1,SYNTHETIC_TEMPLATE
+C0213,The registered matter relates to economic offence; supporting documents were provided.,ECONOMIC,economic offence,2,SYNTHETIC_TEMPLATE
+C0214,The applicant seeks relief in connection with economic offence.,ECONOMIC,economic offence,3,SYNTHETIC_TEMPLATE
+C0215,The case summary describes economic offence and requests appropriate orders.,ECONOMIC,economic offence,4,SYNTHETIC_TEMPLATE
+C0216,Proceedings arise from allegations or claims concerning economic offence.,ECONOMIC,economic offence,5,SYNTHETIC_TEMPLATE
+C0217,The filing concerns online fraud. Registry received pleadings and supporting records.,CYBER,online fraud,0,SYNTHETIC_TEMPLATE
+C0218,A dispute involving online fraud was submitted for judicial consideration.,CYBER,online fraud,1,SYNTHETIC_TEMPLATE
+C0219,The registered matter relates to online fraud; supporting documents were provided.,CYBER,online fraud,2,SYNTHETIC_TEMPLATE
+C0220,The applicant seeks relief in connection with online fraud.,CYBER,online fraud,3,SYNTHETIC_TEMPLATE
+C0221,The case summary describes online fraud and requests appropriate orders.,CYBER,online fraud,4,SYNTHETIC_TEMPLATE
+C0222,Proceedings arise from allegations or claims concerning online fraud.,CYBER,online fraud,5,SYNTHETIC_TEMPLATE
+C0223,The filing concerns identity theft. Registry received pleadings and supporting records.,CYBER,identity theft,0,SYNTHETIC_TEMPLATE
+C0224,A dispute involving identity theft was submitted for judicial consideration.,CYBER,identity theft,1,SYNTHETIC_TEMPLATE
+C0225,The registered matter relates to identity theft; supporting documents were provided.,CYBER,identity theft,2,SYNTHETIC_TEMPLATE
+C0226,The applicant seeks relief in connection with identity theft.,CYBER,identity theft,3,SYNTHETIC_TEMPLATE
+C0227,The case summary describes identity theft and requests appropriate orders.,CYBER,identity theft,4,SYNTHETIC_TEMPLATE
+C0228,Proceedings arise from allegations or claims concerning identity theft.,CYBER,identity theft,5,SYNTHETIC_TEMPLATE
+C0229,The filing concerns cheque dishonour. Registry received pleadings and supporting records.,NI_ACT,cheque dishonour,0,SYNTHETIC_TEMPLATE
+C0230,A dispute involving cheque dishonour was submitted for judicial consideration.,NI_ACT,cheque dishonour,1,SYNTHETIC_TEMPLATE
+C0231,The registered matter relates to cheque dishonour; supporting documents were provided.,NI_ACT,cheque dishonour,2,SYNTHETIC_TEMPLATE
+C0232,The applicant seeks relief in connection with cheque dishonour.,NI_ACT,cheque dishonour,3,SYNTHETIC_TEMPLATE
+C0233,The case summary describes cheque dishonour and requests appropriate orders.,NI_ACT,cheque dishonour,4,SYNTHETIC_TEMPLATE
+C0234,Proceedings arise from allegations or claims concerning cheque dishonour.,NI_ACT,cheque dishonour,5,SYNTHETIC_TEMPLATE
+C0235,The filing concerns juvenile matter. Registry received pleadings and supporting records.,JJB,juvenile matter,0,SYNTHETIC_TEMPLATE
+C0236,A dispute involving juvenile matter was submitted for judicial consideration.,JJB,juvenile matter,1,SYNTHETIC_TEMPLATE
+C0237,The registered matter relates to juvenile matter; supporting documents were provided.,JJB,juvenile matter,2,SYNTHETIC_TEMPLATE
+C0238,The applicant seeks relief in connection with juvenile matter.,JJB,juvenile matter,3,SYNTHETIC_TEMPLATE
+C0239,The case summary describes juvenile matter and requests appropriate orders.,JJB,juvenile matter,4,SYNTHETIC_TEMPLATE
+C0240,Proceedings arise from allegations or claims concerning juvenile matter.,JJB,juvenile matter,5,SYNTHETIC_TEMPLATE
+C0241,The filing concerns deposit fraud. Registry received pleadings and supporting records.,TNPID,deposit fraud,0,SYNTHETIC_TEMPLATE
+C0242,A dispute involving deposit fraud was submitted for judicial consideration.,TNPID,deposit fraud,1,SYNTHETIC_TEMPLATE
+C0243,The registered matter relates to deposit fraud; supporting documents were provided.,TNPID,deposit fraud,2,SYNTHETIC_TEMPLATE
+C0244,The applicant seeks relief in connection with deposit fraud.,TNPID,deposit fraud,3,SYNTHETIC_TEMPLATE
+C0245,The case summary describes deposit fraud and requests appropriate orders.,TNPID,deposit fraud,4,SYNTHETIC_TEMPLATE
+C0246,Proceedings arise from allegations or claims concerning deposit fraud.,TNPID,deposit fraud,5,SYNTHETIC_TEMPLATE

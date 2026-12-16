@@ -1,0 +1,111 @@
+{
+  "valid": true,
+  "files": [
+    {
+      "file": "data\\demo\\active_cases.csv",
+      "rows": 2722,
+      "sha256": "fa5a55c4a727ddd8884cc2a0e103a341750c3a0e0984f8ff3742a502e03af19a"
+    },
+    {
+      "file": "data\\demo\\allocations_template.csv",
+      "rows": 0,
+      "sha256": "1a0fd4b7af7af5d45611165ecdb3c62430ef8673222d83dcc8c856087f47cd41"
+    },
+    {
+      "file": "data\\demo\\audit_logs_template.csv",
+      "rows": 0,
+      "sha256": "2a4e074073d9e78f5d47f3a601127d8b3dd939ed74dd056b0cc0f45bf38f397d"
+    },
+    {
+      "file": "data\\demo\\case_categories.csv",
+      "rows": 41,
+      "sha256": "13e373be9e1c8b76514684cd0c91834323cf1ac79207c080540491b30115b2e5"
+    },
+    {
+      "file": "data\\demo\\classification_training.csv",
+      "rows": 246,
+      "sha256": "f382023845ea9fc6ba2011a6c634629fffb3822cafb2b3b3465c32c7e06f122b"
+    },
+    {
+      "file": "data\\demo\\complexity_training.csv",
+      "rows": 3000,
+      "sha256": "5b91f5bc7ea2f6b1e8a0e6f9ddcc97071317117d08128a3774bf5620768edcbb"
+    },
+    {
+      "file": "data\\demo\\conflict_clearances.csv",
+      "rows": 28,
+      "sha256": "b60ce91af249df7e3ef3657dec27c487c612987e93e15e193e25fedec9fa41cf"
+    },
+    {
+      "file": "data\\demo\\conflict_records.csv",
+      "rows": 1,
+      "sha256": "28e169f43970474c4af4df71267292bdd7384342f900636898a74dac3d5abc5d"
+    },
+    {
+      "file": "data\\demo\\courts.csv",
+      "rows": 8,
+      "sha256": "e370193f793c2e8eb30742549ddeefc3d748622e5e8c75f4fb8186135422e765"
+    },
+    {
+      "file": "data\\demo\\effort_mapping.csv",
+      "rows": 4,
+      "sha256": "608020d50c24107004100b80985c12c37a6791e5f4a155c5382fca3e510965c9"
+    },
+    {
+      "file": "data\\demo\\judge_availability.csv",
+      "rows": 840,
+      "sha256": "6e7fd4154226ab219b697d181a119b53069db60a179f54f8025ea50cb9847a19"
+    },
+    {
+      "file": "data\\demo\\judge_workload.csv",
+      "rows": 30,
+      "sha256": "c36449c0d399239df06e867d500c14739d80faf471c9f87c597b8aa4392c4b46"
+    },
+    {
+      "file": "data\\demo\\judges.csv",
+      "rows": 30,
+      "sha256": "af4bf8a23f0c68f6379a51af5c8fdb599eb8a1084339425abb2a68099f4658d4"
+    },
+    {
+      "file": "data\\demo\\judicial_roster.csv",
+      "rows": 30,
+      "sha256": "119489646fbd57c596ce85683efad729d6df3bcaf4b7c4d1bca2ac2c770d997a"
+    },
+    {
+      "file": "data\\demo\\jurisdiction_rules.csv",
+      "rows": 8,
+      "sha256": "861ba78c683d29e8e81f12543d25be08f349c636eba4cc1677c4661ab6fe0baa"
+    },
+    {
+      "file": "data\\demo\\new_cases.csv",
+      "rows": 6,
+      "sha256": "a0d9f7d3680a76c481e1a19e16c634e94e0c6ec61e6d5a0647ba4c1fa556397c"
+    },
+    {
+      "file": "data\\demo\\recommendations_template.csv",
+      "rows": 0,
+      "sha256": "e6c520f11158afc7d5d18081228436f455ad8ec1bfb6c56c616b1975213fdaca"
+    },
+    {
+      "file": "data\\reference\\legal_rule_register.csv",
+      "rows": 8,
+      "sha256": "568c2be2fca851cc664513599193e0b44ad0da74c7d7ad05b763caadd19d906b"
+    },
+    {
+      "file": "data\\reference\\police_station_jurisdiction_2024.csv",
+      "rows": 77,
+      "sha256": "1b596260bb03184dff714ed7688052073dd9525de477dd308be9b7814125428e"
+    },
+    {
+      "file": "data\\reference\\public_court_groups.csv",
+      "rows": 30,
+      "sha256": "d4c52dffbd324a462ccd457786af25009c4910cf691f260f0ee169863d65aaee"
+    },
+    {
+      "file": "data\\reference\\public_judge_postings.csv",
+      "rows": 104,
+      "sha256": "1a29b9e79872eeeaedee7e4e7b416b9254a6ba133db24f1af7370b194ee4c0b9"
+    }
+  ],
+  "note": "Template placeholder rows ignored; all reference rows non-allocatable"
+}

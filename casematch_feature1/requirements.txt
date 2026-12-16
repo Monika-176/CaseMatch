@@ -1,0 +1,6 @@
+scikit-learn==1.8.0
+pandas==2.3.3
+joblib==1.5.2
+fastapi==0.115.6
+uvicorn==0.34.0
+httpx==0.28.1

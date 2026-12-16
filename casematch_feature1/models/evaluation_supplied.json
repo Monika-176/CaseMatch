@@ -1,0 +1,61 @@
+{
+  "warning": "Synthetic heuristic/template agreement only; not real-world validation. Text split holds out wording templates but repeats subject terms.",
+  "sklearn_version": "1.8.0",
+  "complexity": {
+    "train": 2400,
+    "test": 600,
+    "label_counts": {
+      "MEDIUM": 1375,
+      "HIGH": 1325,
+      "LOW": 175,
+      "VERY_HIGH": 125
+    },
+    "accuracy": 0.7883333333333333,
+    "macro_f1": 0.7442639829021795,
+    "report": {
+      "HIGH": {
+        "precision": 0.8583333333333333,
+        "recall": 0.7773584905660378,
+        "f1-score": 0.8158415841584158,
+        "support": 265.0
+      },
+      "LOW": {
+        "precision": 0.4918032786885246,
+        "recall": 0.8571428571428571,
+        "f1-score": 0.625,
+        "support": 35.0
+      },
+      "MEDIUM": {
+        "precision": 0.8223938223938224,
+        "recall": 0.7745454545454545,
+        "f1-score": 0.797752808988764,
+        "support": 275.0
+      },
+      "VERY_HIGH": {
+        "precision": 0.6,
+        "recall": 0.96,
+        "f1-score": 0.7384615384615385,
+        "support": 25.0
+      },
+      "accuracy": 0.7883333333333333,
+      "macro avg": {
+        "precision": 0.6931326086039201,
+        "recall": 0.8422617005635873,
+        "f1-score": 0.7442639829021795,
+        "support": 600.0
+      },
+      "weighted avg": {
+        "precision": 0.8097162487428881,
+        "recall": 0.7883333333333333,
+        "f1-score": 0.7931943012257145,
+        "support": 600.0
+      }
+    }
+  },
+  "classification": {
+    "train": 164,
+    "test": 82,
+    "accuracy": 0.8780487804878049,
+    "macro_f1": 0.9240357590847788
+  }
+}

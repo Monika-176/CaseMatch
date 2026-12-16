@@ -1,0 +1,105 @@
+post_id,public_person_key,public_name,designation_normalized,court_group,location,additional_charge,source_url,source_page_updated,status,allocatable
+POST-001,PUB-001,M.N.Senthil Kumar,Principal Judge,CITY,Chennai,False,https://chennai.dcourts.gov.in/list-of-judges/,2026-12-07,PUBLIC_POSTING_NOT_ROSTER,False
+POST-002,PUB-002,R.Sathya,I Additional Judge,CITY,Chennai,False,https://chennai.dcourts.gov.in/list-of-judges/,2026-12-07,PUBLIC_POSTING_NOT_ROSTER,False
+POST-003,PUB-002,R.Sathya,II Additional Judge (FAC),CITY,Chennai,True,https://chennai.dcourts.gov.in/list-of-judges/,2026-12-07,PUBLIC_POSTING_NOT_ROSTER,False
+POST-004,PUB-003,R.K.P.Tamilarasi,III Additional Judge (FAC),CITY,Chennai,True,https://chennai.dcourts.gov.in/list-of-judges/,2026-12-07,PUBLIC_POSTING_NOT_ROSTER,False
+POST-005,PUB-003,R.K.P.Tamilarasi,IV Additional Judge,CITY,Chennai,False,https://chennai.dcourts.gov.in/list-of-judges/,2026-12-07,PUBLIC_POSTING_NOT_ROSTER,False
+POST-006,PUB-002,R.Sathya,"V Additional Judge (TADA, FAC)",CITY,Chennai,True,https://chennai.dcourts.gov.in/list-of-judges/,2026-12-07,PUBLIC_POSTING_NOT_ROSTER,False
+POST-007,PUB-004,G.Sriramajeyam,VI Additional Judge (FAC),CITY,Chennai,True,https://chennai.dcourts.gov.in/list-of-judges/,2026-12-07,PUBLIC_POSTING_NOT_ROSTER,False
+POST-008,PUB-004,G.Sriramajeyam,VII Additional Judge,CITY,Chennai,False,https://chennai.dcourts.gov.in/list-of-judges/,2026-12-07,PUBLIC_POSTING_NOT_ROSTER,False
+POST-009,PUB-005,E.Bakthavachalu,"X Additional Judge (corruption, FAC)",CORRUPTION,Singaravelar Maaligai,True,https://chennai.dcourts.gov.in/list-of-judges/,2026-12-07,PUBLIC_POSTING_NOT_ROSTER,False
+POST-010,PUB-006,D.Sivakumar,XV Additional Judge (FTC I),CITY,Singaravelar Maaligai,False,https://chennai.dcourts.gov.in/list-of-judges/,2026-12-07,PUBLIC_POSTING_NOT_ROSTER,False
+POST-011,PUB-007,A.S.Hariharakumar,XVI Additional Judge (FTC II),CITY,Singaravelar Maaligai,False,https://chennai.dcourts.gov.in/list-of-judges/,2026-12-07,PUBLIC_POSTING_NOT_ROSTER,False
+POST-012,PUB-005,E.Bakthavachalu,XVII Additional Judge (FTC III),CITY,Singaravelar Maaligai,False,https://chennai.dcourts.gov.in/list-of-judges/,2026-12-07,PUBLIC_POSTING_NOT_ROSTER,False
+POST-013,PUB-008,C.Sanjai Baba,"XVIII Additional Judge (FTC IV, FAC)",CITY,Singaravelar Maaligai,True,https://chennai.dcourts.gov.in/list-of-judges/,2026-12-07,PUBLIC_POSTING_NOT_ROSTER,False
+POST-014,PUB-008,C.Sanjai Baba,"XIX Additional Judge (FTC V, FAC)",CITY,Singaravelar Maaligai,True,https://chennai.dcourts.gov.in/list-of-judges/,2026-12-07,PUBLIC_POSTING_NOT_ROSTER,False
+POST-015,PUB-009,A.Prabavathi,XX Additional Judge (FAC),CITY,Allikulam,True,https://chennai.dcourts.gov.in/list-of-judges/,2026-12-07,PUBLIC_POSTING_NOT_ROSTER,False
+POST-016,PUB-009,A.Prabavathi,XXI Additional Judge,CITY,Allikulam,False,https://chennai.dcourts.gov.in/list-of-judges/,2026-12-07,PUBLIC_POSTING_NOT_ROSTER,False
+POST-017,PUB-010,S.Ramya,XXII Additional Judge,CITY,Allikulam,False,https://chennai.dcourts.gov.in/list-of-judges/,2026-12-07,PUBLIC_POSTING_NOT_ROSTER,False
+POST-018,PUB-011,N.Logeswaran,Special Sessions Court I (MP/MLA),MP_MLA,Singaravelar Maaligai,False,https://chennai.dcourts.gov.in/list-of-judges/,2026-12-07,PUBLIC_POSTING_NOT_ROSTER,False
+POST-019,PUB-006,D.Sivakumar,Special Sessions Court II (MP/MLA),MP_MLA,Singaravelar Maaligai,False,https://chennai.dcourts.gov.in/list-of-judges/,2026-12-07,PUBLIC_POSTING_NOT_ROSTER,False
+POST-020,PUB-012,V.Jagannathan,"Additional Special Court (MP/MLA, FAC)",MP_MLA,Singaravelar Maaligai,True,https://chennai.dcourts.gov.in/list-of-judges/,2026-12-07,PUBLIC_POSTING_NOT_ROSTER,False
+POST-021,PUB-008,C.Sanjai Baba,Principal Family Judge,FAMILY,Chennai,False,https://chennai.dcourts.gov.in/list-of-judges/,2026-12-07,PUBLIC_POSTING_NOT_ROSTER,False
+POST-022,PUB-013,M.Murthy,I Additional Principal Judge (FAC),FAMILY,Chennai,True,https://chennai.dcourts.gov.in/list-of-judges/,2026-12-07,PUBLIC_POSTING_NOT_ROSTER,False
+POST-023,PUB-014,E.Sasikala,II Additional Principal Judge,FAMILY,Chennai,False,https://chennai.dcourts.gov.in/list-of-judges/,2026-12-07,PUBLIC_POSTING_NOT_ROSTER,False
+POST-024,PUB-013,M.Murthy,III Additional Principal Judge,FAMILY,Chennai,False,https://chennai.dcourts.gov.in/list-of-judges/,2026-12-07,PUBLIC_POSTING_NOT_ROSTER,False
+POST-025,PUB-015,S.T.Lakshmi Ramesh,IV Additional Principal Judge (FAC),FAMILY,Chennai,True,https://chennai.dcourts.gov.in/list-of-judges/,2026-12-07,PUBLIC_POSTING_NOT_ROSTER,False
+POST-026,PUB-016,P.Nagarajan,V Additional Principal Judge,FAMILY,Chennai,False,https://chennai.dcourts.gov.in/list-of-judges/,2026-12-07,PUBLIC_POSTING_NOT_ROSTER,False
+POST-027,PUB-015,S.T.Lakshmi Ramesh,VI Additional Principal Judge,FAMILY,Chennai,False,https://chennai.dcourts.gov.in/list-of-judges/,2026-12-07,PUBLIC_POSTING_NOT_ROSTER,False
+POST-028,PUB-017,G.Vijayakumar,VII Additional Principal Judge,FAMILY,Chennai,False,https://chennai.dcourts.gov.in/list-of-judges/,2026-12-07,PUBLIC_POSTING_NOT_ROSTER,False
+POST-029,PUB-018,T Malarvalantina,Principal Special Judge,EC_NDPS,Chennai,False,https://chennai.dcourts.gov.in/list-of-judges/,2026-12-07,PUBLIC_POSTING_NOT_ROSTER,False
+POST-030,PUB-019,S.Govindharajan,I Additional Special Judge,EC_NDPS,Chennai,False,https://chennai.dcourts.gov.in/list-of-judges/,2026-12-07,PUBLIC_POSTING_NOT_ROSTER,False
+POST-031,PUB-020,K.Arunachalam,II Additional Special Judge,EC_NDPS,Chennai,False,https://chennai.dcourts.gov.in/list-of-judges/,2026-12-07,PUBLIC_POSTING_NOT_ROSTER,False
+POST-032,PUB-021,K.Kayathri,Principal Labour Court Presiding Officer,LABOUR,Chennai,False,https://chennai.dcourts.gov.in/list-of-judges/,2026-12-07,PUBLIC_POSTING_NOT_ROSTER,False
+POST-033,PUB-021,K.Kayathri,I Additional Labour Court (FAC),LABOUR,Chennai,True,https://chennai.dcourts.gov.in/list-of-judges/,2026-12-07,PUBLIC_POSTING_NOT_ROSTER,False
+POST-034,PUB-022,P.R.Supraja,II Additional Labour Court (FAC),LABOUR,Chennai,True,https://chennai.dcourts.gov.in/list-of-judges/,2026-12-07,PUBLIC_POSTING_NOT_ROSTER,False
+POST-035,PUB-022,P.R.Supraja,III Additional Labour Court,LABOUR,Chennai,False,https://chennai.dcourts.gov.in/list-of-judges/,2026-12-07,PUBLIC_POSTING_NOT_ROSTER,False
+POST-036,PUB-023,J.A.Kokila,VIII Additional Judge,CBI,Chennai,False,https://chennai.dcourts.gov.in/list-of-judges/,2026-12-07,PUBLIC_POSTING_NOT_ROSTER,False
+POST-037,PUB-024,S.Isvarane,IX Additional Judge,CBI,Chennai,False,https://chennai.dcourts.gov.in/list-of-judges/,2026-12-07,PUBLIC_POSTING_NOT_ROSTER,False
+POST-038,PUB-025,A.S.Ravi,XI Additional Judge,CBI,Singaravelar Maaligai,False,https://chennai.dcourts.gov.in/list-of-judges/,2026-12-07,PUBLIC_POSTING_NOT_ROSTER,False
+POST-039,PUB-021,K.Kayathri,XII Additional Judge,CBI,Chennai,False,https://chennai.dcourts.gov.in/list-of-judges/,2026-12-07,PUBLIC_POSTING_NOT_ROSTER,False
+POST-040,PUB-026,J.Omprakash,XIII Additional Judge (FAC),CBI,Chennai,True,https://chennai.dcourts.gov.in/list-of-judges/,2026-12-07,PUBLIC_POSTING_NOT_ROSTER,False
+POST-041,PUB-026,J.Omprakash,XIV Additional Judge (FAC),CBI,Chennai,True,https://chennai.dcourts.gov.in/list-of-judges/,2026-12-07,PUBLIC_POSTING_NOT_ROSTER,False
+POST-042,PUB-026,J.Omprakash,XXIV Additional Judge (bank and financial institution cases),CBI,Allikulam,False,https://chennai.dcourts.gov.in/list-of-judges/,2026-12-07,PUBLIC_POSTING_NOT_ROSTER,False
+POST-043,PUB-027,P.Mathusuthanan,Chief Judge,SMALL_CAUSES,Chennai,False,https://chennai.dcourts.gov.in/list-of-judges/,2026-12-07,PUBLIC_POSTING_NOT_ROSTER,False
+POST-044,PUB-028,A.B.Naseer Ali,II Judge,SMALL_CAUSES,Chennai,False,https://chennai.dcourts.gov.in/list-of-judges/,2026-12-07,PUBLIC_POSTING_NOT_ROSTER,False
+POST-045,PUB-029,M.Dharmaprabu,III Judge,SMALL_CAUSES,Chennai,False,https://chennai.dcourts.gov.in/list-of-judges/,2026-12-07,PUBLIC_POSTING_NOT_ROSTER,False
+POST-046,PUB-030,M.Arundhadhi,IV Judge,SMALL_CAUSES,Chennai,False,https://chennai.dcourts.gov.in/list-of-judges/,2026-12-07,PUBLIC_POSTING_NOT_ROSTER,False
+POST-047,PUB-031,M.Shakkira Banu,V Judge,SMALL_CAUSES,Chennai,False,https://chennai.dcourts.gov.in/list-of-judges/,2026-12-07,PUBLIC_POSTING_NOT_ROSTER,False
+POST-048,PUB-032,K.S. Rajesh Kumar,VI Judge,SMALL_CAUSES,Chennai,False,https://chennai.dcourts.gov.in/list-of-judges/,2026-12-07,PUBLIC_POSTING_NOT_ROSTER,False
+POST-049,PUB-033,V.Geetha,VII Judge (FAC),SMALL_CAUSES,Chennai,True,https://chennai.dcourts.gov.in/list-of-judges/,2026-12-07,PUBLIC_POSTING_NOT_ROSTER,False
+POST-050,PUB-033,V.Geetha,VIII Judge,SMALL_CAUSES,Chennai,False,https://chennai.dcourts.gov.in/list-of-judges/,2026-12-07,PUBLIC_POSTING_NOT_ROSTER,False
+POST-051,PUB-033,V.Geetha,IX Judge (FAC),SMALL_CAUSES,Chennai,True,https://chennai.dcourts.gov.in/list-of-judges/,2026-12-07,PUBLIC_POSTING_NOT_ROSTER,False
+POST-052,PUB-034,R.D.Aarthi,X Judge (FAC),SMALL_CAUSES,Chennai,True,https://chennai.dcourts.gov.in/list-of-judges/,2026-12-07,PUBLIC_POSTING_NOT_ROSTER,False
+POST-053,PUB-034,R.D.Aarthi,XI Judge,SMALL_CAUSES,Chennai,False,https://chennai.dcourts.gov.in/list-of-judges/,2026-12-07,PUBLIC_POSTING_NOT_ROSTER,False
+POST-054,PUB-035,P.Nithya,XII Judge,SMALL_CAUSES,Chennai,False,https://chennai.dcourts.gov.in/list-of-judges/,2026-12-07,PUBLIC_POSTING_NOT_ROSTER,False
+POST-055,PUB-036,N.Eniya,XIII Judge (FAC),SMALL_CAUSES,Chennai,True,https://chennai.dcourts.gov.in/list-of-judges/,2026-12-07,PUBLIC_POSTING_NOT_ROSTER,False
+POST-056,PUB-036,N.Eniya,XIV Judge,SMALL_CAUSES,Chennai,False,https://chennai.dcourts.gov.in/list-of-judges/,2026-12-07,PUBLIC_POSTING_NOT_ROSTER,False
+POST-057,PUB-037,R.Yugesh,XV Judge,SMALL_CAUSES,Chennai,False,https://chennai.dcourts.gov.in/list-of-judges/,2026-12-07,PUBLIC_POSTING_NOT_ROSTER,False
+POST-058,PUB-038,N.Kaviyadharsini,XVI Judge,SMALL_CAUSES,Chennai,False,https://chennai.dcourts.gov.in/list-of-judges/,2026-12-07,PUBLIC_POSTING_NOT_ROSTER,False
+POST-059,PUB-039,S.Vadivel,Special Sub Judge I (MCOP),MCOP,Chennai,False,https://chennai.dcourts.gov.in/list-of-judges/,2026-12-07,PUBLIC_POSTING_NOT_ROSTER,False
+POST-060,PUB-040,K.Ramesh,Special Sub Judge II (MCOP),MCOP,Chennai,False,https://chennai.dcourts.gov.in/list-of-judges/,2026-12-07,PUBLIC_POSTING_NOT_ROSTER,False
+POST-061,PUB-041,S.Padma,"District Judge, POCSO special court",POCSO,Chennai,False,https://chennai.dcourts.gov.in/list-of-judges/,2026-12-07,PUBLIC_POSTING_NOT_ROSTER,False
+POST-062,PUB-042,K.H.Elavazhagan,Presiding Officer,INDUSTRIAL,Chennai,False,https://chennai.dcourts.gov.in/list-of-judges/,2026-12-07,PUBLIC_POSTING_NOT_ROSTER,False
+POST-063,PUB-043,G.Radhakrishnan,Special Judge,TNPID,Chennai,False,https://chennai.dcourts.gov.in/list-of-judges/,2026-12-07,PUBLIC_POSTING_NOT_ROSTER,False
+POST-064,PUB-044,L.S.Sathiyamurthy,Special Judge,CORRUPTION,Chennai,False,https://chennai.dcourts.gov.in/list-of-judges/,2026-12-07,PUBLIC_POSTING_NOT_ROSTER,False
+POST-065,PUB-045,G.Prabagaran,Sessions Judge,MAHILA,Allikulam,False,https://chennai.dcourts.gov.in/list-of-judges/,2026-12-07,PUBLIC_POSTING_NOT_ROSTER,False
+POST-066,PUB-046,S.Ganapathisamy,Principal Judge,COMMERCIAL,Egmore,False,https://chennai.dcourts.gov.in/list-of-judges/,2026-12-07,PUBLIC_POSTING_NOT_ROSTER,False
+POST-067,PUB-046,S.Ganapathisamy,Additional District Judge (FAC),COMMERCIAL,Egmore,True,https://chennai.dcourts.gov.in/list-of-judges/,2026-12-07,PUBLIC_POSTING_NOT_ROSTER,False
+POST-068,PUB-047,D.V.Aanand,Additional CJM E.O. I,ECONOMIC,Egmore,False,https://chennai.dcourts.gov.in/list-of-judges/,2026-12-07,PUBLIC_POSTING_NOT_ROSTER,False
+POST-069,PUB-048,P.Vidhya,Additional CJM E.O. II,ECONOMIC,Egmore,False,https://chennai.dcourts.gov.in/list-of-judges/,2026-12-07,PUBLIC_POSTING_NOT_ROSTER,False
+POST-070,PUB-049,R.Girija Rani,Chief Metropolitan/Judicial Magistrate,MAGISTRATE,Egmore,False,https://chennai.dcourts.gov.in/list-of-judges/,2026-12-07,PUBLIC_POSTING_NOT_ROSTER,False
+POST-071,PUB-050,M.Sivasakthi,Additional Chief Metropolitan/Judicial Magistrate,MAGISTRATE,Egmore,False,https://chennai.dcourts.gov.in/list-of-judges/,2026-12-07,PUBLIC_POSTING_NOT_ROSTER,False
+POST-072,PUB-051,S.Indulatha,II Metropolitan/Judicial Magistrate,MAGISTRATE,Egmore,False,https://chennai.dcourts.gov.in/list-of-judges/,2026-12-07,PUBLIC_POSTING_NOT_ROSTER,False
+POST-073,PUB-052,T.Rajesh Raju,V Metropolitan/Judicial Magistrate,MAGISTRATE,Egmore,False,https://chennai.dcourts.gov.in/list-of-judges/,2026-12-07,PUBLIC_POSTING_NOT_ROSTER,False
+POST-074,PUB-053,F.Rehana Begum,VI Metropolitan/Judicial Magistrate,MAGISTRATE,Egmore,False,https://chennai.dcourts.gov.in/list-of-judges/,2026-12-07,PUBLIC_POSTING_NOT_ROSTER,False
+POST-075,PUB-054,M.S.Varalakshmi,X Metropolitan/Judicial Magistrate,MAGISTRATE,Egmore,False,https://chennai.dcourts.gov.in/list-of-judges/,2026-12-07,PUBLIC_POSTING_NOT_ROSTER,False
+POST-076,PUB-055,L.Shakila,XII Metropolitan/Judicial Magistrate,JJB,Kellys,False,https://chennai.dcourts.gov.in/list-of-judges/,2026-12-07,PUBLIC_POSTING_NOT_ROSTER,False
+POST-077,PUB-056,S.Mumtaj,XIII Metropolitan/Judicial Magistrate,MAGISTRATE,Egmore,False,https://chennai.dcourts.gov.in/list-of-judges/,2026-12-07,PUBLIC_POSTING_NOT_ROSTER,False
+POST-078,PUB-057,V.A.Tamilarasi,XIV Metropolitan/Judicial Magistrate,MAGISTRATE,Egmore,False,https://chennai.dcourts.gov.in/list-of-judges/,2026-12-07,PUBLIC_POSTING_NOT_ROSTER,False
+POST-079,PUB-058,P.Mahalakshmi,XIX Metropolitan/Judicial Magistrate,MAGISTRATE,Allikulam,False,https://chennai.dcourts.gov.in/list-of-judges/,2026-12-07,PUBLIC_POSTING_NOT_ROSTER,False
+POST-080,PUB-059,T.Mugizhambigai,XX Metropolitan/Judicial Magistrate,MAGISTRATE,Allikulam,False,https://chennai.dcourts.gov.in/list-of-judges/,2026-12-07,PUBLIC_POSTING_NOT_ROSTER,False
+POST-081,PUB-060,G.Ramasankaran,XXI Metropolitan/Judicial Magistrate,MAGISTRATE,Egmore,False,https://chennai.dcourts.gov.in/list-of-judges/,2026-12-07,PUBLIC_POSTING_NOT_ROSTER,False
+POST-082,PUB-058,P.Mahalakshmi,"XXII Magistrate (virtual, FAC)",MAGISTRATE,Egmore,True,https://chennai.dcourts.gov.in/list-of-judges/,2026-12-07,PUBLIC_POSTING_NOT_ROSTER,False
+POST-083,PUB-058,P.Mahalakshmi,"XXIV Magistrate (mobile, FAC)",MAGISTRATE,Egmore,True,https://chennai.dcourts.gov.in/list-of-judges/,2026-12-07,PUBLIC_POSTING_NOT_ROSTER,False
+POST-084,PUB-061,M.Kalimuthuvel,XXV Metropolitan/Judicial Magistrate,MAGISTRATE,Egmore,False,https://chennai.dcourts.gov.in/list-of-judges/,2026-12-07,PUBLIC_POSTING_NOT_ROSTER,False
+POST-085,PUB-062,N.Thilageswari,XXVI Metropolitan/Judicial Magistrate,MAGISTRATE,Egmore,False,https://chennai.dcourts.gov.in/list-of-judges/,2026-12-07,PUBLIC_POSTING_NOT_ROSTER,False
+POST-086,PUB-063,V.Muralitharan,XXVIII Magistrate (CCB/CBCID),CCB,Egmore,False,https://chennai.dcourts.gov.in/list-of-judges/,2026-12-07,PUBLIC_POSTING_NOT_ROSTER,False
+POST-087,PUB-064,S.Subramani,Additional Magistrate (CCB),CCB,Allikulam,False,https://chennai.dcourts.gov.in/list-of-judges/,2026-12-07,PUBLIC_POSTING_NOT_ROSTER,False
+POST-088,PUB-065,D.Pavithra,XXXII Magistrate (Railway Act),RAILWAY,Egmore,False,https://chennai.dcourts.gov.in/list-of-judges/,2026-12-07,PUBLIC_POSTING_NOT_ROSTER,False
+POST-089,PUB-066,A.Vanathi,XXXIII Magistrate (Mahila),MAHILA,Egmore,False,https://chennai.dcourts.gov.in/list-of-judges/,2026-12-07,PUBLIC_POSTING_NOT_ROSTER,False
+POST-090,PUB-067,C.Sundarapandian,VII Metropolitan/Judicial Magistrate (FAC),MAGISTRATE,George Town,True,https://chennai.dcourts.gov.in/list-of-judges/,2026-12-07,PUBLIC_POSTING_NOT_ROSTER,False
+POST-091,PUB-067,C.Sundarapandian,III Metropolitan/Judicial Magistrate,MAGISTRATE,George Town,False,https://chennai.dcourts.gov.in/list-of-judges/,2026-12-07,PUBLIC_POSTING_NOT_ROSTER,False
+POST-092,PUB-068,V.Vannamalar,VIII Metropolitan/Judicial Magistrate,MAGISTRATE,George Town,False,https://chennai.dcourts.gov.in/list-of-judges/,2026-12-07,PUBLIC_POSTING_NOT_ROSTER,False
+POST-093,PUB-069,K.Bakkiaraj,XV Metropolitan/Judicial Magistrate,MAGISTRATE,George Town,False,https://chennai.dcourts.gov.in/list-of-judges/,2026-12-07,PUBLIC_POSTING_NOT_ROSTER,False
+POST-094,PUB-070,G.Gengaraj,XVI Metropolitan/Judicial Magistrate,MAGISTRATE,George Town,False,https://chennai.dcourts.gov.in/list-of-judges/,2026-12-07,PUBLIC_POSTING_NOT_ROSTER,False
+POST-095,PUB-071,R.Suganthi,XXXVII Magistrate (FTC IV),MAGISTRATE,George Town,False,https://chennai.dcourts.gov.in/list-of-judges/,2026-12-07,PUBLIC_POSTING_NOT_ROSTER,False
+POST-096,PUB-072,N.Alicia,IV Metropolitan/Judicial Magistrate,MAGISTRATE,Saidapet,False,https://chennai.dcourts.gov.in/list-of-judges/,2026-12-07,PUBLIC_POSTING_NOT_ROSTER,False
+POST-097,PUB-073,S.P.Kavitha,IX Metropolitan/Judicial Magistrate,MAGISTRATE,Saidapet,False,https://chennai.dcourts.gov.in/list-of-judges/,2026-12-07,PUBLIC_POSTING_NOT_ROSTER,False
+POST-098,PUB-074,P.Kavitha,XI Metropolitan/Judicial Magistrate,MAGISTRATE,Saidapet,False,https://chennai.dcourts.gov.in/list-of-judges/,2026-12-07,PUBLIC_POSTING_NOT_ROSTER,False
+POST-099,PUB-075,K.Ram Kumar,XVII Metropolitan/Judicial Magistrate,MAGISTRATE,Saidapet,False,https://chennai.dcourts.gov.in/list-of-judges/,2026-12-07,PUBLIC_POSTING_NOT_ROSTER,False
+POST-100,PUB-076,R.Senthil Kumar,XVIII Metropolitan/Judicial Magistrate,MAGISTRATE,Saidapet,False,https://chennai.dcourts.gov.in/list-of-judges/,2026-12-07,PUBLIC_POSTING_NOT_ROSTER,False
+POST-101,PUB-077,K.R.Padma Kumari,XXIII Metropolitan/Judicial Magistrate,MAGISTRATE,Saidapet,False,https://chennai.dcourts.gov.in/list-of-judges/,2026-12-07,PUBLIC_POSTING_NOT_ROSTER,False
+POST-102,PUB-078,B.Vaishnavi,XXXVI Magistrate (FTC III),MAGISTRATE,Saidapet,False,https://chennai.dcourts.gov.in/list-of-judges/,2026-12-07,PUBLIC_POSTING_NOT_ROSTER,False
+POST-103,PUB-079,S.Prince Samuvel Raj,XXVII Metropolitan/Judicial Magistrate,MAGISTRATE,Saidapet,False,https://chennai.dcourts.gov.in/list-of-judges/,2026-12-07,PUBLIC_POSTING_NOT_ROSTER,False
+POST-104,PUB-080,A.K.N.Chandra Praba,XXXVIII Magistrate (NI Act FTC),NI_ACT,Saidapet,False,https://chennai.dcourts.gov.in/list-of-judges/,2026-12-07,PUBLIC_POSTING_NOT_ROSTER,False

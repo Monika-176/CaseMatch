@@ -1,0 +1,31 @@
+import React, { act } from 'react';
+import { createRoot } from 'react-dom/client';
+import { Simulate } from 'react-dom/test-utils';
+import { MemoryRouter } from 'react-router-dom';
+import { FilingPage, AuthorityPage, DemoBanner } from './Feature1Pages';
+import api from '../utils/api';
+jest.mock('../utils/api',()=>({get:jest.fn(),post:jest.fn(),put:jest.fn()}));
+jest.mock('../context/AuthContext',()=>({useAuth:()=>({user:{role:'citizen'}})}));
+let container,root;
+beforeEach(()=>{global.IS_REACT_ACT_ENVIRONMENT=true;container=document.createElement('div');document.body.appendChild(container);root=createRoot(container);jest.clearAllMocks();});
+afterEach(async()=>{await act(async()=>root.unmount());container.remove();});
+const mount=async node=>act(async()=>{root.render(<MemoryRouter future={{v7_startTransition:true,v7_relativeSplatPath:true}}>{node}</MemoryRouter>);});
+const button=text=>[...container.querySelectorAll('button')].find(b=>b.textContent.includes(text));
+test('direct filing starts as an unverified draft with unknown complexity and no judge selection',async()=>{
+ api.get.mockImplementation(url=>Promise.resolve({data:{data:url==='/lawyers'?[]:{courts:[{court_id:'SIM-CIVIL_TRIAL',allocation_mode:'RANK'}],categories:[{category_id:'C1',category:'CIVIL',subcategory:'property dispute',proceeding:'ORIGINAL'}]}}}));
+ api.post.mockResolvedValue({data:{data:{filing_reference:'NEW-DYNAMIC'}}});
+ await mount(<><DemoBanner/><FilingPage/></>);
+ expect(container.textContent).toContain('SYNTHETIC PROTOTYPE');expect(container.textContent).toContain('Direct filing');
+ const fields=[...container.querySelectorAll('label')];const control=label=>fields.find(l=>l.textContent.startsWith(label)).querySelector('input,textarea,select');
+ await act(async()=>{Simulate.change(control('Case title'),{target:{value:'Synthetic UI filing'}});Simulate.change(control('Case summary'),{target:{value:'A fictional property dispute'}});Simulate.change(control('Requested demo court'),{target:{value:'SIM-CIVIL_TRIAL'}});});
+ await act(async()=>Simulate.submit(container.querySelector('form')));
+ expect(api.post).toHaveBeenCalledTimes(1);const [url,body]=api.post.mock.calls[0];expect(url).toBe('/cases');expect(body.title).toBe('Synthetic UI filing');expect(body).not.toHaveProperty('judge_id');expect(body).not.toHaveProperty('registry_verified');expect(body).not.toHaveProperty('complexity_inputs');expect(container.textContent).toContain('NEW-DYNAMIC');
+});
+test('authority fixed roster has no ranking score and cannot approve without explicit selection',async()=>{
+ const c={_id:'case1',title:'Synthetic fixed filing',case_number:'DEMO/1',version:2,status:'AUTHORITY_REVIEW',court_id:'SIM-MAG-EG-II',status_history:[]};
+ api.get.mockImplementation(url=>Promise.resolve({data:{data:url.endsWith('/pending')?[c]:{case:c,judges:[{judge_id:'DEMO-J007'}],clearances:[],audit:[],recommendations:[{status:'READY',recommendation_id:'r1',result:{mode:'FIXED',recommendations:[{judge_id:'DEMO-J007',score:null}],exclusions:[]}}]}}}));
+ await mount(<AuthorityPage/>);await act(async()=>button('Synthetic fixed filing').click());
+ expect(container.textContent).toContain('designated roster');expect(container.textContent).not.toContain('Variance before');expect(button('Approve allocation').disabled).toBe(true);
+ await act(async()=>Simulate.change(container.querySelector('input[type=radio]')));expect(button('Approve allocation').disabled).toBe(false);expect(api.post).not.toHaveBeenCalled();
+});
+test('API errors have an accessible visible state',async()=>{api.get.mockRejectedValue({response:{data:{message:'Court permission required'}}});await mount(<AuthorityPage/>);expect(container.querySelector('[role=alert]').textContent).toBe('Court permission required');});

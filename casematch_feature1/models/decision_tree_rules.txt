@@ -1,0 +1,409 @@
+|--- expert_evidence <= 0.50
+|   |--- witnesses <= 6.50
+|   |   |--- documents <= 148.50
+|   |   |   |--- documents <= 49.50
+|   |   |   |   |--- stage_code <= 1.50
+|   |   |   |   |   |--- related_cases <= 1.50
+|   |   |   |   |   |   |--- class: LOW
+|   |   |   |   |   |--- related_cases >  1.50
+|   |   |   |   |   |   |--- documents <= 29.50
+|   |   |   |   |   |   |   |--- class: LOW
+|   |   |   |   |   |   |--- documents >  29.50
+|   |   |   |   |   |   |   |--- class: LOW
+|   |   |   |   |--- stage_code >  1.50
+|   |   |   |   |   |--- related_cases <= 3.50
+|   |   |   |   |   |   |--- related_cases <= 0.50
+|   |   |   |   |   |   |   |--- class: LOW
+|   |   |   |   |   |   |--- related_cases >  0.50
+|   |   |   |   |   |   |   |--- class: LOW
+|   |   |   |   |   |--- related_cases >  3.50
+|   |   |   |   |   |   |--- class: LOW
+|   |   |   |--- documents >  49.50
+|   |   |   |   |--- stage_code <= 1.50
+|   |   |   |   |   |--- parties <= 4.50
+|   |   |   |   |   |   |--- related_cases <= 2.50
+|   |   |   |   |   |   |   |--- class: LOW
+|   |   |   |   |   |   |--- related_cases >  2.50
+|   |   |   |   |   |   |   |--- class: MEDIUM
+|   |   |   |   |   |--- parties >  4.50
+|   |   |   |   |   |   |--- class: MEDIUM
+|   |   |   |   |--- stage_code >  1.50
+|   |   |   |   |   |--- charges <= 2.50
+|   |   |   |   |   |   |--- issues <= 3.50
+|   |   |   |   |   |   |   |--- class: LOW
+|   |   |   |   |   |   |--- issues >  3.50
+|   |   |   |   |   |   |   |--- documents <= 101.00
+|   |   |   |   |   |   |   |   |--- class: LOW
+|   |   |   |   |   |   |   |--- documents >  101.00
+|   |   |   |   |   |   |   |   |--- class: LOW
+|   |   |   |   |   |--- charges >  2.50
+|   |   |   |   |   |   |--- issues <= 3.50
+|   |   |   |   |   |   |   |--- parties <= 6.50
+|   |   |   |   |   |   |   |   |--- class: LOW
+|   |   |   |   |   |   |   |--- parties >  6.50
+|   |   |   |   |   |   |   |   |--- class: LOW
+|   |   |   |   |   |   |--- issues >  3.50
+|   |   |   |   |   |   |   |--- documents <= 85.00
+|   |   |   |   |   |   |   |   |--- class: MEDIUM
+|   |   |   |   |   |   |   |--- documents >  85.00
+|   |   |   |   |   |   |   |   |--- class: MEDIUM
+|   |   |--- documents >  148.50
+|   |   |   |--- parties <= 4.50
+|   |   |   |   |--- stage_code <= 1.50
+|   |   |   |   |   |--- class: MEDIUM
+|   |   |   |   |--- stage_code >  1.50
+|   |   |   |   |   |--- charges <= 2.50
+|   |   |   |   |   |   |--- class: LOW
+|   |   |   |   |   |--- charges >  2.50
+|   |   |   |   |   |   |--- class: MEDIUM
+|   |   |   |--- parties >  4.50
+|   |   |   |   |--- documents <= 233.50
+|   |   |   |   |   |--- charges <= 3.50
+|   |   |   |   |   |   |--- class: MEDIUM
+|   |   |   |   |   |--- charges >  3.50
+|   |   |   |   |   |   |--- related_cases <= 2.50
+|   |   |   |   |   |   |   |--- class: MEDIUM
+|   |   |   |   |   |   |--- related_cases >  2.50
+|   |   |   |   |   |   |   |--- class: MEDIUM
+|   |   |   |   |--- documents >  233.50
+|   |   |   |   |   |--- class: MEDIUM
+|   |--- witnesses >  6.50
+|   |   |--- documents <= 55.50
+|   |   |   |--- issues <= 3.50
+|   |   |   |   |--- charges <= 2.50
+|   |   |   |   |   |--- related_cases <= 2.50
+|   |   |   |   |   |   |--- parties <= 5.00
+|   |   |   |   |   |   |   |--- class: LOW
+|   |   |   |   |   |   |--- parties >  5.00
+|   |   |   |   |   |   |   |--- class: LOW
+|   |   |   |   |   |--- related_cases >  2.50
+|   |   |   |   |   |   |--- class: LOW
+|   |   |   |   |--- charges >  2.50
+|   |   |   |   |   |--- stage_code <= 1.50
+|   |   |   |   |   |   |--- class: MEDIUM
+|   |   |   |   |   |--- stage_code >  1.50
+|   |   |   |   |   |   |--- class: LOW
+|   |   |   |--- issues >  3.50
+|   |   |   |   |--- witnesses <= 15.50
+|   |   |   |   |   |--- stage_code <= 1.50
+|   |   |   |   |   |   |--- class: MEDIUM
+|   |   |   |   |   |--- stage_code >  1.50
+|   |   |   |   |   |   |--- charges <= 2.50
+|   |   |   |   |   |   |   |--- class: LOW
+|   |   |   |   |   |   |--- charges >  2.50
+|   |   |   |   |   |   |   |--- class: MEDIUM
+|   |   |   |   |--- witnesses >  15.50
+|   |   |   |   |   |--- stage_code <= 1.50
+|   |   |   |   |   |   |--- charges <= 2.50
+|   |   |   |   |   |   |   |--- class: MEDIUM
+|   |   |   |   |   |   |--- charges >  2.50
+|   |   |   |   |   |   |   |--- related_cases <= 1.50
+|   |   |   |   |   |   |   |   |--- class: MEDIUM
+|   |   |   |   |   |   |   |--- related_cases >  1.50
+|   |   |   |   |   |   |   |   |--- class: HIGH
+|   |   |   |   |   |--- stage_code >  1.50
+|   |   |   |   |   |   |--- related_cases <= 1.50
+|   |   |   |   |   |   |   |--- class: MEDIUM
+|   |   |   |   |   |   |--- related_cases >  1.50
+|   |   |   |   |   |   |   |--- class: MEDIUM
+|   |   |--- documents >  55.50
+|   |   |   |--- stage_code <= 1.50
+|   |   |   |   |--- witnesses <= 15.50
+|   |   |   |   |   |--- documents <= 145.00
+|   |   |   |   |   |   |--- witnesses <= 13.50
+|   |   |   |   |   |   |   |--- issues <= 3.50
+|   |   |   |   |   |   |   |   |--- class: MEDIUM
+|   |   |   |   |   |   |   |--- issues >  3.50
+|   |   |   |   |   |   |   |   |--- class: MEDIUM
+|   |   |   |   |   |   |--- witnesses >  13.50
+|   |   |   |   |   |   |   |--- documents <= 82.50
+|   |   |   |   |   |   |   |   |--- class: MEDIUM
+|   |   |   |   |   |   |   |--- documents >  82.50
+|   |   |   |   |   |   |   |   |--- class: LOW
+|   |   |   |   |   |--- documents >  145.00
+|   |   |   |   |   |   |--- charges <= 2.50
+|   |   |   |   |   |   |   |--- issues <= 4.50
+|   |   |   |   |   |   |   |   |--- class: MEDIUM
+|   |   |   |   |   |   |   |--- issues >  4.50
+|   |   |   |   |   |   |   |   |--- class: MEDIUM
+|   |   |   |   |   |   |--- charges >  2.50
+|   |   |   |   |   |   |   |--- parties <= 4.50
+|   |   |   |   |   |   |   |   |--- class: MEDIUM
+|   |   |   |   |   |   |   |--- parties >  4.50
+|   |   |   |   |   |   |   |   |--- class: HIGH
+|   |   |   |   |--- witnesses >  15.50
+|   |   |   |   |   |--- documents <= 146.00
+|   |   |   |   |   |   |--- related_cases <= 1.50
+|   |   |   |   |   |   |   |--- charges <= 4.50
+|   |   |   |   |   |   |   |   |--- class: MEDIUM
+|   |   |   |   |   |   |   |--- charges >  4.50
+|   |   |   |   |   |   |   |   |--- class: HIGH
+|   |   |   |   |   |   |--- related_cases >  1.50
+|   |   |   |   |   |   |   |--- issues <= 3.50
+|   |   |   |   |   |   |   |   |--- class: MEDIUM
+|   |   |   |   |   |   |   |--- issues >  3.50
+|   |   |   |   |   |   |   |   |--- class: HIGH
+|   |   |   |   |   |--- documents >  146.00
+|   |   |   |   |   |   |--- parties <= 4.50
+|   |   |   |   |   |   |   |--- charges <= 2.50
+|   |   |   |   |   |   |   |   |--- class: MEDIUM
+|   |   |   |   |   |   |   |--- charges >  2.50
+|   |   |   |   |   |   |   |   |--- class: HIGH
+|   |   |   |   |   |   |--- parties >  4.50
+|   |   |   |   |   |   |   |--- issues <= 2.50
+|   |   |   |   |   |   |   |   |--- class: HIGH
+|   |   |   |   |   |   |   |--- issues >  2.50
+|   |   |   |   |   |   |   |   |--- class: HIGH
+|   |   |   |--- stage_code >  1.50
+|   |   |   |   |--- parties <= 3.50
+|   |   |   |   |   |--- related_cases <= 1.50
+|   |   |   |   |   |   |--- charges <= 1.50
+|   |   |   |   |   |   |   |--- class: LOW
+|   |   |   |   |   |   |--- charges >  1.50
+|   |   |   |   |   |   |   |--- documents <= 162.00
+|   |   |   |   |   |   |   |   |--- class: LOW
+|   |   |   |   |   |   |   |--- documents >  162.00
+|   |   |   |   |   |   |   |   |--- class: MEDIUM
+|   |   |   |   |   |--- related_cases >  1.50
+|   |   |   |   |   |   |--- issues <= 6.50
+|   |   |   |   |   |   |   |--- issues <= 1.50
+|   |   |   |   |   |   |   |   |--- class: MEDIUM
+|   |   |   |   |   |   |   |--- issues >  1.50
+|   |   |   |   |   |   |   |   |--- class: MEDIUM
+|   |   |   |   |   |   |--- issues >  6.50
+|   |   |   |   |   |   |   |--- class: MEDIUM
+|   |   |   |   |--- parties >  3.50
+|   |   |   |   |   |--- witnesses <= 16.50
+|   |   |   |   |   |   |--- documents <= 152.50
+|   |   |   |   |   |   |   |--- class: MEDIUM
+|   |   |   |   |   |   |--- documents >  152.50
+|   |   |   |   |   |   |   |--- issues <= 3.50
+|   |   |   |   |   |   |   |   |--- class: MEDIUM
+|   |   |   |   |   |   |   |--- issues >  3.50
+|   |   |   |   |   |   |   |   |--- class: MEDIUM
+|   |   |   |   |   |--- witnesses >  16.50
+|   |   |   |   |   |   |--- related_cases <= 1.50
+|   |   |   |   |   |   |   |--- documents <= 159.50
+|   |   |   |   |   |   |   |   |--- class: MEDIUM
+|   |   |   |   |   |   |   |--- documents >  159.50
+|   |   |   |   |   |   |   |   |--- class: MEDIUM
+|   |   |   |   |   |   |--- related_cases >  1.50
+|   |   |   |   |   |   |   |--- charges <= 2.50
+|   |   |   |   |   |   |   |   |--- class: MEDIUM
+|   |   |   |   |   |   |   |--- charges >  2.50
+|   |   |   |   |   |   |   |   |--- class: HIGH
+|--- expert_evidence >  0.50
+|   |--- witnesses <= 15.50
+|   |   |--- documents <= 51.50
+|   |   |   |--- stage_code <= 1.50
+|   |   |   |   |--- witnesses <= 8.50
+|   |   |   |   |   |--- documents <= 13.50
+|   |   |   |   |   |   |--- class: LOW
+|   |   |   |   |   |--- documents >  13.50
+|   |   |   |   |   |   |--- charges <= 4.50
+|   |   |   |   |   |   |   |--- witnesses <= 5.50
+|   |   |   |   |   |   |   |   |--- class: MEDIUM
+|   |   |   |   |   |   |   |--- witnesses >  5.50
+|   |   |   |   |   |   |   |   |--- class: MEDIUM
+|   |   |   |   |   |   |--- charges >  4.50
+|   |   |   |   |   |   |   |--- class: MEDIUM
+|   |   |   |   |--- witnesses >  8.50
+|   |   |   |   |   |--- issues <= 3.50
+|   |   |   |   |   |   |--- charges <= 2.50
+|   |   |   |   |   |   |   |--- class: MEDIUM
+|   |   |   |   |   |   |--- charges >  2.50
+|   |   |   |   |   |   |   |--- class: HIGH
+|   |   |   |   |   |--- issues >  3.50
+|   |   |   |   |   |   |--- related_cases <= 2.50
+|   |   |   |   |   |   |   |--- class: HIGH
+|   |   |   |   |   |   |--- related_cases >  2.50
+|   |   |   |   |   |   |   |--- class: HIGH
+|   |   |   |--- stage_code >  1.50
+|   |   |   |   |--- related_cases <= 1.50
+|   |   |   |   |   |--- charges <= 2.50
+|   |   |   |   |   |   |--- class: LOW
+|   |   |   |   |   |--- charges >  2.50
+|   |   |   |   |   |   |--- charges <= 4.50
+|   |   |   |   |   |   |   |--- class: MEDIUM
+|   |   |   |   |   |   |--- charges >  4.50
+|   |   |   |   |   |   |   |--- class: MEDIUM
+|   |   |   |   |--- related_cases >  1.50
+|   |   |   |   |   |--- documents <= 47.50
+|   |   |   |   |   |   |--- charges <= 4.50
+|   |   |   |   |   |   |   |--- class: MEDIUM
+|   |   |   |   |   |   |--- charges >  4.50
+|   |   |   |   |   |   |   |--- class: MEDIUM
+|   |   |   |   |   |--- documents >  47.50
+|   |   |   |   |   |   |--- class: MEDIUM
+|   |   |--- documents >  51.50
+|   |   |   |--- stage_code <= 1.50
+|   |   |   |   |--- documents <= 153.50
+|   |   |   |   |   |--- parties <= 4.50
+|   |   |   |   |   |   |--- related_cases <= 2.50
+|   |   |   |   |   |   |   |--- charges <= 3.50
+|   |   |   |   |   |   |   |   |--- class: MEDIUM
+|   |   |   |   |   |   |   |--- charges >  3.50
+|   |   |   |   |   |   |   |   |--- class: MEDIUM
+|   |   |   |   |   |   |--- related_cases >  2.50
+|   |   |   |   |   |   |   |--- witnesses <= 5.50
+|   |   |   |   |   |   |   |   |--- class: MEDIUM
+|   |   |   |   |   |   |   |--- witnesses >  5.50
+|   |   |   |   |   |   |   |   |--- class: HIGH
+|   |   |   |   |   |--- parties >  4.50
+|   |   |   |   |   |   |--- charges <= 1.50
+|   |   |   |   |   |   |   |--- related_cases <= 1.50
+|   |   |   |   |   |   |   |   |--- class: HIGH
+|   |   |   |   |   |   |   |--- related_cases >  1.50
+|   |   |   |   |   |   |   |   |--- class: HIGH
+|   |   |   |   |   |   |--- charges >  1.50
+|   |   |   |   |   |   |   |--- charges <= 2.50
+|   |   |   |   |   |   |   |   |--- class: HIGH
+|   |   |   |   |   |   |   |--- charges >  2.50
+|   |   |   |   |   |   |   |   |--- class: HIGH
+|   |   |   |   |--- documents >  153.50
+|   |   |   |   |   |--- issues <= 4.50
+|   |   |   |   |   |   |--- charges <= 0.50
+|   |   |   |   |   |   |   |--- class: HIGH
+|   |   |   |   |   |   |--- charges >  0.50
+|   |   |   |   |   |   |   |--- parties <= 4.50
+|   |   |   |   |   |   |   |   |--- class: HIGH
+|   |   |   |   |   |   |   |--- parties >  4.50
+|   |   |   |   |   |   |   |   |--- class: HIGH
+|   |   |   |   |   |--- issues >  4.50
+|   |   |   |   |   |   |--- charges <= 2.50
+|   |   |   |   |   |   |   |--- witnesses <= 2.50
+|   |   |   |   |   |   |   |   |--- class: HIGH
+|   |   |   |   |   |   |   |--- witnesses >  2.50
+|   |   |   |   |   |   |   |   |--- class: HIGH
+|   |   |   |   |   |   |--- charges >  2.50
+|   |   |   |   |   |   |   |--- witnesses <= 6.50
+|   |   |   |   |   |   |   |   |--- class: HIGH
+|   |   |   |   |   |   |   |--- witnesses >  6.50
+|   |   |   |   |   |   |   |   |--- class: VERY_HIGH
+|   |   |   |--- stage_code >  1.50
+|   |   |   |   |--- witnesses <= 6.50
+|   |   |   |   |   |--- parties <= 5.50
+|   |   |   |   |   |   |--- documents <= 156.50
+|   |   |   |   |   |   |   |--- witnesses <= 1.50
+|   |   |   |   |   |   |   |   |--- class: MEDIUM
+|   |   |   |   |   |   |   |--- witnesses >  1.50
+|   |   |   |   |   |   |   |   |--- class: MEDIUM
+|   |   |   |   |   |   |--- documents >  156.50
+|   |   |   |   |   |   |   |--- parties <= 3.50
+|   |   |   |   |   |   |   |   |--- class: MEDIUM
+|   |   |   |   |   |   |   |--- parties >  3.50
+|   |   |   |   |   |   |   |   |--- class: MEDIUM
+|   |   |   |   |   |--- parties >  5.50
+|   |   |   |   |   |   |--- issues <= 3.50
+|   |   |   |   |   |   |   |--- documents <= 151.50
+|   |   |   |   |   |   |   |   |--- class: MEDIUM
+|   |   |   |   |   |   |   |--- documents >  151.50
+|   |   |   |   |   |   |   |   |--- class: MEDIUM
+|   |   |   |   |   |   |--- issues >  3.50
+|   |   |   |   |   |   |   |--- related_cases <= 1.50
+|   |   |   |   |   |   |   |   |--- class: MEDIUM
+|   |   |   |   |   |   |   |--- related_cases >  1.50
+|   |   |   |   |   |   |   |   |--- class: HIGH
+|   |   |   |   |--- witnesses >  6.50
+|   |   |   |   |   |--- issues <= 3.50
+|   |   |   |   |   |   |--- related_cases <= 1.50
+|   |   |   |   |   |   |   |--- witnesses <= 11.50
+|   |   |   |   |   |   |   |   |--- class: MEDIUM
+|   |   |   |   |   |   |   |--- witnesses >  11.50
+|   |   |   |   |   |   |   |   |--- class: MEDIUM
+|   |   |   |   |   |   |--- related_cases >  1.50
+|   |   |   |   |   |   |   |--- charges <= 2.50
+|   |   |   |   |   |   |   |   |--- class: MEDIUM
+|   |   |   |   |   |   |   |--- charges >  2.50
+|   |   |   |   |   |   |   |   |--- class: HIGH
+|   |   |   |   |   |--- issues >  3.50
+|   |   |   |   |   |   |--- parties <= 3.50
+|   |   |   |   |   |   |   |--- documents <= 159.00
+|   |   |   |   |   |   |   |   |--- class: MEDIUM
+|   |   |   |   |   |   |   |--- documents >  159.00
+|   |   |   |   |   |   |   |   |--- class: HIGH
+|   |   |   |   |   |   |--- parties >  3.50
+|   |   |   |   |   |   |   |--- charges <= 0.50
+|   |   |   |   |   |   |   |   |--- class: HIGH
+|   |   |   |   |   |   |   |--- charges >  0.50
+|   |   |   |   |   |   |   |   |--- class: HIGH
+|   |--- witnesses >  15.50
+|   |   |--- issues <= 3.50
+|   |   |   |--- documents <= 175.00
+|   |   |   |   |--- documents <= 17.00
+|   |   |   |   |   |--- class: MEDIUM
+|   |   |   |   |--- documents >  17.00
+|   |   |   |   |   |--- related_cases <= 1.50
+|   |   |   |   |   |   |--- documents <= 148.00
+|   |   |   |   |   |   |   |--- stage_code <= 1.50
+|   |   |   |   |   |   |   |   |--- class: HIGH
+|   |   |   |   |   |   |   |--- stage_code >  1.50
+|   |   |   |   |   |   |   |   |--- class: MEDIUM
+|   |   |   |   |   |   |--- documents >  148.00
+|   |   |   |   |   |   |   |--- class: HIGH
+|   |   |   |   |   |--- related_cases >  1.50
+|   |   |   |   |   |   |--- documents <= 29.00
+|   |   |   |   |   |   |   |--- class: HIGH
+|   |   |   |   |   |   |--- documents >  29.00
+|   |   |   |   |   |   |   |--- parties <= 2.50
+|   |   |   |   |   |   |   |   |--- class: HIGH
+|   |   |   |   |   |   |   |--- parties >  2.50
+|   |   |   |   |   |   |   |   |--- class: HIGH
+|   |   |   |--- documents >  175.00
+|   |   |   |   |--- witnesses <= 20.50
+|   |   |   |   |   |--- stage_code <= 0.50
+|   |   |   |   |   |   |--- class: HIGH
+|   |   |   |   |   |--- stage_code >  0.50
+|   |   |   |   |   |   |--- class: HIGH
+|   |   |   |   |--- witnesses >  20.50
+|   |   |   |   |   |--- stage_code <= 1.50
+|   |   |   |   |   |   |--- class: VERY_HIGH
+|   |   |   |   |   |--- stage_code >  1.50
+|   |   |   |   |   |   |--- parties <= 5.50
+|   |   |   |   |   |   |   |--- class: HIGH
+|   |   |   |   |   |   |--- parties >  5.50
+|   |   |   |   |   |   |   |--- class: HIGH
+|   |   |--- issues >  3.50
+|   |   |   |--- documents <= 52.00
+|   |   |   |   |--- parties <= 4.50
+|   |   |   |   |   |--- class: HIGH
+|   |   |   |   |--- parties >  4.50
+|   |   |   |   |   |--- charges <= 1.50
+|   |   |   |   |   |   |--- class: HIGH
+|   |   |   |   |   |--- charges >  1.50
+|   |   |   |   |   |   |--- documents <= 13.50
+|   |   |   |   |   |   |   |--- class: HIGH
+|   |   |   |   |   |   |--- documents >  13.50
+|   |   |   |   |   |   |   |--- class: HIGH
+|   |   |   |--- documents >  52.00
+|   |   |   |   |--- stage_code <= 1.50
+|   |   |   |   |   |--- documents <= 140.00
+|   |   |   |   |   |   |--- charges <= 2.50
+|   |   |   |   |   |   |   |--- class: HIGH
+|   |   |   |   |   |   |--- charges >  2.50
+|   |   |   |   |   |   |   |--- related_cases <= 1.50
+|   |   |   |   |   |   |   |   |--- class: HIGH
+|   |   |   |   |   |   |   |--- related_cases >  1.50
+|   |   |   |   |   |   |   |   |--- class: VERY_HIGH
+|   |   |   |   |   |--- documents >  140.00
+|   |   |   |   |   |   |--- parties <= 3.50
+|   |   |   |   |   |   |   |--- class: VERY_HIGH
+|   |   |   |   |   |   |--- parties >  3.50
+|   |   |   |   |   |   |   |--- related_cases <= 1.50
+|   |   |   |   |   |   |   |   |--- class: VERY_HIGH
+|   |   |   |   |   |   |   |--- related_cases >  1.50
+|   |   |   |   |   |   |   |   |--- class: VERY_HIGH
+|   |   |   |   |--- stage_code >  1.50
+|   |   |   |   |   |--- documents <= 169.00
+|   |   |   |   |   |   |--- charges <= 0.50
+|   |   |   |   |   |   |   |--- class: HIGH
+|   |   |   |   |   |   |--- charges >  0.50
+|   |   |   |   |   |   |   |--- class: HIGH
+|   |   |   |   |   |--- documents >  169.00
+|   |   |   |   |   |   |--- related_cases <= 1.50
+|   |   |   |   |   |   |   |--- class: HIGH
+|   |   |   |   |   |   |--- related_cases >  1.50
+|   |   |   |   |   |   |   |--- parties <= 5.00
+|   |   |   |   |   |   |   |   |--- class: HIGH
+|   |   |   |   |   |   |   |--- parties >  5.00
+|   |   |   |   |   |   |   |   |--- class: VERY_HIGH

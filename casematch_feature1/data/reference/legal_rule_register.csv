@@ -1,0 +1,9 @@
+rule_id,topic,legal_reference,source_url,implementation_note,status
+L01,Magistrate make-over,BNSS 212,https://www.ncrb.mha.gov.in/uploads/SankalanPortal/ChaptersBNSS.html,Competent magistrate and authorized make-over,REQUIRES_LEGAL_VALIDATION
+L02,Sessions cognizance,BNSS 213,https://www.ncrb.mha.gov.in/uploads/SankalanPortal/ChaptersBNSS.html,Check committal or statutory exception,REQUIRES_LEGAL_VALIDATION
+L03,Additional Sessions trial,BNSS 214,https://www.ncrb.mha.gov.in/uploads/SankalanPortal/ChaptersBNSS.html,Require general or special order,REQUIRES_LEGAL_VALIDATION
+L04,Conviction appeal,BNSS 415,https://www.ncrb.mha.gov.in/uploads/SankalanPortal/ChaptersBNSS.html,Determine specific appeal route and exceptions,REQUIRES_LEGAL_VALIDATION
+L05,Sessions appeal assignment,BNSS 422,https://www.ncrb.mha.gov.in/uploads/SankalanPortal/ChaptersBNSS.html,Check authorized appeal make-over,REQUIRES_LEGAL_VALIDATION
+L06,Civil appeal,Chennai City Civil Court Act s15,https://www.casemine.com/act/in/5ed4fb59894ef23297d8c896,Check current amended law and appealability,REQUIRES_LEGAL_VALIDATION
+L07,Civil jurisdiction,CPC and current local notifications,https://www.indiacode.nic.in/,Obtain territorial and pecuniary thresholds,REQUIRES_LEGAL_VALIDATION
+L08,Family court jurisdiction,"Family Courts Act ss7,8,19",https://www.indiacode.nic.in/,Validate jurisdiction and appeal exceptions,REQUIRES_LEGAL_VALIDATION

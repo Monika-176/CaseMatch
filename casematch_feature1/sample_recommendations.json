@@ -1,0 +1,990 @@
+[
+  {
+    "case_id": "NEW-001",
+    "demo_only": true,
+    "model_version": "DEMO-1-8676df26b9c6",
+    "rule_version": "DEMO-1",
+    "exclusions": [
+      {
+        "judge_id": "DEMO-J001",
+        "reason_codes": [
+          "CONFLICT_BLOCK"
+        ]
+      }
+    ],
+    "recommendations": [
+      {
+        "judge_id": "DEMO-J003",
+        "score": 0.531053,
+        "capacity_score": 0.30210526315789477,
+        "availability_score": 0.6,
+        "balance_score": 1.0,
+        "workload_hours": 66.3,
+        "capacity_hours": 95.0,
+        "booked_hearing_hours": 38.0,
+        "pending_cases": 72,
+        "variance_before": 0.08655875462535483,
+        "variance_after": 0.07879808980541023,
+        "reason_codes": [
+          "SYNTHETIC_ELIGIBLE",
+          "CAPACITY_CALENDAR_RELATIVE_BALANCE"
+        ]
+      },
+      {
+        "judge_id": "DEMO-J006",
+        "score": 0.455933,
+        "capacity_score": 0.2222222222222222,
+        "availability_score": 0.5444444444444444,
+        "balance_score": 0.9074442366127212,
+        "workload_hours": 70.0,
+        "capacity_hours": 90.0,
+        "booked_hearing_hours": 41.0,
+        "pending_cases": 83,
+        "variance_before": 0.08655875462535483,
+        "variance_after": 0.08016811135050102,
+        "reason_codes": [
+          "SYNTHETIC_ELIGIBLE",
+          "CAPACITY_CALENDAR_RELATIVE_BALANCE"
+        ]
+      },
+      {
+        "judge_id": "DEMO-J005",
+        "score": 0.235449,
+        "capacity_score": 0,
+        "availability_score": 0.611764705882353,
+        "balance_score": 0.25959936506281367,
+        "workload_hours": 102.0,
+        "capacity_hours": 85.0,
+        "booked_hearing_hours": 33.0,
+        "pending_cases": 101,
+        "variance_before": 0.08655875462535483,
+        "variance_after": 0.089757589081738,
+        "reason_codes": [
+          "SYNTHETIC_ELIGIBLE",
+          "CAPACITY_CALENDAR_RELATIVE_BALANCE",
+          "CAPACITY_REVIEW_REQUIRED"
+        ]
+      },
+      {
+        "judge_id": "DEMO-J004",
+        "score": 0.17,
+        "capacity_score": 0,
+        "availability_score": 0.5666666666666667,
+        "balance_score": 0.0,
+        "workload_hours": 124.4,
+        "capacity_hours": 90.0,
+        "booked_hearing_hours": 39.0,
+        "pending_cases": 122,
+        "variance_before": 0.08655875462535483,
+        "variance_after": 0.09360021011593313,
+        "reason_codes": [
+          "SYNTHETIC_ELIGIBLE",
+          "CAPACITY_CALENDAR_RELATIVE_BALANCE",
+          "CAPACITY_REVIEW_REQUIRED"
+        ]
+      },
+      {
+        "judge_id": "DEMO-J002",
+        "score": 0.130667,
+        "capacity_score": 0,
+        "availability_score": 0.43333333333333335,
+        "balance_score": 0.003336192046372463,
+        "workload_hours": 124.2,
+        "capacity_hours": 90.0,
+        "booked_hearing_hours": 51.0,
+        "pending_cases": 124,
+        "variance_before": 0.08655875462535483,
+        "variance_after": 0.09355082739988371,
+        "reason_codes": [
+          "SYNTHETIC_ELIGIBLE",
+          "CAPACITY_CALENDAR_RELATIVE_BALANCE",
+          "CAPACITY_REVIEW_REQUIRED"
+        ]
+      }
+    ],
+    "planning_date": "2026-12-07",
+    "horizon_start": "2026-12-07",
+    "horizon_end": "2027-01-03",
+    "tie": false,
+    "tie_policy": "Scores rounded to 6 decimals; ties require an explicit reason and human choice; ID order is display only.",
+    "mode": "RANK",
+    "rule_evidence": {
+      "rule_id": "R-SIM-CIVIL_TRIAL",
+      "court_id": "SIM-CIVIL_TRIAL",
+      "court_pool": "CIVIL_TRIAL",
+      "proceeding": "ORIGINAL",
+      "allocation_mode": "RANK",
+      "rule_version": "DEMO-1",
+      "source": "SYNTHETIC",
+      "effective_from": "2026-12-01",
+      "effective_to": "2027-01-31",
+      "assignment_group": "SIM-CIVIL_TRIAL"
+    },
+    "eligible_count": 5,
+    "ineligible_count": 1,
+    "complexity": {
+      "complexity": "HIGH",
+      "effort_points": 5,
+      "prototype_hours": 5,
+      "decision_path": [
+        {
+          "feature": "expert_evidence",
+          "value": 1,
+          "operator": ">",
+          "threshold": 0.5
+        },
+        {
+          "feature": "witnesses",
+          "value": 16,
+          "operator": ">",
+          "threshold": 15.5
+        },
+        {
+          "feature": "issues",
+          "value": 3,
+          "operator": "<=",
+          "threshold": 3.5
+        },
+        {
+          "feature": "documents",
+          "value": 124,
+          "operator": "<=",
+          "threshold": 175.0
+        },
+        {
+          "feature": "documents",
+          "value": 124,
+          "operator": ">",
+          "threshold": 17.0
+        },
+        {
+          "feature": "related_cases",
+          "value": 2,
+          "operator": ">",
+          "threshold": 1.5
+        },
+        {
+          "feature": "documents",
+          "value": 124,
+          "operator": ">",
+          "threshold": 29.0
+        },
+        {
+          "feature": "parties",
+          "value": 6,
+          "operator": ">",
+          "threshold": 2.5
+        }
+      ],
+      "model_version": "DEMO-1-8676df26b9c6"
+    },
+    "status": "AUTHORITY_REVIEW",
+    "weights": {
+      "capacity": 0.5,
+      "availability": 0.3,
+      "balance": 0.2,
+      "version": "DEMO-W1"
+    }
+  },
+  {
+    "case_id": "NEW-002",
+    "demo_only": true,
+    "model_version": "DEMO-1-8676df26b9c6",
+    "rule_version": "DEMO-1",
+    "exclusions": [],
+    "recommendations": [
+      {
+        "judge_id": "DEMO-J007",
+        "score": null,
+        "reason_codes": [
+          "FIXED_DESIGNATED_ROSTER"
+        ]
+      }
+    ],
+    "planning_date": "2026-12-07",
+    "horizon_start": "2026-12-07",
+    "horizon_end": "2027-01-03",
+    "tie": false,
+    "tie_policy": "Scores rounded to 6 decimals; ties require an explicit reason and human choice; ID order is display only.",
+    "mode": "FIXED",
+    "rule_evidence": {
+      "rule_id": "R-SIM-MAG-EG-II",
+      "court_id": "SIM-MAG-EG-II",
+      "court_pool": "MAG_TRIAL",
+      "proceeding": "ORIGINAL",
+      "allocation_mode": "FIXED",
+      "rule_version": "DEMO-1",
+      "source": "SYNTHETIC",
+      "effective_from": "2026-12-01",
+      "effective_to": "2027-01-31",
+      "assignment_group": "SIM-MAG-EG-II"
+    },
+    "eligible_count": 1,
+    "ineligible_count": 0,
+    "complexity": {
+      "complexity": "LOW",
+      "effort_points": 1,
+      "prototype_hours": 1,
+      "decision_path": [
+        {
+          "feature": "expert_evidence",
+          "value": 0,
+          "operator": "<=",
+          "threshold": 0.5
+        },
+        {
+          "feature": "witnesses",
+          "value": 7,
+          "operator": ">",
+          "threshold": 6.5
+        },
+        {
+          "feature": "documents",
+          "value": 13,
+          "operator": "<=",
+          "threshold": 55.5
+        },
+        {
+          "feature": "issues",
+          "value": 1,
+          "operator": "<=",
+          "threshold": 3.5
+        },
+        {
+          "feature": "charges",
+          "value": 0,
+          "operator": "<=",
+          "threshold": 2.5
+        },
+        {
+          "feature": "related_cases",
+          "value": 2,
+          "operator": "<=",
+          "threshold": 2.5
+        },
+        {
+          "feature": "parties",
+          "value": 3,
+          "operator": "<=",
+          "threshold": 5.0
+        }
+      ],
+      "model_version": "DEMO-1-8676df26b9c6"
+    },
+    "status": "AUTHORITY_REVIEW"
+  },
+  {
+    "case_id": "NEW-003",
+    "demo_only": true,
+    "model_version": "DEMO-1-8676df26b9c6",
+    "rule_version": "DEMO-1",
+    "exclusions": [],
+    "recommendations": [
+      {
+        "judge_id": "DEMO-J015",
+        "score": 0.5335,
+        "capacity_score": 0.2829999999999999,
+        "availability_score": 0.64,
+        "balance_score": 1.0,
+        "workload_hours": 71.7,
+        "capacity_hours": 100.0,
+        "booked_hearing_hours": 36.0,
+        "pending_cases": 73,
+        "variance_before": 0.03545263458604054,
+        "variance_after": 0.03229818612829488,
+        "reason_codes": [
+          "SYNTHETIC_ELIGIBLE",
+          "CAPACITY_CALENDAR_RELATIVE_BALANCE"
+        ]
+      },
+      {
+        "judge_id": "DEMO-J012",
+        "score": 0.335425,
+        "capacity_score": 0.052999999999999936,
+        "availability_score": 0.62,
+        "balance_score": 0.6146271528035823,
+        "workload_hours": 94.7,
+        "capacity_hours": 100.0,
+        "booked_hearing_hours": 38.0,
+        "pending_cases": 94,
+        "variance_before": 0.03545263458604054,
+        "variance_after": 0.03459818612829487,
+        "reason_codes": [
+          "SYNTHETIC_ELIGIBLE",
+          "CAPACITY_CALENDAR_RELATIVE_BALANCE"
+        ]
+      },
+      {
+        "judge_id": "DEMO-J013",
+        "score": 0.268433,
+        "capacity_score": 0,
+        "availability_score": 0.5777777777777777,
+        "balance_score": 0.47549583888584107,
+        "workload_hours": 92.6,
+        "capacity_hours": 90.0,
+        "booked_hearing_hours": 38.0,
+        "pending_cases": 96,
+        "variance_before": 0.03545263458604054,
+        "variance_after": 0.03542855605274288,
+        "reason_codes": [
+          "SYNTHETIC_ELIGIBLE",
+          "CAPACITY_CALENDAR_RELATIVE_BALANCE",
+          "CAPACITY_REVIEW_REQUIRED"
+        ]
+      },
+      {
+        "judge_id": "DEMO-J010",
+        "score": 0.264524,
+        "capacity_score": 0,
+        "availability_score": 0.5894736842105263,
+        "balance_score": 0.43841040374766765,
+        "workload_hours": 99.8,
+        "capacity_hours": 95.0,
+        "booked_hearing_hours": 39.0,
+        "pending_cases": 102,
+        "variance_before": 0.03545263458604054,
+        "variance_after": 0.03564989105711158,
+        "reason_codes": [
+          "SYNTHETIC_ELIGIBLE",
+          "CAPACITY_CALENDAR_RELATIVE_BALANCE",
+          "CAPACITY_REVIEW_REQUIRED"
+        ]
+      },
+      {
+        "judge_id": "DEMO-J011",
+        "score": 0.190588,
+        "capacity_score": 0,
+        "availability_score": 0.6352941176470588,
+        "balance_score": 0.0,
+        "workload_hours": 107.9,
+        "capacity_hours": 85.0,
+        "booked_hearing_hours": 31.0,
+        "pending_cases": 113,
+        "variance_before": 0.03545263458604054,
+        "variance_after": 0.038266432248208256,
+        "reason_codes": [
+          "SYNTHETIC_ELIGIBLE",
+          "CAPACITY_CALENDAR_RELATIVE_BALANCE",
+          "CAPACITY_REVIEW_REQUIRED"
+        ]
+      },
+      {
+        "judge_id": "DEMO-J014",
+        "score": 0.182274,
+        "capacity_score": 0,
+        "availability_score": 0.5578947368421052,
+        "balance_score": 0.07452709385727661,
+        "workload_hours": 119.4,
+        "capacity_hours": 95.0,
+        "booked_hearing_hours": 42.0,
+        "pending_cases": 123,
+        "variance_before": 0.03545263458604054,
+        "variance_after": 0.037821636209466145,
+        "reason_codes": [
+          "SYNTHETIC_ELIGIBLE",
+          "CAPACITY_CALENDAR_RELATIVE_BALANCE",
+          "CAPACITY_REVIEW_REQUIRED"
+        ]
+      }
+    ],
+    "planning_date": "2026-12-07",
+    "horizon_start": "2026-12-07",
+    "horizon_end": "2027-01-03",
+    "tie": false,
+    "tie_policy": "Scores rounded to 6 decimals; ties require an explicit reason and human choice; ID order is display only.",
+    "mode": "RANK",
+    "rule_evidence": {
+      "rule_id": "R-SIM-SESSIONS_TRIAL",
+      "court_id": "SIM-SESSIONS_TRIAL",
+      "court_pool": "SESSIONS_TRIAL",
+      "proceeding": "ORIGINAL",
+      "allocation_mode": "RANK",
+      "rule_version": "DEMO-1",
+      "source": "SYNTHETIC",
+      "effective_from": "2026-12-01",
+      "effective_to": "2027-01-31",
+      "assignment_group": "SIM-SESSIONS_TRIAL"
+    },
+    "eligible_count": 6,
+    "ineligible_count": 0,
+    "complexity": {
+      "complexity": "MEDIUM",
+      "effort_points": 3,
+      "prototype_hours": 3,
+      "decision_path": [
+        {
+          "feature": "expert_evidence",
+          "value": 0,
+          "operator": "<=",
+          "threshold": 0.5
+        },
+        {
+          "feature": "witnesses",
+          "value": 12,
+          "operator": ">",
+          "threshold": 6.5
+        },
+        {
+          "feature": "documents",
+          "value": 166,
+          "operator": ">",
+          "threshold": 55.5
+        },
+        {
+          "feature": "stage_code",
+          "value": 2,
+          "operator": ">",
+          "threshold": 1.5
+        },
+        {
+          "feature": "parties",
+          "value": 6,
+          "operator": ">",
+          "threshold": 3.5
+        },
+        {
+          "feature": "witnesses",
+          "value": 12,
+          "operator": "<=",
+          "threshold": 16.5
+        },
+        {
+          "feature": "documents",
+          "value": 166,
+          "operator": ">",
+          "threshold": 152.5
+        },
+        {
+          "feature": "issues",
+          "value": 5,
+          "operator": ">",
+          "threshold": 3.5
+        }
+      ],
+      "model_version": "DEMO-1-8676df26b9c6"
+    },
+    "status": "AUTHORITY_REVIEW",
+    "weights": {
+      "capacity": 0.5,
+      "availability": 0.3,
+      "balance": 0.2,
+      "version": "DEMO-W1"
+    }
+  },
+  {
+    "case_id": "NEW-004",
+    "demo_only": true,
+    "model_version": "DEMO-1-8676df26b9c6",
+    "rule_version": "DEMO-1",
+    "exclusions": [],
+    "recommendations": [
+      {
+        "judge_id": "DEMO-J017",
+        "score": 0.598947,
+        "capacity_score": 0.4,
+        "availability_score": 0.6631578947368421,
+        "balance_score": 1.0,
+        "workload_hours": 57.0,
+        "capacity_hours": 95.0,
+        "booked_hearing_hours": 32.0,
+        "pending_cases": 70,
+        "variance_before": 0.09632691235457062,
+        "variance_after": 0.08732657994459832,
+        "reason_codes": [
+          "SYNTHETIC_ELIGIBLE",
+          "CAPACITY_CALENDAR_RELATIVE_BALANCE"
+        ]
+      },
+      {
+        "judge_id": "DEMO-J019",
+        "score": 0.471941,
+        "capacity_score": 0.254,
+        "availability_score": 0.63,
+        "balance_score": 0.7797055393585998,
+        "workload_hours": 74.6,
+        "capacity_hours": 100.0,
+        "booked_hearing_hours": 37.0,
+        "pending_cases": 76,
+        "variance_before": 0.09632691235457062,
+        "variance_after": 0.090675543933518,
+        "reason_codes": [
+          "SYNTHETIC_ELIGIBLE",
+          "CAPACITY_CALENDAR_RELATIVE_BALANCE"
+        ]
+      },
+      {
+        "judge_id": "DEMO-J018",
+        "score": 0.186316,
+        "capacity_score": 0,
+        "availability_score": 0.6210526315789474,
+        "balance_score": 0.0,
+        "workload_hours": 125.6,
+        "capacity_hours": 95.0,
+        "booked_hearing_hours": 36.0,
+        "pending_cases": 113,
+        "variance_before": 0.09632691235457062,
+        "variance_after": 0.10252879601108031,
+        "reason_codes": [
+          "SYNTHETIC_ELIGIBLE",
+          "CAPACITY_CALENDAR_RELATIVE_BALANCE",
+          "CAPACITY_REVIEW_REQUIRED"
+        ]
+      },
+      {
+        "judge_id": "DEMO-J020",
+        "score": 0.176989,
+        "capacity_score": 0,
+        "availability_score": 0.5578947368421052,
+        "balance_score": 0.048104956268220436,
+        "workload_hours": 122.3,
+        "capacity_hours": 95.0,
+        "booked_hearing_hours": 42.0,
+        "pending_cases": 119,
+        "variance_before": 0.09632691235457062,
+        "variance_after": 0.10179749407202215,
+        "reason_codes": [
+          "SYNTHETIC_ELIGIBLE",
+          "CAPACITY_CALENDAR_RELATIVE_BALANCE",
+          "CAPACITY_REVIEW_REQUIRED"
+        ]
+      },
+      {
+        "judge_id": "DEMO-J016",
+        "score": 0.164358,
+        "capacity_score": 0,
+        "availability_score": 0.5157894736842106,
+        "balance_score": 0.048104956268220436,
+        "workload_hours": 122.3,
+        "capacity_hours": 95.0,
+        "booked_hearing_hours": 46.0,
+        "pending_cases": 125,
+        "variance_before": 0.09632691235457062,
+        "variance_after": 0.10179749407202215,
+        "reason_codes": [
+          "SYNTHETIC_ELIGIBLE",
+          "CAPACITY_CALENDAR_RELATIVE_BALANCE",
+          "CAPACITY_REVIEW_REQUIRED"
+        ]
+      }
+    ],
+    "planning_date": "2026-12-07",
+    "horizon_start": "2026-12-07",
+    "horizon_end": "2027-01-03",
+    "tie": false,
+    "tie_policy": "Scores rounded to 6 decimals; ties require an explicit reason and human choice; ID order is display only.",
+    "mode": "RANK",
+    "rule_evidence": {
+      "rule_id": "R-SIM-FAMILY_TRIAL",
+      "court_id": "SIM-FAMILY_TRIAL",
+      "court_pool": "FAMILY_TRIAL",
+      "proceeding": "ORIGINAL",
+      "allocation_mode": "RANK",
+      "rule_version": "DEMO-1",
+      "source": "SYNTHETIC",
+      "effective_from": "2026-12-01",
+      "effective_to": "2027-01-31",
+      "assignment_group": "SIM-FAMILY_TRIAL"
+    },
+    "eligible_count": 5,
+    "ineligible_count": 0,
+    "complexity": {
+      "complexity": "HIGH",
+      "effort_points": 5,
+      "prototype_hours": 5,
+      "decision_path": [
+        {
+          "feature": "expert_evidence",
+          "value": 1,
+          "operator": ">",
+          "threshold": 0.5
+        },
+        {
+          "feature": "witnesses",
+          "value": 19,
+          "operator": ">",
+          "threshold": 15.5
+        },
+        {
+          "feature": "issues",
+          "value": 6,
+          "operator": ">",
+          "threshold": 3.5
+        },
+        {
+          "feature": "documents",
+          "value": 132,
+          "operator": ">",
+          "threshold": 52.0
+        },
+        {
+          "feature": "stage_code",
+          "value": 2,
+          "operator": ">",
+          "threshold": 1.5
+        },
+        {
+          "feature": "documents",
+          "value": 132,
+          "operator": "<=",
+          "threshold": 169.0
+        },
+        {
+          "feature": "charges",
+          "value": 1,
+          "operator": ">",
+          "threshold": 0.5
+        }
+      ],
+      "model_version": "DEMO-1-8676df26b9c6"
+    },
+    "status": "AUTHORITY_REVIEW",
+    "weights": {
+      "capacity": 0.5,
+      "availability": 0.3,
+      "balance": 0.2,
+      "version": "DEMO-W1"
+    }
+  },
+  {
+    "case_id": "NEW-005",
+    "demo_only": true,
+    "model_version": "DEMO-1-8676df26b9c6",
+    "rule_version": "DEMO-1",
+    "exclusions": [],
+    "recommendations": [
+      {
+        "judge_id": "DEMO-J024",
+        "score": 0.545789,
+        "capacity_score": 0.3315789473684211,
+        "availability_score": 0.6,
+        "balance_score": 1.0,
+        "workload_hours": 63.5,
+        "capacity_hours": 95.0,
+        "booked_hearing_hours": 38.0,
+        "pending_cases": 65,
+        "variance_before": 0.014472066481994466,
+        "variance_after": 0.012064088642659286,
+        "reason_codes": [
+          "SYNTHETIC_ELIGIBLE",
+          "CAPACITY_CALENDAR_RELATIVE_BALANCE"
+        ]
+      },
+      {
+        "judge_id": "DEMO-J025",
+        "score": 0.412916,
+        "capacity_score": 0.19999999999999996,
+        "availability_score": 0.6352941176470588,
+        "balance_score": 0.611639673729152,
+        "workload_hours": 68.0,
+        "capacity_hours": 85.0,
+        "booked_hearing_hours": 31.0,
+        "pending_cases": 66,
+        "variance_before": 0.014472066481994466,
+        "variance_after": 0.013659362056571046,
+        "reason_codes": [
+          "SYNTHETIC_ELIGIBLE",
+          "CAPACITY_CALENDAR_RELATIVE_BALANCE"
+        ]
+      },
+      {
+        "judge_id": "DEMO-J023",
+        "score": 0.250101,
+        "capacity_score": 0.05789473684210522,
+        "availability_score": 0.631578947368421,
+        "balance_score": 0.15839731334526783,
+        "workload_hours": 89.5,
+        "capacity_hours": 95.0,
+        "booked_hearing_hours": 35.0,
+        "pending_cases": 89,
+        "variance_before": 0.014472066481994466,
+        "variance_after": 0.015521152354570644,
+        "reason_codes": [
+          "SYNTHETIC_ELIGIBLE",
+          "CAPACITY_CALENDAR_RELATIVE_BALANCE"
+        ]
+      },
+      {
+        "judge_id": "DEMO-J022",
+        "score": 0.194405,
+        "capacity_score": 0.022105263157894628,
+        "availability_score": 0.5789473684210527,
+        "balance_score": 0.04834157739811191,
+        "workload_hours": 92.9,
+        "capacity_hours": 95.0,
+        "booked_hearing_hours": 40.0,
+        "pending_cases": 91,
+        "variance_before": 0.014472066481994466,
+        "variance_after": 0.015973229916897508,
+        "reason_codes": [
+          "SYNTHETIC_ELIGIBLE",
+          "CAPACITY_CALENDAR_RELATIVE_BALANCE",
+          "CAPACITY_REVIEW_REQUIRED"
+        ]
+      },
+      {
+        "judge_id": "DEMO-J021",
+        "score": 0.19125,
+        "capacity_score": 0.030000000000000027,
+        "availability_score": 0.5875,
+        "balance_score": 0.0,
+        "workload_hours": 77.6,
+        "capacity_hours": 80.0,
+        "booked_hearing_hours": 33.0,
+        "pending_cases": 73,
+        "variance_before": 0.014472066481994466,
+        "variance_after": 0.01617180332409972,
+        "reason_codes": [
+          "SYNTHETIC_ELIGIBLE",
+          "CAPACITY_CALENDAR_RELATIVE_BALANCE",
+          "CAPACITY_REVIEW_REQUIRED"
+        ]
+      }
+    ],
+    "planning_date": "2026-12-07",
+    "horizon_start": "2026-12-07",
+    "horizon_end": "2027-01-03",
+    "tie": false,
+    "tie_policy": "Scores rounded to 6 decimals; ties require an explicit reason and human choice; ID order is display only.",
+    "mode": "RANK",
+    "rule_evidence": {
+      "rule_id": "R-SIM-CIVIL_APPEAL",
+      "court_id": "SIM-CIVIL_APPEAL",
+      "court_pool": "CIVIL_APPEAL",
+      "proceeding": "APPEAL",
+      "allocation_mode": "RANK",
+      "rule_version": "DEMO-1",
+      "source": "SYNTHETIC",
+      "effective_from": "2026-12-01",
+      "effective_to": "2027-01-31",
+      "assignment_group": "SIM-CIVIL_APPEAL"
+    },
+    "eligible_count": 5,
+    "ineligible_count": 0,
+    "complexity": {
+      "complexity": "MEDIUM",
+      "effort_points": 3,
+      "prototype_hours": 3,
+      "decision_path": [
+        {
+          "feature": "expert_evidence",
+          "value": 0,
+          "operator": "<=",
+          "threshold": 0.5
+        },
+        {
+          "feature": "witnesses",
+          "value": 14,
+          "operator": ">",
+          "threshold": 6.5
+        },
+        {
+          "feature": "documents",
+          "value": 3,
+          "operator": "<=",
+          "threshold": 55.5
+        },
+        {
+          "feature": "issues",
+          "value": 5,
+          "operator": ">",
+          "threshold": 3.5
+        },
+        {
+          "feature": "witnesses",
+          "value": 14,
+          "operator": "<=",
+          "threshold": 15.5
+        },
+        {
+          "feature": "stage_code",
+          "value": 2,
+          "operator": ">",
+          "threshold": 1.5
+        },
+        {
+          "feature": "charges",
+          "value": 6,
+          "operator": ">",
+          "threshold": 2.5
+        }
+      ],
+      "model_version": "DEMO-1-8676df26b9c6"
+    },
+    "status": "AUTHORITY_REVIEW",
+    "weights": {
+      "capacity": 0.5,
+      "availability": 0.3,
+      "balance": 0.2,
+      "version": "DEMO-W1"
+    }
+  },
+  {
+    "case_id": "NEW-006",
+    "demo_only": true,
+    "model_version": "DEMO-1-8676df26b9c6",
+    "rule_version": "DEMO-1",
+    "exclusions": [],
+    "recommendations": [
+      {
+        "judge_id": "DEMO-J028",
+        "score": 0.584,
+        "capacity_score": 0.348,
+        "availability_score": 0.7,
+        "balance_score": 1.0,
+        "workload_hours": 65.2,
+        "capacity_hours": 100.0,
+        "booked_hearing_hours": 30.0,
+        "pending_cases": 68,
+        "variance_before": 0.04059701868512111,
+        "variance_after": 0.03669419515570934,
+        "reason_codes": [
+          "SYNTHETIC_ELIGIBLE",
+          "CAPACITY_CALENDAR_RELATIVE_BALANCE"
+        ]
+      },
+      {
+        "judge_id": "DEMO-J027",
+        "score": 0.305819,
+        "capacity_score": 0.027000000000000024,
+        "availability_score": 0.62,
+        "balance_score": 0.5315950780851589,
+        "workload_hours": 97.3,
+        "capacity_hours": 100.0,
+        "booked_hearing_hours": 38.0,
+        "pending_cases": 97,
+        "variance_before": 0.04059701868512111,
+        "variance_after": 0.04054619515570935,
+        "reason_codes": [
+          "SYNTHETIC_ELIGIBLE",
+          "CAPACITY_CALENDAR_RELATIVE_BALANCE",
+          "CAPACITY_REVIEW_REQUIRED"
+        ]
+      },
+      {
+        "judge_id": "DEMO-J030",
+        "score": 0.274881,
+        "capacity_score": 0.010588235294117676,
+        "availability_score": 0.5647058823529412,
+        "balance_score": 0.500876028133884,
+        "workload_hours": 84.1,
+        "capacity_hours": 85.0,
+        "booked_hearing_hours": 37.0,
+        "pending_cases": 84,
+        "variance_before": 0.04059701868512111,
+        "variance_after": 0.040798817993079585,
+        "reason_codes": [
+          "SYNTHETIC_ELIGIBLE",
+          "CAPACITY_CALENDAR_RELATIVE_BALANCE",
+          "CAPACITY_REVIEW_REQUIRED"
+        ]
+      },
+      {
+        "judge_id": "DEMO-J029",
+        "score": 0.245053,
+        "capacity_score": 0,
+        "availability_score": 0.5529411764705883,
+        "balance_score": 0.395853635138069,
+        "workload_hours": 89.3,
+        "capacity_hours": 85.0,
+        "booked_hearing_hours": 38.0,
+        "pending_cases": 88,
+        "variance_before": 0.04059701868512111,
+        "variance_after": 0.0416624858131488,
+        "reason_codes": [
+          "SYNTHETIC_ELIGIBLE",
+          "CAPACITY_CALENDAR_RELATIVE_BALANCE",
+          "CAPACITY_REVIEW_REQUIRED"
+        ]
+      },
+      {
+        "judge_id": "DEMO-J026",
+        "score": 0.165882,
+        "capacity_score": 0,
+        "availability_score": 0.5529411764705883,
+        "balance_score": 0.0,
+        "workload_hours": 108.9,
+        "capacity_hours": 85.0,
+        "booked_hearing_hours": 38.0,
+        "pending_cases": 108,
+        "variance_before": 0.04059701868512111,
+        "variance_after": 0.04491784913494811,
+        "reason_codes": [
+          "SYNTHETIC_ELIGIBLE",
+          "CAPACITY_CALENDAR_RELATIVE_BALANCE",
+          "CAPACITY_REVIEW_REQUIRED"
+        ]
+      }
+    ],
+    "planning_date": "2026-12-07",
+    "horizon_start": "2026-12-07",
+    "horizon_end": "2027-01-03",
+    "tie": false,
+    "tie_policy": "Scores rounded to 6 decimals; ties require an explicit reason and human choice; ID order is display only.",
+    "mode": "RANK",
+    "rule_evidence": {
+      "rule_id": "R-SIM-CRIMINAL_APPEAL",
+      "court_id": "SIM-CRIMINAL_APPEAL",
+      "court_pool": "CRIMINAL_APPEAL",
+      "proceeding": "APPEAL",
+      "allocation_mode": "RANK",
+      "rule_version": "DEMO-1",
+      "source": "SYNTHETIC",
+      "effective_from": "2026-12-01",
+      "effective_to": "2027-01-31",
+      "assignment_group": "SIM-CRIMINAL_APPEAL"
+    },
+    "eligible_count": 5,
+    "ineligible_count": 0,
+    "complexity": {
+      "complexity": "MEDIUM",
+      "effort_points": 3,
+      "prototype_hours": 3,
+      "decision_path": [
+        {
+          "feature": "expert_evidence",
+          "value": 0,
+          "operator": "<=",
+          "threshold": 0.5
+        },
+        {
+          "feature": "witnesses",
+          "value": 1,
+          "operator": "<=",
+          "threshold": 6.5
+        },
+        {
+          "feature": "documents",
+          "value": 86,
+          "operator": "<=",
+          "threshold": 148.5
+        },
+        {
+          "feature": "documents",
+          "value": 86,
+          "operator": ">",
+          "threshold": 49.5
+        },
+        {
+          "feature": "stage_code",
+          "value": 0,
+          "operator": "<=",
+          "threshold": 1.5
+        },
+        {
+          "feature": "parties",
+          "value": 7,
+          "operator": ">",
+          "threshold": 4.5
+        }
+      ],
+      "model_version": "DEMO-1-8676df26b9c6"
+    },
+    "status": "AUTHORITY_REVIEW",
+    "weights": {
+      "capacity": 0.5,
+      "availability": 0.3,
+      "balance": 0.2,
+      "version": "DEMO-W1"
+    }
+  }
+]

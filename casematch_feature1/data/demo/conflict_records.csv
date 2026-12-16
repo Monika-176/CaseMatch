@@ -1,0 +1,2 @@
+case_id,judge_id,status,reason_code,source
+NEW-001,DEMO-J001,BLOCK,DEMO_CONFLICT,SYNTHETIC

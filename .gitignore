@@ -1,0 +1,15 @@
+node_modules/
+.env
+*.log
+build/
+dist/
+uploads/
+.DS_Store
+
+.venv/
+__pycache__/
+*.pyc
+validated_data.json
+.env.*
+!.env.example
+.local/

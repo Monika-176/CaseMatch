@@ -1,0 +1,18 @@
+{
+  "name": "casematch",
+  "version": "1.0.0",
+  "description": "CaseMatch \u00e2\u20ac\u201d AI Judicial Case Management System (MERN)",
+  "scripts": {
+    "install-all": "cd backend && npm install && cd ../frontend && npm install",
+    "seed": "cd backend && npm run seed",
+    "dev-backend": "cd backend && npm run dev",
+    "dev-frontend": "cd frontend && npm start",
+    "start": "cd backend && npm start",
+    "test": "npm --prefix backend test",
+    "test:frontend": "npm --prefix frontend test -- --runInBand",
+    "build": "npm --prefix frontend run build",
+    "seed:feature1": "npm --prefix backend run seed:feature1"
+  },
+  "author": "CaseMatch Team",
+  "license": "MIT"
+}

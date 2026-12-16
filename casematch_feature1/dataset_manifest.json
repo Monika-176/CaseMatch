@@ -1,0 +1,23 @@
+{
+  "data/demo/active_cases.csv": 2722,
+  "data/demo/allocations_template.csv": 1,
+  "data/demo/audit_logs_template.csv": 1,
+  "data/demo/case_categories.csv": 41,
+  "data/demo/classification_training.csv": 246,
+  "data/demo/complexity_training.csv": 3000,
+  "data/demo/conflict_clearances.csv": 28,
+  "data/demo/conflict_records.csv": 1,
+  "data/demo/courts.csv": 8,
+  "data/demo/effort_mapping.csv": 4,
+  "data/demo/judge_availability.csv": 840,
+  "data/demo/judge_workload.csv": 30,
+  "data/demo/judges.csv": 30,
+  "data/demo/judicial_roster.csv": 30,
+  "data/demo/jurisdiction_rules.csv": 8,
+  "data/demo/new_cases.csv": 6,
+  "data/demo/recommendations_template.csv": 1,
+  "data/reference/legal_rule_register.csv": 8,
+  "data/reference/police_station_jurisdiction_2024.csv": 77,
+  "data/reference/public_court_groups.csv": 30,
+  "data/reference/public_judge_postings.csv": 104
+}

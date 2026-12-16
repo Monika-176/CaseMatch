@@ -1,0 +1,668 @@
+[
+  {
+    "path": "backend/routes/ai.js",
+    "lines": 128,
+    "routes": [
+      [
+        "post",
+        "/similar-cases"
+      ],
+      [
+        "post",
+        "/assign-preview"
+      ]
+    ],
+    "api_calls": []
+  },
+  {
+    "path": "backend/routes/auth.js",
+    "lines": 110,
+    "routes": [
+      [
+        "post",
+        "/register"
+      ],
+      [
+        "post",
+        "/login"
+      ],
+      [
+        "get",
+        "/me"
+      ]
+    ],
+    "api_calls": []
+  },
+  {
+    "path": "backend/routes/cases.js",
+    "lines": 343,
+    "routes": [
+      [
+        "get",
+        "/"
+      ],
+      [
+        "get",
+        "/requests"
+      ],
+      [
+        "get",
+        "/:id"
+      ],
+      [
+        "post",
+        "/"
+      ],
+      [
+        "patch",
+        "/:id/lawyer-accept"
+      ],
+      [
+        "patch",
+        "/:id/lawyer-reject"
+      ],
+      [
+        "patch",
+        "/:id/file-to-court"
+      ],
+      [
+        "patch",
+        "/:id/court-accept"
+      ],
+      [
+        "patch",
+        "/:id/court-reject"
+      ],
+      [
+        "patch",
+        "/:id/judgment"
+      ],
+      [
+        "patch",
+        "/:id/close"
+      ],
+      [
+        "patch",
+        "/:id/reassign"
+      ],
+      [
+        "post",
+        "/search"
+      ]
+    ],
+    "api_calls": []
+  },
+  {
+    "path": "backend/routes/chat.js",
+    "lines": 64,
+    "routes": [
+      [
+        "get",
+        "/contacts"
+      ],
+      [
+        "get",
+        "/:userId"
+      ],
+      [
+        "post",
+        "/"
+      ],
+      [
+        "get",
+        "/unread/count"
+      ]
+    ],
+    "api_calls": []
+  },
+  {
+    "path": "backend/routes/crimeRecords.js",
+    "lines": 45,
+    "routes": [
+      [
+        "get",
+        "/"
+      ],
+      [
+        "post",
+        "/"
+      ],
+      [
+        "delete",
+        "/:aadhaar/:crimeId"
+      ]
+    ],
+    "api_calls": []
+  },
+  {
+    "path": "backend/routes/dashboard.js",
+    "lines": 68,
+    "routes": [
+      [
+        "get",
+        "/"
+      ]
+    ],
+    "api_calls": []
+  },
+  {
+    "path": "backend/routes/hearings.js",
+    "lines": 120,
+    "routes": [
+      [
+        "get",
+        "/"
+      ],
+      [
+        "post",
+        "/"
+      ],
+      [
+        "patch",
+        "/:id/complete"
+      ],
+      [
+        "patch",
+        "/:id/postpone"
+      ]
+    ],
+    "api_calls": []
+  },
+  {
+    "path": "backend/routes/judges.js",
+    "lines": 62,
+    "routes": [
+      [
+        "get",
+        "/"
+      ],
+      [
+        "get",
+        "/:id/profile"
+      ],
+      [
+        "patch",
+        "/:id/efficiency"
+      ]
+    ],
+    "api_calls": []
+  },
+  {
+    "path": "backend/routes/lawyers.js",
+    "lines": 26,
+    "routes": [
+      [
+        "get",
+        "/"
+      ],
+      [
+        "get",
+        "/:id"
+      ]
+    ],
+    "api_calls": []
+  },
+  {
+    "path": "backend/routes/leave.js",
+    "lines": 77,
+    "routes": [
+      [
+        "get",
+        "/"
+      ],
+      [
+        "post",
+        "/"
+      ],
+      [
+        "patch",
+        "/:id/review"
+      ]
+    ],
+    "api_calls": []
+  },
+  {
+    "path": "backend/routes/notifications.js",
+    "lines": 33,
+    "routes": [
+      [
+        "get",
+        "/"
+      ],
+      [
+        "patch",
+        "/:id/read"
+      ],
+      [
+        "patch",
+        "/read-all"
+      ]
+    ],
+    "api_calls": []
+  },
+  {
+    "path": "backend/models/Case.js",
+    "lines": 92,
+    "routes": [],
+    "api_calls": []
+  },
+  {
+    "path": "backend/models/Hearing.js",
+    "lines": 20,
+    "routes": [],
+    "api_calls": []
+  },
+  {
+    "path": "backend/models/index.js",
+    "lines": 66,
+    "routes": [],
+    "api_calls": []
+  },
+  {
+    "path": "backend/models/User.js",
+    "lines": 54,
+    "routes": [],
+    "api_calls": []
+  },
+  {
+    "path": "frontend/src/App.js",
+    "lines": 28,
+    "routes": [],
+    "api_calls": []
+  },
+  {
+    "path": "frontend/src/index.js",
+    "lines": 7,
+    "routes": [],
+    "api_calls": []
+  },
+  {
+    "path": "frontend/src/components/Layout.js",
+    "lines": 62,
+    "routes": [],
+    "api_calls": [
+      [
+        "get",
+        "/notifications"
+      ]
+    ]
+  },
+  {
+    "path": "frontend/src/components/Sidebar.js",
+    "lines": 98,
+    "routes": [],
+    "api_calls": []
+  },
+  {
+    "path": "frontend/src/components/UI.js",
+    "lines": 90,
+    "routes": [],
+    "api_calls": []
+  },
+  {
+    "path": "frontend/src/context/AuthContext.js",
+    "lines": 57,
+    "routes": [],
+    "api_calls": []
+  },
+  {
+    "path": "frontend/src/pages/CaseDetailsPage.js",
+    "lines": 391,
+    "routes": [],
+    "api_calls": [
+      [
+        "get",
+        "/judges"
+      ],
+      [
+        "post",
+        "/cases/search"
+      ],
+      [
+        "post",
+        "/hearings"
+      ]
+    ]
+  },
+  {
+    "path": "frontend/src/pages/CaseReviewPage.js",
+    "lines": 108,
+    "routes": [],
+    "api_calls": [
+      [
+        "get",
+        "/cases"
+      ]
+    ]
+  },
+  {
+    "path": "frontend/src/pages/CasesPages.js",
+    "lines": 293,
+    "routes": [],
+    "api_calls": [
+      [
+        "get",
+        "/lawyers"
+      ],
+      [
+        "get",
+        "/cases"
+      ],
+      [
+        "get",
+        "/hearings"
+      ],
+      [
+        "get",
+        "/cases"
+      ],
+      [
+        "get",
+        "/cases"
+      ],
+      [
+        "get",
+        "/cases"
+      ]
+    ]
+  },
+  {
+    "path": "frontend/src/pages/CitizenPages.js",
+    "lines": 251,
+    "routes": [],
+    "api_calls": [
+      [
+        "get",
+        "/lawyers"
+      ],
+      [
+        "post",
+        "/cases"
+      ],
+      [
+        "get",
+        "/cases"
+      ]
+    ]
+  },
+  {
+    "path": "frontend/src/pages/DashboardPage.js",
+    "lines": 170,
+    "routes": [],
+    "api_calls": [
+      [
+        "get",
+        "/dashboard"
+      ],
+      [
+        "get",
+        "/cases"
+      ],
+      [
+        "get",
+        "/hearings"
+      ],
+      [
+        "get",
+        "/notifications"
+      ],
+      [
+        "get",
+        "/judges"
+      ]
+    ]
+  },
+  {
+    "path": "frontend/src/pages/Feature1Pages.js",
+    "lines": 103,
+    "routes": [],
+    "api_calls": [
+      [
+        "get",
+        "/feature1/catalog"
+      ],
+      [
+        "get",
+        "/lawyers"
+      ],
+      [
+        "post",
+        "/cases"
+      ],
+      [
+        "get",
+        "/lawyers"
+      ],
+      [
+        "get",
+        "/registry/queue"
+      ],
+      [
+        "get",
+        "/authority/allocations/pending"
+      ]
+    ]
+  },
+  {
+    "path": "frontend/src/pages/Feature1Pages.test.js",
+    "lines": 31,
+    "routes": [],
+    "api_calls": []
+  },
+  {
+    "path": "frontend/src/pages/FeaturePages.js",
+    "lines": 638,
+    "routes": [],
+    "api_calls": [
+      [
+        "post",
+        "/crime-records"
+      ],
+      [
+        "get",
+        "/hearings"
+      ],
+      [
+        "get",
+        "/cases"
+      ],
+      [
+        "post",
+        "/hearings"
+      ],
+      [
+        "post",
+        "/ai/similar-cases"
+      ],
+      [
+        "get",
+        "/leave"
+      ],
+      [
+        "post",
+        "/leave"
+      ],
+      [
+        "get",
+        "/leave"
+      ],
+      [
+        "get",
+        "/judges"
+      ],
+      [
+        "get",
+        "/cases"
+      ],
+      [
+        "post",
+        "/ai/assign-preview"
+      ],
+      [
+        "get",
+        "/notifications"
+      ],
+      [
+        "patch",
+        "/notifications/read-all"
+      ],
+      [
+        "get",
+        "/judges"
+      ]
+    ]
+  },
+  {
+    "path": "frontend/src/pages/FileCasePage.js",
+    "lines": 152,
+    "routes": [],
+    "api_calls": [
+      [
+        "post",
+        "/ai/assign-preview"
+      ],
+      [
+        "post",
+        "/cases"
+      ]
+    ]
+  },
+  {
+    "path": "frontend/src/pages/JudgePages.js",
+    "lines": 355,
+    "routes": [],
+    "api_calls": [
+      [
+        "get",
+        "/cases"
+      ],
+      [
+        "get",
+        "/hearings"
+      ],
+      [
+        "get",
+        "/cases"
+      ],
+      [
+        "post",
+        "/hearings"
+      ]
+    ]
+  },
+  {
+    "path": "frontend/src/pages/LawyerPages.js",
+    "lines": 382,
+    "routes": [],
+    "api_calls": [
+      [
+        "get",
+        "/cases/requests"
+      ],
+      [
+        "get",
+        "/cases"
+      ]
+    ]
+  },
+  {
+    "path": "frontend/src/pages/LoginPage.js",
+    "lines": 287,
+    "routes": [],
+    "api_calls": []
+  },
+  {
+    "path": "frontend/src/pages/PDJDashboard.js",
+    "lines": 358,
+    "routes": [],
+    "api_calls": [
+      [
+        "get",
+        "/cases"
+      ],
+      [
+        "get",
+        "/judges"
+      ]
+    ]
+  },
+  {
+    "path": "frontend/src/pages/PDJPages.js",
+    "lines": 539,
+    "routes": [],
+    "api_calls": [
+      [
+        "get",
+        "/cases"
+      ],
+      [
+        "get",
+        "/judges"
+      ],
+      [
+        "get",
+        "/judges"
+      ],
+      [
+        "get",
+        "/chat/contacts"
+      ],
+      [
+        "post",
+        "/chat"
+      ]
+    ]
+  },
+  {
+    "path": "frontend/src/pages/ProfilePage.js",
+    "lines": 145,
+    "routes": [],
+    "api_calls": [
+      [
+        "get",
+        "/auth/me"
+      ]
+    ]
+  },
+  {
+    "path": "frontend/src/pages/SharedPages.js",
+    "lines": 494,
+    "routes": [],
+    "api_calls": [
+      [
+        "post",
+        "/crime-records"
+      ],
+      [
+        "get",
+        "/leave"
+      ],
+      [
+        "post",
+        "/leave"
+      ],
+      [
+        "get",
+        "/leave"
+      ],
+      [
+        "get",
+        "/notifications"
+      ],
+      [
+        "patch",
+        "/notifications/read-all"
+      ],
+      [
+        "post",
+        "/ai/similar-cases"
+      ]
+    ]
+  },
+  {
+    "path": "frontend/src/utils/api.js",
+    "lines": 22,
+    "routes": [],
+    "api_calls": []
+  }
+]
