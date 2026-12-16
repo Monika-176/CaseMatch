@@ -19,7 +19,7 @@ const ROLE_LABELS={citizen:'Citizen',lawyer:'Advocate',authorized_filer:'Authori
 export default function Sidebar({ unread }) {
   const { user, logout } = useAuth();
   const navigate = useNavigate();
-  const links = [...(NAV[user?.role] || []), { to: '/data-sources', icon: 'book', label: 'Data sources' }];
+  const links = NAV[user?.role] || [];
   const [collapsed, setCollapsed] = useState(() => {
     try {
       const saved = localStorage.getItem('cm_sidebar_collapsed');
