@@ -8,6 +8,7 @@ import { initials } from './UI';
 import api from '../utils/api';
 
 const PAGE_TITLES = {
+  '/data-sources': 'Data sources',
   '/registry': 'Registry scrutiny',
   '/authority': 'Allocation review',
   '/find-lawyer': 'Find a lawyer',

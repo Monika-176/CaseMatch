@@ -321,7 +321,7 @@ export function QuickLoginPage() {
       })}
     </div>}
     {!loading && !error && !accounts.length && <p>No demo accounts are available.</p>}
-    <p className="auth-foot">Demo accounts use test records. Role and court permissions apply.</p>
+    <p className="auth-foot">Your account determines which cases and courts you can access.</p>
     <button type="button" className="auth-btn-ghost" onClick={() => navigate('/')}>← Back to normal login</button>
     <LoadingOverlay show={signingIn} />
   </AuthShell>;

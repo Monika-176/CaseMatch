@@ -165,3 +165,15 @@ test('operational lists exclude controlled fixtures and unsupported retrieval re
   assert.equal(retrieval.status, 410);
   assert.equal(retrieval.body.data, undefined);
 });
+
+test('reference directory returns stored public records without changing allocation eligibility', async () => {
+  assert.equal((await invoke(null, 'get', '/reference-records/public_judge_postings')).status, 401);
+  for (const kind of ['public_judge_postings', 'public_court_groups', 'police_station_jurisdiction_2024', 'legal_rule_register']) {
+    const records = await ok('citizen', 'get', '/reference-records/' + kind);
+    const stored = await Dataset.find({kind, source:'PUBLIC_REFERENCE'}).select('key row -_id').sort({key:1}).lean();
+    assert.ok(records.length);
+    assert.deepEqual(records, stored);
+    assert.deepEqual(await S.rows(kind), []);
+  }
+  assert.equal((await invoke('citizen', 'get', '/reference-records/judges')).status, 404);
+});

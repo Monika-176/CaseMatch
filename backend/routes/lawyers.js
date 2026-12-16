@@ -7,8 +7,8 @@ const { protect } = require('../middleware/auth');
 router.get('/', protect, async (req, res) => {
   try {
     const directory = { role: 'lawyer', isActive: true, $nor: [
-      { email: 'lawyer.ramesh@bar.in', barCouncilId: 'BAR001' },
-      { email: 'lawyer.anitha@bar.in', barCouncilId: 'BAR002' }
+      { source: null, email: 'lawyer.ramesh@bar.in', barCouncilId: 'BAR001' },
+      { source: null, email: 'lawyer.anitha@bar.in', barCouncilId: 'BAR002' }
     ] };
     if (req.user.source !== 'SYNTHETIC') directory.source = { $ne: 'SYNTHETIC' };
     const lawyers = await User.find(directory)

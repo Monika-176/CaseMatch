@@ -4,6 +4,7 @@ import { AuthProvider, useAuth } from './context/AuthContext';
 import Layout from './components/Layout';
 import { Spinner } from './components/UI';
 import LoginPage, { QuickLoginPage } from './pages/LoginPage';
+import DataSourcesPage from './pages/DataSourcesPage';
 import ProfilePage from './pages/ProfilePage';
 import CaseDetailsPage from './pages/CaseDetailsPage';
 import { JudgeCasesPage, JudgeHearingsPage } from './pages/JudgePages';
@@ -14,6 +15,7 @@ function AppRoutes(){const {user,loading}=useAuth();if(loading)return <Spinner/>
 <Route path="/" element={user?<Navigate to="/dashboard" replace/>:<LoginPage/>}/>
 <Route path="/quick-login" element={user?<Navigate to="/dashboard" replace/>:<QuickLoginPage/>}/>
 <Route path="/dashboard" element={<Guard><FeatureHome/></Guard>}/>
+<Route path="/data-sources" element={<Guard><DataSourcesPage/></Guard>}/>
 <Route path="/profile" element={<Guard><ProfilePage/></Guard>}/>
 <Route path="/notifications" element={<Guard><NotificationsPage/></Guard>}/>
 <Route path="/file-case" element={<Guard roles={['citizen','authorized_filer']}><FilingPage/></Guard>}/>

@@ -22,6 +22,13 @@ function validateFiling(b){
 }
 const guard=(role,perm)=>[authorize(role), (req,res,next)=>req.user.permissions.includes(perm)?next():res.status(403).json({success:false,message:'Explicit permission required'})];
 async function action(req,res,fn){const data=await S.transaction(async s=>{const c=await S.getCase(req,s);await fn(c,s);return S.partyView(c,req.user);});send(res,data);}
+const publicCollections = new Set(['public_judge_postings', 'public_court_groups', 'police_station_jurisdiction_2024', 'legal_rule_register']);
+router.get('/reference-records/:kind', wrap(async (req, res) => {
+  const { kind } = req.params;
+  if (!publicCollections.has(kind)) return res.status(404).json({ success: false, message: 'Reference collection not found' });
+  const rows = await Dataset.find({ kind, source: 'PUBLIC_REFERENCE' }).select('key row -_id').sort({ key: 1 }).lean();
+  send(res, rows);
+}));
 router.get('/feature1/catalog',wrap(async(req,res)=>send(res,{courts:await S.rows('courts'),categories:await S.rows('case_categories'),planning_date:S.DAY,horizon_end:S.END,demo_only:true})));
 router.get('/cases',wrap(async(req,res)=>{const cases=await Case.find({...S.filter(req.user), ...visibleCases}).populate('judge_id','name court').populate('lawyer_id','name').populate('citizen_id','name').sort({createdAt:-1});send(res,cases.map(c=>S.partyView(c,req.user)));}));
 router.get('/judge/cases',authorize('judge'),wrap(async(req,res)=>send(res,(await Case.find({...S.filter(req.user), ...visibleCases})).map(c=>S.partyView(c,req.user)))));
