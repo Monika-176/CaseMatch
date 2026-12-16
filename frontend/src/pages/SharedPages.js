@@ -89,11 +89,6 @@ export function CrimeRecordPage() {
             </div>
           )}
 
-          <div style={{fontSize:11,color:'var(--text3)',background:'var(--bg3)',padding:'8px 12px',borderRadius:6}}>
-            💡 <strong>Demo Aadhaar numbers:</strong><br/>
-            <span style={{cursor:'pointer',color:'var(--blue)',textDecoration:'underline',marginRight:12}} onClick={() => setAadhaar('432156789012')}>432156789012</span>
-            <span style={{cursor:'pointer',color:'var(--blue)',textDecoration:'underline'}} onClick={() => setAadhaar('567890123456')}>567890123456</span>
-          </div>
         </Panel>
       )}
 
@@ -399,14 +394,16 @@ export function NotificationsPage() {
   const [notifs, setNotifs] = useState([]);
   const [loading, setLoad]  = useState(true);
 
-  const load = () => api.get('/notifications').then(r=>setNotifs(r.data.data)).finally(()=>setLoad(false));
+  const [error, setError] = useState('');
+  const load = () => api.get('/notifications').then(r=>setNotifs(r.data.data)).catch(()=>setError('Unable to load notifications.')).finally(()=>setLoad(false));
   useEffect(() => { load(); }, []);
 
-  const markAll = async () => { await api.patch('/notifications/read-all'); load(); };
+  const markAll = async () => { try { await api.patch('/notifications/read-all'); load(); } catch { setError('Unable to update notifications.'); } };
 
   const COLORS = { case_update:'var(--blue)', hearing:'var(--gold)', assignment:'var(--teal)', leave:'var(--amber)', alert:'var(--red)', judgment:'var(--green)', postponement:'var(--amber)', request:'var(--blue)' };
 
   if (loading) return <Spinner />;
+  if (error) return <p role="alert">{error}</p>;
   const unread = notifs.filter(n=>!n.is_read).length;
 
   return (
@@ -431,7 +428,7 @@ export function NotificationsPage() {
 
 /* ─── AI Assist ─────────────────────────────────────────────────  */
 export function AIAssistPage() {
-  const [desc, setDesc]       = useState('The accused was found in possession of stolen electronic goods traced to multiple residential burglaries. Evidence includes fingerprints and CCTV footage.');
+  const [desc, setDesc]       = useState('');
   const [caseType, setCaseType] = useState('Criminal');
   const [results, setResults] = useState(null);
   const [loading, setLoad]    = useState(false);
@@ -464,7 +461,7 @@ export function AIAssistPage() {
         <Panel title="📊 Similar Case Recommendations">
           {loading && <Spinner />}
           {!loading&&!results && <div className="text-muted">Results will appear here.</div>}
-          {results?.error && <div className="text-muted">Could not connect to AI. Check OPENROUTER_API_KEY in backend .env</div>}
+          {results?.error && <div className="text-muted">Legal precedent retrieval is unavailable.</div>}
           {results&&!results.error && (
             <div className="gap-y">
               {results.ai_recommendation && (
@@ -472,6 +469,7 @@ export function AIAssistPage() {
                   <strong style={{color:'var(--gold2)'}}>⚖ AI Guidance:</strong> {results.ai_recommendation}
                 </div>
               )}
+              {!results.similar?.length && <p>No matching legal precedents found.</p>}
               {results.similar?.map((s,i)=>(
                 <div key={i} className="sim-card">
                   <div className="sim-card-title">{i+1}. {s.case_ref} — <Badge type={s.similarity_score==='High'?'red':s.similarity_score==='Medium'?'amber':'blue'}>{s.similarity_score}</Badge></div>

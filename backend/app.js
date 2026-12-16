@@ -17,7 +17,7 @@ app.use('/api/lawyers',require('./routes/lawyers'));
 app.use('/api/hearings',require('./routes/hearings'));
 app.use('/api/notifications',require('./routes/notifications'));
 // Retain old module files and data, but do not mount unsafe/out-of-scope APIs.
-app.use(['/api/crime-records','/api/ai','/api/leave','/api/chat','/api/judges','/api/dashboard'],protect,(req,res)=>res.status(410).json({success:false,message:'Unavailable in the Feature 1 synthetic allocation workflow'}));
+app.use(['/api/crime-records','/api/ai','/api/leave','/api/chat','/api/judges','/api/dashboard'],protect,(req,res)=>res.status(410).json({success:false,message:'This module is unavailable in the current workspace'}));
 
 app.use((req,res)=>res.status(404).json({success:false,message:'Route not found'}));
 app.use((err,req,res,next)=>{const code=err.status||(err.name==='ValidationError'||err.name==='CastError'?400:500);if(code===500)console.error('Request failed:',err.name);res.status(code).json({success:false,message:code===500?'Request failed; no allocation should be assumed. Refresh and retry.':err.message});});

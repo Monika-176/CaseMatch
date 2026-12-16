@@ -1,3 +1,4 @@
+import { accountLabel } from './UI';
 import { Icon } from './ThemeToggle';
 import React, { useEffect, useState } from 'react';
 import { NavLink, useNavigate } from 'react-router-dom';
@@ -13,7 +14,7 @@ const NAV={
  judge:[{to:'/my-cases',icon:'folder',label:'Assigned Cases'},{to:'/hearings',icon:'calendar',label:'Manual Hearings'},common[1]],
  court_manager:common,principal_judge:common
 };
-const ROLE_LABELS={citizen:'Citizen',lawyer:'Advocate',authorized_filer:'Authorized Demo Filer',registry:'Court Registry / Scrutiny',authority:'Competent Judicial Authority',judge:'Judge',court_manager:'Legacy Court Manager',principal_judge:'Legacy Principal Judge'};
+const ROLE_LABELS={citizen:'Citizen',lawyer:'Advocate',authorized_filer:'Authorized Filer',registry:'Court Registry / Scrutiny',authority:'Competent Judicial Authority',judge:'Judge',court_manager:'Court Manager',principal_judge:'Principal Judge'};
 
 export default function Sidebar({ unread }) {
   const { user, logout } = useAuth();
@@ -81,7 +82,7 @@ export default function Sidebar({ unread }) {
       <div className="sidebar-footer">
         <div className="role-chip">
           <div className="role-chip-label">{ROLE_LABELS[user?.role]}</div>
-          <div className="role-chip-name">{user?.name}</div>
+          <div className="role-chip-name">{accountLabel(user)}</div>
         </div>
         <button
           className="btn btn-outline btn-sm btn-full"

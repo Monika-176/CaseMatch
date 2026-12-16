@@ -2,7 +2,7 @@ import React, { act } from 'react';
 import { createRoot } from 'react-dom/client';
 import { Simulate } from 'react-dom/test-utils';
 import { MemoryRouter } from 'react-router-dom';
-import { FilingPage, AuthorityPage, DemoBanner } from './Feature1Pages';
+import { FilingPage, AuthorityPage } from './Feature1Pages';
 import api from '../utils/api';
 jest.mock('../utils/api',()=>({get:jest.fn(),post:jest.fn(),put:jest.fn()}));
 jest.mock('../context/AuthContext',()=>({useAuth:()=>({user:{role:'citizen'}})}));
@@ -14,10 +14,10 @@ const button=text=>[...container.querySelectorAll('button')].find(b=>b.textConte
 test('direct filing starts as an unverified draft with unknown complexity and no judge selection',async()=>{
  api.get.mockImplementation(url=>Promise.resolve({data:{data:url==='/lawyers'?[]:{courts:[{court_id:'SIM-CIVIL_TRIAL',allocation_mode:'RANK'}],categories:[{category_id:'C1',category:'CIVIL',subcategory:'property dispute',proceeding:'ORIGINAL'}]}}}));
  api.post.mockResolvedValue({data:{data:{filing_reference:'NEW-DYNAMIC'}}});
- await mount(<><DemoBanner/><FilingPage/></>);
- expect(container.textContent).toContain('SYNTHETIC PROTOTYPE');expect(container.textContent).toContain('Direct filing');
+ await mount(<FilingPage/>);
+ expect(container.textContent).toContain('Create filing');expect(container.textContent).toContain('Direct filing');
  const fields=[...container.querySelectorAll('label')];const control=label=>fields.find(l=>l.textContent.startsWith(label)).querySelector('input,textarea,select');
- await act(async()=>{Simulate.change(control('Case title'),{target:{value:'Synthetic UI filing'}});Simulate.change(control('Case summary'),{target:{value:'A fictional property dispute'}});Simulate.change(control('Requested demo court'),{target:{value:'SIM-CIVIL_TRIAL'}});});
+ await act(async()=>{Simulate.change(control('Case title'),{target:{value:'Synthetic UI filing'}});Simulate.change(control('Case summary'),{target:{value:'A fictional property dispute'}});Simulate.change(control('Requested court'),{target:{value:'SIM-CIVIL_TRIAL'}});});
  await act(async()=>Simulate.submit(container.querySelector('form')));
  expect(api.post).toHaveBeenCalledTimes(1);const [url,body]=api.post.mock.calls[0];expect(url).toBe('/cases');expect(body.title).toBe('Synthetic UI filing');expect(body).not.toHaveProperty('judge_id');expect(body).not.toHaveProperty('registry_verified');expect(body).not.toHaveProperty('complexity_inputs');expect(container.textContent).toContain('NEW-DYNAMIC');
 });

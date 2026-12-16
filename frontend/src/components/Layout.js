@@ -1,3 +1,4 @@
+import { accountLabel } from './UI';
 import ThemeToggle, { Icon } from './ThemeToggle';
 import React, { useState, useEffect } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
@@ -5,7 +6,6 @@ import Sidebar from './Sidebar';
 import { useAuth } from '../context/AuthContext';
 import { initials } from './UI';
 import api from '../utils/api';
-import { DemoBanner } from '../pages/Feature1Pages';
 
 const PAGE_TITLES = {
   '/registry': 'Registry scrutiny',
@@ -57,12 +57,12 @@ export default function Layout({ children }) {
               <Icon name="bell" />
               {unread > 0 && <div className="notif-dot"/>}
             </button>
-            <button className="topbar-avatar" title={`${user?.name} — View profile`} onClick={() => navigate('/profile')}>
-              {initials(user?.name)}
+            <button className="topbar-avatar" title={`${accountLabel(user)} — View profile`} onClick={() => navigate('/profile')}>
+              {initials(accountLabel(user))}
             </button>
           </div>
         </header>
-        <main id="workspace" tabIndex={-1} className="page-body"><div className="workspace-inner"><DemoBanner />{children}</div></main>
+        <main id="workspace" tabIndex={-1} className="page-body"><div className="workspace-inner">{children}</div></main>
       </div>
     </div>
   );

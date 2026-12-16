@@ -7,14 +7,16 @@ export function JudgeCasesPage() {
   const navigate = useNavigate();
   const [cases, setCases] = useState([]);
   const [searchCaseNo, setSearchCaseNo] = useState('');
+  const [loadError, setLoadError] = useState('');
   const [loading, setLoad] = useState(true);
   const [showOld, setShowOld] = useState(false);
 
   useEffect(() => {
-    api.get('/cases').then((r) => setCases(r.data.data)).finally(() => setLoad(false));
+    api.get('/cases').then((r) => setCases(r.data.data)).catch(e => setLoadError(e.response?.data?.message || 'Unable to load records. Please retry.')).finally(() => setLoad(false));
   }, []);
 
   if (loading) return <Spinner />;
+  if (loadError) return <div role="alert" className="f1-error">{loadError}</div>;
 
   const filteredCases = cases.filter((c) =>
     !searchCaseNo || c.case_number?.toLowerCase().includes(searchCaseNo.toLowerCase())
@@ -160,6 +162,7 @@ export function JudgeCasesPage() {
 export function JudgeHearingsPage() {
   const [hearings, setH] = useState([]);
   const [cases, setCases] = useState([]);
+  const [loadError, setLoadError] = useState('');
   const [loading, setLoad] = useState(true);
   const [form, setForm] = useState({ case_id: '', scheduled_date: '', start_time: '10:00 AM', notes: '' });
   const [scheduling, setSch] = useState(false);
@@ -173,9 +176,9 @@ export function JudgeHearingsPage() {
     Promise.all([api.get('/hearings'), api.get('/cases')])
       .then(([h, c]) => {
         setH(h.data.data);
-        setCases(c.data.data.filter((x) => ['Court Accepted', 'Scheduled', 'Ongoing'].includes(x.status)));
+        setCases(c.data.data.filter((x) => ['ALLOCATED', 'IN_PROGRESS'].includes(x.workflow_status) || ['Court Accepted', 'Scheduled', 'Ongoing'].includes(x.status)));
       })
-      .finally(() => setLoad(false));
+      .catch(e => setLoadError(e.response?.data?.message || 'Unable to load records. Please retry.')).finally(() => setLoad(false));
   };
 
   useEffect(() => {
@@ -222,6 +225,7 @@ export function JudgeHearingsPage() {
   };
 
   if (loading) return <Spinner />;
+  if (loadError) return <div role="alert" className="f1-error">{loadError}</div>;
   const upcoming = hearings.filter((h) => h.status === 'Scheduled');
   const past = hearings.filter((h) => h.status !== 'Scheduled');
 

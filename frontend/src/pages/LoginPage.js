@@ -25,7 +25,7 @@ function AuthShell({ children, wide }) {
           <Icon name="court" />
           <span>Case<b>Match</b></span>
         </div>
-        <div className="auth-top-chip">SYNTHETIC DEMO · Chennai · Not an official court service</div>
+        <div className="auth-top-chip">Case management</div>
         <ThemeToggle />
       </header>
 
@@ -35,7 +35,7 @@ function AuthShell({ children, wide }) {
         </main>
       </div>
 
-      <footer className="auth-bottom">Chennai e-Courts prototype · Judicial approval is required for allocation.</footer>
+      <footer className="auth-bottom">CaseMatch · Judicial case management</footer>
     </div>
   );
 }
@@ -151,7 +151,7 @@ export default function LoginPage() {
         </form>
 
         <button type="button" className="auth-btn-quick" onClick={() => navigate('/quick-login')}>
-          Choose a demo role
+          Demo Login
         </button>
 
         <div className="account-links"><span>New to CaseMatch?</span>
@@ -246,7 +246,7 @@ export default function LoginPage() {
             </Field>
             {reg.role === 'judge' && (
               <Field label="Judge ID">
-                <input className="auth-input" value={reg.judgeId} onChange={setR('judgeId')} placeholder="e.g. DJ004" />
+                <input className="auth-input" value={reg.judgeId} onChange={setR('judgeId')} />
               </Field>
             )}
           </div>
@@ -272,7 +272,7 @@ const DEMO_ROLES = [
   ['registry', 'court', 'Court Registry / Scrutiny', 'Check filings, register cases and generate recommendations.'],
   ['authority', 'inbox', 'Competent Judicial Authority', 'Review conflicts and explicitly approve allocations.'],
   ['judge', 'scales', 'Judge', 'View assigned cases, conduct hearings and record orders.'],
-  ['authorized_filer', 'file', 'Authorized Demo Filer', 'Use the controlled synthetic filing pathway.'],
+  ['authorized_filer', 'file', 'Authorized Filer', 'Submit and track authorized filings.'],
 ];
 
 export function QuickLoginPage() {
@@ -287,7 +287,7 @@ export function QuickLoginPage() {
     api.get('/auth/demo-accounts').then(r => {
       setAccounts(r.data.data);
       const judges = r.data.data.filter(a => a.role === 'judge');
-      setJudge((judges.find(a => a.judge_id === 'DEMO-J003') || judges[0])?.email || '');
+      setJudge(judges[0]?.email || '');
     }).catch(e => setError(e.response?.data?.message || 'Could not load demo accounts. Start the backend and retry.'))
       .finally(() => setLoading(false));
   }, []);
@@ -300,7 +300,7 @@ export function QuickLoginPage() {
     finally { setSigningIn(false); }
   };
   return <AuthShell wide>
-    <CardHeader title="Demo login" subtitle="Choose a role to enter the synthetic Chennai prototype. No password needed." />
+    <CardHeader title="Demo Login" subtitle="Choose a Demo Role to Enter" />
     <ErrorBox error={error} />
     {loading ? <Spinner /> : <div className="demo-directory">
       {DEMO_ROLES.map(([role, icon, title, description]) => {
@@ -309,9 +309,9 @@ export function QuickLoginPage() {
         return <section key={role} className="demo-entry"><div>
           <h3 className="demo-role-title"><Icon name={icon} />{title}</h3>
           <p style={{ fontSize: 12, color: 'var(--text2)', lineHeight: 1.5 }}>{description}</p>
-          {role === 'judge' && <label style={{ display: 'block', marginBottom: 10 }}>Fictional judge
-            <select className="auth-input" aria-label="Fictional judge" value={judge} disabled={signingIn} onChange={e => setJudge(e.target.value)}>
-              {!group.length && <option value="">No demo judges available</option>}
+          {role === 'judge' && <label style={{ display: 'block', marginBottom: 10 }}>Judge account
+            <select className="auth-input" aria-label="Judge account" value={judge} disabled={signingIn} onChange={e => setJudge(e.target.value)}>
+              {!group.length && <option value="">No judges currently available</option>}
               {group.map(a => <option key={a._id} value={a.email}>{a.judge_id} · {a.court}</option>)}
             </select>
           </label>}
@@ -320,8 +320,8 @@ export function QuickLoginPage() {
         </section>;
       })}
     </div>}
-    {!loading && !error && !accounts.length && <p>No synthetic accounts found. Run <code>npm run demo:setup</code> in the backend folder, then refresh.</p>}
-    <p className="auth-foot">Local synthetic demonstration only. Existing role and court permissions still apply.</p>
+    {!loading && !error && !accounts.length && <p>No demo accounts are available.</p>}
+    <p className="auth-foot">Demo accounts use test records. Role and court permissions apply.</p>
     <button type="button" className="auth-btn-ghost" onClick={() => navigate('/')}>← Back to normal login</button>
     <LoadingOverlay show={signingIn} />
   </AuthShell>;

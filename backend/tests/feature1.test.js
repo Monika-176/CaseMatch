@@ -155,3 +155,13 @@ test('local demo login exposes only synthetic accounts and keeps role permission
   assert.equal((await invoke(null,'post','/auth/demo-login',{email:users.authority.email})).status,403);
  }finally{process.env.NODE_ENV='test';if(old===undefined)delete process.env.DEMO_LOGIN_ENABLED;else process.env.DEMO_LOGIN_ENABLED=old;}
 });
+
+test('operational lists exclude controlled fixtures and unsupported retrieval returns no records', async () => {
+  for (const [role, path] of [['citizen', '/cases'], ['registry', '/registry/queue'], ['authority', '/authority/allocations/pending']]) {
+    const rows = await ok(role, 'get', path);
+    assert.ok(!rows.some(row => row.filing_reference?.startsWith('FIXTURE-')));
+  }
+  const retrieval = await invoke('citizen', 'post', '/ai/similar-cases', {description: 'Test query'});
+  assert.equal(retrieval.status, 410);
+  assert.equal(retrieval.body.data, undefined);
+});

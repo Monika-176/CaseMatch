@@ -52,11 +52,6 @@ export function CrimeRecordPage() {
             {loading ? '…' : '🔍 Search'}
           </button>
         </div>
-        <div style={{ marginTop:8, fontSize:12, color:'var(--text3)' }}>
-          Try: <span style={{cursor:'pointer', color:'var(--blue)'}} onClick={() => { setAadhaar('432156789012'); }}>432156789012</span>
-          {' '} or {' '}
-          <span style={{cursor:'pointer', color:'var(--blue)'}} onClick={() => { setAadhaar('567890123456'); }}>567890123456</span>
-        </div>
       </Panel>
 
       {record && (
@@ -261,7 +256,7 @@ export function HearingsPage() {
 
 // ─── AI ASSIST ───────────────────────────────────────────────────
 export function AIAssistPage() {
-  const [desc, setDesc] = useState('The accused was found in possession of stolen electronic goods traced to multiple residential burglaries. Evidence includes fingerprints and CCTV footage.');
+  const [desc, setDesc] = useState('');
   const [caseType, setCaseType] = useState('Criminal');
   const [results, setResults] = useState(null);
   const [loading, setLoading] = useState(false);
@@ -306,6 +301,7 @@ export function AIAssistPage() {
                   <strong style={{color:'var(--gold2)'}}>⚖ AI Overall Guidance:</strong> {results.ai_recommendation}
                 </div>
               )}
+              {!results.similar?.length && <p>No matching legal precedents found.</p>}
               {results.similar?.map((s, i) => (
                 <div key={i} className="sim-card">
                   <div className="sim-card-title">{i+1}. {s.case_ref} — <Badge type={s.similarity_score==='High'?'red':s.similarity_score==='Medium'?'amber':'blue'}>{s.similarity_score} Similarity</Badge></div>

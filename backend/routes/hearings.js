@@ -1,3 +1,4 @@
+const { visibleCases } = require('../feature1/recordVisibility');
 const express = require('express');
 const router  = express.Router();
 const Hearing = require('../models/Hearing');
@@ -15,7 +16,7 @@ async function notify(user_id, title, message, type, related_case) {
 // Judge: own hearings | PDJ & citizen & lawyer: filtered by case
 router.get('/', protect, async (req, res) => {
   try {
-    const owned = await Case.find(S.filter(req.user)).select('_id');
+    const owned = await Case.find({...S.filter(req.user), ...visibleCases}).select('_id');
     let filter = { case_id: { $in: owned.map(c => c._id) } };
     if (req.query.case_id) filter.case_id = { $in: owned.filter(c => String(c._id) === req.query.case_id).map(c => c._id) };
     const hearings = await Hearing.find(filter)

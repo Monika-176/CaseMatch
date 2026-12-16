@@ -1,6 +1,6 @@
 # CaseMatch design system
 
-Judicial Navy & Gold applies to every public and authenticated CaseMatch screen. The case lifecycle, role-specific entry actions and persistent synthetic-prototype notice organize the workspace.
+Judicial Navy & Gold applies to every public and authenticated CaseMatch screen. The case lifecycle, role-specific entry actions and filing and allocation scope notices organize the workspace.
 
 | Role | Light | Dark |
 | --- | --- | --- |

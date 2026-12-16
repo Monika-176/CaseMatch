@@ -101,3 +101,9 @@ export const statusBadge = (status) => {
 
 export const fmt = (date) => date ? new Date(date).toLocaleDateString('en-IN', { day:'2-digit', month:'short', year:'numeric' }) : '—';
 export const initials = (name = '') => name.split(' ').map(w => w[0]).join('').slice(0, 2).toUpperCase();
+
+export function accountLabel(account) {
+  if (account?.source !== 'SYNTHETIC') return account?.name || '';
+  const roles = { citizen: 'Citizen', lawyer: 'Advocate', authorized_filer: 'Authorized Filer', judge: 'Judge', registry: 'Registry Officer', authority: 'Judicial Authority' };
+  return roles[account.role] || account.name;
+}

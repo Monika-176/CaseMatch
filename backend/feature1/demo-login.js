@@ -15,7 +15,7 @@ function demoOnly(req, res, next) {
   }
   if (process.env.NODE_ENV === 'production' || process.env.DEMO_LOGIN_ENABLED !== 'true' ||
       !local(req.socket.remoteAddress) || !localOrigin || forwarded.some(ip => !local(ip.trim()))) {
-    return res.status(403).json({ success: false, message: 'Quick demo login is available only in the enabled local synthetic prototype.' });
+    return res.status(403).json({ success: false, message: 'Quick demo login is available only in an enabled local development environment.' });
   }
   next();
 }
@@ -42,7 +42,7 @@ router.post('/demo-login', demoOnly, async (req, res, next) => {
     }
     const user = await User.findOne({ email: req.body.email, source: 'SYNTHETIC', isActive: true }).select('-password');
     if (!user || !expectedIdentity(user)) {
-      return res.status(403).json({ success: false, message: 'This account is not an enabled synthetic demo account.' });
+      return res.status(403).json({ success: false, message: 'This account is not an enabled demo account.' });
     }
     const token = jwt.sign({ id: user._id, role: user.role, demo: true }, process.env.JWT_SECRET, { expiresIn: '2h' });
     res.json({ success: true, token, user });

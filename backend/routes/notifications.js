@@ -1,3 +1,5 @@
+const Case = require('../models/Case');
+const { excludedCases } = require('../feature1/recordVisibility');
 const express = require('express');
 const router  = express.Router();
 const { Notification } = require('../models/index');
@@ -6,7 +8,8 @@ const { protect } = require('../middleware/auth');
 // GET /api/notifications — user's notifications
 router.get('/', protect, async (req, res) => {
   try {
-    const notifs = await Notification.find({ user_id: req.user._id })
+    const excluded = await Case.distinct('_id', { $or: excludedCases });
+    const notifs = await Notification.find({ user_id: req.user._id, related_case: { $nin: excluded } })
       .populate('related_case','case_number title')
       .sort({ createdAt: -1 })
       .limit(100);

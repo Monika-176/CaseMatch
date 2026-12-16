@@ -8,9 +8,9 @@
     "dev": "nodemon server.js",
     "dev:ml": "node scripts/start-ml.js",
     "demo:setup": "node scripts/setup-demo.js",
-    "seed": "node feature1/import.js --fixtures",
+    "seed": "node feature1/import.js",
     "test": "node --test tests/*.test.js",
-    "seed:feature1": "node feature1/import.js --fixtures"
+    "seed:feature1": "node feature1/import.js"
   },
   "dependencies": {
     "bcryptjs": "^2.4.3",

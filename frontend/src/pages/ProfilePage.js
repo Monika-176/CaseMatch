@@ -1,3 +1,4 @@
+import { accountLabel } from '../components/UI';
 import React, { useEffect, useState } from 'react';
 import { Panel, Badge, Spinner, EfficiencyRing, StatCard, fmt, initials } from '../components/UI';
 import api from '../utils/api';
@@ -7,7 +8,7 @@ const ROLE_LABELS = {
   lawyer: 'Lawyer',
   court_manager: 'Court Manager',
   judge: 'District Judge',
-  principal_judge: 'Legacy Principal Judge', registry: 'Court Registry / Scrutiny', authority: 'Competent Judicial Authority', authorized_filer: 'Authorized Demo Filer',
+  principal_judge: 'Principal Judge', registry: 'Court Registry / Scrutiny', authority: 'Competent Judicial Authority', authorized_filer: 'Authorized Filer',
 };
 
 const ROLE_ICONS = {
@@ -46,17 +47,17 @@ export default function ProfilePage() {
 
   const role = profile.role;
   const isCourtStaff = ['judge', 'registry', 'authority', 'court_manager', 'principal_judge'].includes(role);
-  const winRate = profile.cases_handled > 0 ? Math.round((profile.cases_won / profile.cases_handled) * 100) : 0;
+  const winRate = profile.cases_handled > 0 && Number.isFinite(profile.cases_won) ? Math.round((profile.cases_won / profile.cases_handled) * 100) : null;
 
   return (
     <div>
       {/* Header */}
       <div className="panel" style={{ padding: '16px 18px', display: 'flex', alignItems: 'center', gap: 14, flexWrap: 'wrap', borderTop: '3px solid var(--gold)' }}>
         <div style={{ width: 58, height: 58, borderRadius: '50%', background: 'var(--gold-dim)', border: '2px solid var(--gold)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: 'var(--font-display)', fontSize: 30, fontWeight: 700, color: 'var(--gold2)', flexShrink: 0 }}>
-          {initials(profile.name)}
+          {initials(accountLabel(profile))}
         </div>
         <div style={{ flex: 1, minWidth: 0 }}>
-          <div style={{ fontFamily: 'var(--font-display)', fontSize: 28, fontWeight: 600, lineHeight: 1.2 }}>{profile.name}</div>
+          <div style={{ fontFamily: 'var(--font-display)', fontSize: 28, fontWeight: 600, lineHeight: 1.2 }}>{accountLabel(profile)}</div>
           <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginTop: 8, flexWrap: 'wrap' }}>
             <Badge type="gold">{ROLE_ICONS[role]} {ROLE_LABELS[role]}</Badge>
             {role === 'judge' && (
@@ -74,24 +75,24 @@ export default function ProfilePage() {
       {/* Role stats */}
       {role === 'judge' && (
         <div className="stat-grid">
-          <StatCard color="green" icon="✅" label="Cases Completed" value={profile.cases_completed || 0} />
-          <StatCard color="blue" icon="⏳" label="Cases Pending" value={profile.cases_pending || 0} />
+          <StatCard color="green" icon="✅" label="Cases Completed" value={profile.cases_completed ?? '—'} />
+          <StatCard color="blue" icon="⏳" label="Cases Pending" value={profile.cases_pending ?? '—'} />
           <StatCard color="gold" icon="⭐" label="Efficiency Score" value={profile.efficiency_score ?? 80} />
           <StatCard color="teal" icon="🆔" label="Judge ID" value={profile.judgeId || '—'} />
         </div>
       )}
       {role === 'lawyer' && (
         <div className="stat-grid">
-          <StatCard color="gold" icon="📁" label="Cases Handled" value={profile.cases_handled || 0} />
-          <StatCard color="green" icon="🏆" label="Cases Won" value={profile.cases_won || 0} />
-          <StatCard color="red" icon="📉" label="Cases Lost" value={profile.cases_lost || 0} />
-          <StatCard color="blue" icon="📊" label="Win Rate" value={`${winRate}%`} />
+          <StatCard color="gold" icon="📁" label="Cases Handled" value={profile.cases_handled ?? '—'} />
+          <StatCard color="green" icon="🏆" label="Cases Won" value={profile.cases_won ?? '—'} />
+          <StatCard color="red" icon="📉" label="Cases Lost" value={profile.cases_lost ?? '—'} />
+          <StatCard color="blue" icon="📊" label="Win Rate" value={winRate === null ? '—' : `${winRate}%`} />
         </div>
       )}
 
       <div className="grid-2">
         <Panel title="👤 Personal Details">
-          <InfoRow label="Full name" value={profile.name} />
+          <InfoRow label={profile.source === 'SYNTHETIC' ? 'Account' : 'Full name'} value={accountLabel(profile)} />
           <InfoRow label="Email" value={profile.email} />
           <InfoRow label="Phone" value={profile.phone || '—'} />
           <InfoRow label="Role" value={ROLE_LABELS[role]} />
