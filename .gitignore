@@ -27,3 +27,6 @@ backend/uploads/
 # OS files
 .DS_Store
 Thumbs.db
+
+# Local personal run notes
+execution.md
