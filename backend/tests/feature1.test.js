@@ -32,7 +32,7 @@ before(async()=>{
  await importData();await seedAccounts(crypto.randomBytes(20).toString('hex'));await seedFixtures();
  for(const key of ['citizen','lawyer','registry','authority','authorized_filer','demo-j003','demo-j004']){users[key]=await User.findOne({email:key+'@demo.casematch.invalid'});tokens[key]=jwt.sign({id:users[key]._id},process.env.JWT_SECRET);}
  users.outsider=await User.create({name:'Other synthetic citizen',email:'other@demo.casematch.invalid',password:crypto.randomBytes(16).toString('hex'),role:'citizen'});tokens.outsider=jwt.sign({id:users.outsider._id},process.env.JWT_SECRET);
- const dir=path.resolve(__dirname,'../../casematch_feature1');const exe=process.platform==='win32'?path.join(dir,'.venv/Scripts/python.exe'):path.join(dir,'.venv/bin/python');
+ const dir=path.resolve(__dirname,'../../ai_service');const exe=process.platform==='win32'?path.join(dir,'.venv/Scripts/python.exe'):path.join(dir,'.venv/bin/python');
  python=spawn(exe,['-m','uvicorn','app:app','--host','127.0.0.1','--port','18091'],{cwd:dir,env:process.env,windowsHide:true,stdio:['ignore','pipe','pipe']});
  let errors='';python.stderr.on('data',d=>errors+=d);python.on('error',e=>errors+=e.message);
  for(let i=0;i<100;i++){try{const r=await fetch(process.env.ML_SERVICE_URL+'/health');if(r.ok)return;}catch{}await new Promise(r=>setTimeout(r,100));}

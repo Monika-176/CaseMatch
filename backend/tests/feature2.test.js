@@ -70,7 +70,7 @@ before(async () => {
     source: 'SYNTHETIC',
   });
 
-  const dir = path.resolve(__dirname, '../../casematch_feature1');
+  const dir = path.resolve(__dirname, '../../ai_service');
   const exe = process.platform === 'win32' ? path.join(dir, '.venv/Scripts/python.exe') : path.join(dir, '.venv/bin/python');
   python = spawn(exe, ['-m', 'uvicorn', 'app:app', '--host', '127.0.0.1', '--port', '18092'], {
     cwd: dir,

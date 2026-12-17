@@ -77,7 +77,7 @@ before(async () => {
     filed_date: new Date('2026-08-01T00:00:00.000Z'),
   });
 
-  const dir = path.resolve(__dirname, '../../casematch_feature1');
+  const dir = path.resolve(__dirname, '../../ai_service');
   const exe = process.platform === 'win32' ? path.join(dir, '.venv/Scripts/python.exe') : path.join(dir, '.venv/bin/python');
   python = spawn(exe, ['-m', 'uvicorn', 'app:app', '--host', '127.0.0.1', '--port', '18095'], {
     cwd: dir,

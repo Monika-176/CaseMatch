@@ -12,10 +12,10 @@ Use Node.js 22+, Python 3.11 and MongoDB with replica-set transactions. Existing
 Set-Location D:\casematch-v2
 npm --prefix backend ci
 npm --prefix frontend ci --legacy-peer-deps
-python -m venv casematch_feature1/.venv
-.\casematch_feature1\.venv\Scripts\python.exe -m pip install -r casematch_feature1/requirements.lock.txt
-.\casematch_feature1\.venv\Scripts\python.exe casematch_feature1/dataset.py
-.\casematch_feature1\.venv\Scripts\python.exe casematch_feature1/train.py
+python -m venv ai_service/.venv
+.\ai_service\.venv\Scripts\python.exe -m pip install -r ai_service/requirements.lock.txt
+.\ai_service\.venv\Scripts\python.exe ai_service/dataset.py
+.\ai_service\.venv\Scripts\python.exe ai_service/train.py
 ```
 
 The full pinned Python environment is in `requirements.lock.txt`; direct dependencies are in `requirements.txt`. Models must be retrained locally before the service will load them. The checksum marker is written after training. `models/evaluation_supplied.json` preserves the supplied evaluation; `models/evaluation.json` is the locally reproduced result. Synthetic accuracy is not real-world validation. Do **not** run `build_data.py` as a migration: supplied CSVs and provenance are retained unchanged.
@@ -70,7 +70,7 @@ Only citizens and lawyers can register publicly. No title, old PDJ role, or old 
 Python terminal (the variable must match the backend configuration):
 
 ```powershell
-Set-Location D:\casematch-v2\casematch_feature1
+Set-Location D:\casematch-v2\ai_service
 $env:ML_SERVICE_SECRET = Read-Host 'Enter the ML service secret configured in backend/.env'
 .\.venv\Scripts\python.exe -m uvicorn app:app --host 127.0.0.1 --port 8001
 ```
@@ -135,7 +135,7 @@ For a specifically authorized legacy Principal Judge account use `--role authori
 
 ```powershell
 Set-Location D:\casematch-v2
-.\casematch_feature1\.venv\Scripts\python.exe -m unittest discover -s casematch_feature1 -p 'test_*.py' -v
+.\ai_service\.venv\Scripts\python.exe -m unittest discover -s ai_service -p 'test_*.py' -v
 npm --prefix backend test
 npm --prefix frontend test -- --runInBand
 npm --prefix frontend run build

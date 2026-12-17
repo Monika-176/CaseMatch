@@ -7,7 +7,7 @@ const Case=require('../models/Case');
 const {Dataset,Clearance,State,Audit,...models}=require('./models');
 const {Notification}=require('../models');
 const {DAY,END,FEATURES}=require('./service');
-async function importData(file=path.resolve(__dirname,'../../casematch_feature1/validated_data.json')){
+async function importData(file=path.resolve(__dirname,'../../ai_service/validated_data.json')){
  const raw=fs.readFileSync(file,'utf8');const data=JSON.parse(raw);const checksum=crypto.createHash('sha256').update(raw).digest('hex');
  for(const m of [Dataset,Clearance,State,Audit,...Object.values(models),Case,User,Notification])await m.init();
  const session=await mongoose.startSession();let report;

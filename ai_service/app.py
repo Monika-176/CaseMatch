@@ -15,7 +15,7 @@ async def lifespan(app):
  model('classification');model('complexity')
  yield
 
-app=FastAPI(title='CaseMatch synthetic Feature 1 internal service',lifespan=lifespan,docs_url=None,redoc_url=None)
+app=FastAPI(title='CaseMatch internal AI and optimization service',lifespan=lifespan,docs_url=None,redoc_url=None)
 def internal(x_service_secret:str=Header(default='')):
  expected=os.environ.get('ML_SERVICE_SECRET','')
  if not expected or not secrets.compare_digest(expected,x_service_secret):raise HTTPException(401,'Internal service authentication required')

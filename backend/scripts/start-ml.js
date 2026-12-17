@@ -3,7 +3,7 @@ const fs = require('fs');
 const { spawn } = require('child_process');
 
 require('dotenv').config({ path: path.resolve(__dirname, '../.env') });
-const directory = path.resolve(__dirname, '../../casematch_feature1');
+const directory = path.resolve(__dirname, '../../ai_service');
 const python = path.join(directory, process.platform === 'win32'
   ? '.venv/Scripts/python.exe' : '.venv/bin/python');
 
