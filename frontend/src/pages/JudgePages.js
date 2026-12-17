@@ -74,7 +74,7 @@ export function JudgeCasesPage() {
                 <tr key={c._id} style={{ cursor: 'pointer' }} onClick={() => openCase(c.case_number)}>
                   <td className="td-primary">{c.case_number || '—'}</td>
                   <td style={{ maxWidth: 180, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
-                    {c.title}
+                    {c.title}<br/><Link to={'/cases/'+encodeURIComponent(c.case_number)} onClick={e=>e.stopPropagation()}>View Assigned Case</Link>
                   </td>
                   <td>
                     <Badge type={statusBadge(c.status)}>{c.status}</Badge>

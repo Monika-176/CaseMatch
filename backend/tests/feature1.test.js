@@ -165,3 +165,29 @@ test('operational lists exclude controlled fixtures and unsupported retrieval re
   assert.equal(retrieval.status, 410);
   assert.equal(retrieval.body.data, undefined);
 });
+test('direct demonstration submits a document, forwards, recommends after clearance and reaches the selected judge',async()=>{
+ const prior=process.env.DEMO_LOGIN_ENABLED;
+ process.env.DEMO_LOGIN_ENABLED='true';
+ tokens.sample=jwt.sign({id:users.citizen._id,demo:true},process.env.JWT_SECRET);
+ try {
+  const filing={title:'Boundary and access',description:'Property dispute between adjacent owners in Chennai.',requested_court_id:'SIM-CIVIL_TRIAL',submitNow:true,sampleDocument:true};
+  assert.equal((await invoke('citizen','post','/cases',filing)).status,403);
+  let c=await ok('sample','post','/cases',filing,201);
+  assert.equal(c.status,'SUBMITTED');
+  const attachment=await invoke('sample','get','/cases/'+c._id+'/documents/'+c.documents[0]._id);
+  assert.equal(attachment.status,200);
+  const registry='/registry/cases/'+c._id;
+  const intakeChecks={filing:true,documents:true,fees:true};
+  assert.equal((await invoke('registry','post',registry+'/start',{caseVersion:c.version,intakeChecks:{}})).status,400);
+  c=await ok('registry','post',registry+'/start',{caseVersion:c.version,intakeChecks});
+  assert.ok(c.category_suggestion.suggested_category);
+  c=await ok('registry','post',registry+'/verify-register',{...verifyBody(c),recommendNow:true});
+  assert.equal(c.status,'MANUAL_REVIEW');
+  c=await ok('authority','put','/authority/cases/'+c._id+'/clearances/DEMO-J003',{caseVersion:c.version,status:'CLEAR',reason:'Reviewed individual conflict evidence',recommendNow:true});
+  assert.equal(c.status,'AUTHORITY_REVIEW');
+  const run=await Recommendation.findOne({case_id:c.case_id,status:'READY'});
+  assert.ok(run.result.complexity.decision_path.length);
+  await ok('authority','post','/authority/cases/'+c._id+'/approve',approval(c,run));
+  assert.equal((await ok('demo-j003','get','/cases/'+c._id)).status,'ALLOCATED');
+ } finally {if(prior===undefined)delete process.env.DEMO_LOGIN_ENABLED;else process.env.DEMO_LOGIN_ENABLED=prior;}
+});

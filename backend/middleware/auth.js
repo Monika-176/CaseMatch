@@ -16,6 +16,7 @@ const protect = async (req, res, next) => {
     req.user = await User.findById(decoded.id).select('-password');
     if (!req.user || !req.user.isActive) return res.status(401).json({ success: false, message: 'User not found' });
     if (decoded.demo && req.user.source !== 'SYNTHETIC') return res.status(401).json({ success: false, message: 'Demo account required' });
+    req.demoSession = decoded.demo === true;
     next();
   } catch (err) {
     return res.status(401).json({ success: false, message: 'Token invalid' });

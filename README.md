@@ -2,7 +2,7 @@
 
 This updates the existing React, Express, Node.js and MongoDB application. **Feature 1 only:** AI-assisted judge recommendation and explicitly authorized case allocation. Fictional judges, rules, workloads and cases are labelled **SYNTHETIC**. This is an e-Courts extension prototype, not an official service or a real allocation system.
 
-Workflow: optional citizen → lawyer request; then **draft → submit → registry scrutiny → defects/correction if needed → verified registration → individual conflict clearance → recommendation → competent authority approval → allocated judge → manual hearings → final order / disposed**. Registration and recommendation never assign a judge. Appeals are new linked proceedings.
+Workflow: direct citizen submission or optional lawyer request and draft → **submit → registry scrutiny → defects/correction if needed → verified registration → individual conflict clearance → recommendation → competent authority approval → allocated judge → manual hearings → final order / disposed**. Registration and recommendation never assign a judge. Appeals are new linked proceedings.
 
 ## Requirements and first setup (Windows PowerShell)
 
@@ -93,15 +93,17 @@ Open `http://localhost:3000`. React calls Express only. Python has authenticated
 
 ## Demo walkthrough / UI smoke check
 
-1. Sign in as the synthetic citizen. Create a new filing with a unique title and fictional summary. Select `SIM-CIVIL_TRIAL`; direct filing is available, or request a lawyer. Save the draft. In My Cases, attach a synthetic PDF/text file and submit.
-2. Optional lawyer path: the invited advocate opens Client Requests, accepts or declines. Acceptance permits preparing and submitting this client's draft; declining keeps the court case a draft and revokes that lawyer's access. The citizen can request another lawyer.
-3. Registry: select the Submitted queue. Start scrutiny. Return defects with a reason. Citizen corrects, saves and resubmits. Registry can request the ML category suggestion, then confirm/correct `CIVIL / property dispute`, `ORIGINAL`, `SIM-CIVIL_TRIAL`.
-4. Enter all eight verified complexity values, for example `2, 3, 10, 2, 0, 0, 0, 0` in the displayed order. Fill all four synthetic jurisdiction evidence fields, check all six scrutiny checks, and provide a reason. Verify and register. Confirm there is a unique demo case number and **no assigned judge**.
-5. Authority: find the registered case. Individually review `DEMO-J003` and, if desired, other judges in this court; save CLEAR/BLOCK/UNKNOWN with a reason. Missing clearance stays UNKNOWN. Do not blanket-clear candidates. A known block cannot be overridden.
-6. Registry: Registered queue → generate recommendation. The result explains eligibility, tree decision path, rule/model versions, scoring components, workload and excluded candidates. No eligible judge or invalid data produces Manual Review. Authority cannot approve such a result.
-7. Authority: open the current recommendation, choose a permitted candidate and approve after the confirmation dialog. Ties and non-top choices require a reason. A capacity-infeasible candidate needs manual review, not a substitute legal route. Fixed rosters show only the designated candidate with no score.
-8. Judge: sign in using the selected fictional judge's account. Assigned Cases now includes the case and exactly one allocation notification. Open the case, schedule a **manual** hearing, record a final order, and dispose it. Citizen/advocate see permitted case information, hearings and order, not candidate lists, conflicts or scores.
-9. Verify negative paths: a second citizen cannot open the case or attachment; registry cannot approve; changing a clearance or workload makes the old recommendation unusable; repeated/concurrent approvals cannot create duplicate assignments or notifications. Resize to mobile and navigate labelled controls with the keyboard.
+Use the local Quick Login directory. Each sample button prepares editable inputs for the current role. Keep the API, MongoDB replica set and Python service running.
+
+1. **Citizen / File a case** — Choose **Use Sample Data**, then **Submit Case**. Record the filing reference. The property dispute and fictional exhibit index appear in the registry queue.
+2. **Court Registry / Registry & Scrutiny** — Open the submitted case, inspect the exhibit, choose **Use Sample Data**, then **Verify & Forward**. The status becomes UNDER_SCRUTINY and the classifier supplies an advisory category.
+3. **Same registry account / same case** — Review the proposed category, choose **Use Sample Data**, inspect the jurisdiction notes and complexity counts, then **Verify & Recommend**. The service generates a case number and checks eligibility. A newly created case has no individual conflict clearances and appears in the authority queue for review.
+4. **Competent Judicial Authority / Allocation Review** — Open the case. Use the sample button to prepare an individual clearance, review the decision and click **Save conflict review and refresh recommendation**. For a comparison, review another candidate from the same court. Every saved clearance recalculates the recommendation.
+5. **Same authority / same page** — Inspect the recommended judge, workload, calendar availability and complexity. Expand the comparison for alternative candidates and component scores. Choose an eligible judge or use the sample button, review the reason, then **Approve Allocation** and confirm.
+6. **Selected judge / My cases** — Open **View Assigned Case**. The case should be ALLOCATED. The citizen can also see the assigned judge and status timeline in My cases.
+
+Optional lawyer requests retain the draft and acceptance workflow. Fixed-roster cases require the designated eligible judge. Exceptions, corrections and recommendation retries remain available.
+
 
 The frozen simulation is **2026-12-07 through 2027-01-03**, with roster dates retained as supplied. It is displayed in the UI and is never silently advanced. At an untouched baseline, fixtures NEW-001…NEW-006 recommend J003, J007, J015, J017, J024, J028 respectively. New allocations change workload, so later rankings can change. Fixtures 005/006 receive explicit **synthetic** disposed original-order records in the controlled seed; fixture 003 receives a **synthetic** committal reference. No real record was invented or imported for allocation.
 

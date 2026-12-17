@@ -77,8 +77,8 @@ def recommend_snapshot(s):
   if reasons:exclusions.append({'judge_id':jid,'reason_codes':reasons})
   else:eligible.append(jid)
  base['eligible_count']=len(eligible);base['ineligible_count']=len(exclusions)
- if not eligible:return stop('NO_CLEARED_ELIGIBLE_JUDGE')
  comp=complexity(c['complexity_inputs']);base['complexity']=comp
+ if not eligible:return stop('NO_CLEARED_ELIGIBLE_JUDGE')
  if mode=='FIXED':
   fixed_load=[w for w in s['workload'] if w.get('judge_id')==eligible[0] and w.get('source')=='SYNTHETIC' and w.get('horizon_start')==DAY and w.get('horizon_end')==END]
   if len(fixed_load)!=1:return stop('MISSING_FIXED_CAPACITY')
