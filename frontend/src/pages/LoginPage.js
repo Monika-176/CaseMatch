@@ -15,11 +15,10 @@ const EMPTY_REGISTER = {
 };
 
 /* ── Shared shell: hero + card ────────────────────────────────── */
-function AuthShell({ children, wide }) {
+function AuthShell({ children, wide, split }) {
+  const wrapClass = split ? 'account-wrap-split' : wide ? 'account-wrap account-wrap-wide' : 'account-wrap';
   return (
     <div className="auth-page">
-      
-
       <header className="auth-top">
         <div className="auth-top-brand">
           <Icon name="court" />
@@ -29,9 +28,9 @@ function AuthShell({ children, wide }) {
         <ThemeToggle />
       </header>
 
-      <div className={wide ? 'account-wrap account-wrap-wide' : 'account-wrap'}>
+      <div className={wrapClass}>
         <main className="auth-main">
-          <div className={`auth-card${wide ? ' auth-card-wide' : ''}`}>{children}</div>
+          {split ? <div className="auth-split">{children}</div> : <div className={`auth-card${wide ? ' auth-card-wide' : ''}`}>{children}</div>}
         </main>
       </div>
 
@@ -128,38 +127,39 @@ export default function LoginPage() {
 
   if (mode === 'login') {
     return (
-      <AuthShell>
-        <CardHeader title="Welcome back" subtitle="Sign in to continue to your court workspace." />
-        <ErrorBox error={error} />
+      <AuthShell split>
+        <section className="auth-card">
+          <CardHeader title="Welcome back" subtitle="Sign in to continue to your court workspace." />
+          <ErrorBox error={error} />
 
-        <form onSubmit={handleLogin}>
-          <Field label="Email address">
-            <input className="auth-input" type="email" placeholder="you@example.com" autoComplete="email"
-              value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} required disabled={loading} />
-          </Field>
-          <Field label="Password">
-            <input className="auth-input" type={showPw ? 'text' : 'password'} placeholder="Enter your password" autoComplete="current-password"
-              value={form.password} onChange={(e) => setForm({ ...form, password: e.target.value })} required disabled={loading} />
-            <button type="button" className="auth-pw-toggle" onClick={() => setShowPw((v) => !v)} aria-label={showPw ? "Hide password" : "Show password"}>
-              {showPw ? 'Hide' : 'Show'}
+          <form onSubmit={handleLogin}>
+            <Field label="Email address">
+              <input className="auth-input" type="email" placeholder="you@example.com" autoComplete="email"
+                value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} required disabled={loading} />
+            </Field>
+            <Field label="Password">
+              <input className="auth-input" type={showPw ? 'text' : 'password'} placeholder="Enter your password" autoComplete="current-password"
+                value={form.password} onChange={(e) => setForm({ ...form, password: e.target.value })} required disabled={loading} />
+              <button type="button" className="auth-pw-toggle" onClick={() => setShowPw((v) => !v)} aria-label={showPw ? "Hide password" : "Show password"}>
+                {showPw ? 'Hide' : 'Show'}
+              </button>
+            </Field>
+
+            <button type="submit" className="auth-btn-primary" disabled={loading}>
+              {loading ? 'Signing in…' : 'Sign in →'}
             </button>
-          </Field>
+          </form>
 
-          <button type="submit" className="auth-btn-primary" disabled={loading}>
-            {loading ? 'Signing in…' : 'Sign in →'}
-          </button>
-        </form>
+          <div className="account-links"><span>New to CaseMatch?</span>
+            <button type="button" className="text-action" onClick={() => switchMode('register')}>
+              Create an account
+            </button>
+          </div>
+        </section>
 
-        <button type="button" className="auth-btn-quick" onClick={() => navigate('/quick-login')}>
-          Demo Login
-        </button>
-
-        <div className="account-links"><span>New to CaseMatch?</span>
-
-        <button type="button" className="text-action" onClick={() => switchMode('register')}>
-          Create an account
-        </button></div>
-
+        <section className="auth-card">
+          <DemoDirectoryCard />
+        </section>
 
         <LoadingOverlay show={loading} />
       </AuthShell>
@@ -275,7 +275,7 @@ const DEMO_ROLES = [
   ['authorized_filer', 'file', 'Authorized Filer', 'Submit and track authorized filings.'],
 ];
 
-export function QuickLoginPage() {
+function DemoDirectoryCard({ showBack = false }) {
   const navigate = useNavigate();
   const { demoLogin } = useAuth();
   const [accounts, setAccounts] = useState([]);
@@ -299,7 +299,7 @@ export function QuickLoginPage() {
     } catch (e) { setError(e.response?.data?.message || 'Demo login failed. Please retry.'); }
     finally { setSigningIn(false); }
   };
-  return <AuthShell wide>
+  return <>
     <CardHeader title="Demo Login" subtitle="Choose a Demo Role to Enter" />
     <ErrorBox error={error} />
     {loading ? <Spinner /> : <div className="demo-directory">
@@ -308,21 +308,25 @@ export function QuickLoginPage() {
         const account = role === 'judge' ? group.find(a => a.email === judge) : group[0];
         return <section key={role} className="demo-entry"><div>
           <h3 className="demo-role-title"><Icon name={icon} />{title}</h3>
-          <p style={{ fontSize: 12, color: 'var(--text2)', lineHeight: 1.5 }}>{description}</p>
-          {role === 'judge' && <label style={{ display: 'block', marginBottom: 10 }}>Judge account
+          <p style={{ fontSize: 12, color: 'var(--text2)', lineHeight: 1.45 }}>{description}</p>
+          {role === 'judge' && <label style={{ display: 'block', marginBottom: 4 }}>Judge account
             <select className="auth-input" aria-label="Judge account" value={judge} disabled={signingIn} onChange={e => setJudge(e.target.value)}>
               {!group.length && <option value="">No judges currently available</option>}
               {group.map(a => <option key={a._id} value={a.email}>{a.judge_id} · {a.court}</option>)}
             </select>
           </label>}
           <p style={{ fontSize: 11, overflowWrap: 'anywhere', marginTop: 4 }}>{account?.email || 'Demo account has not been set up yet.'}</p>
-          </div><button type="button" aria-label={`Enter as ${title}`} className="btn btn-outline" disabled={!account || signingIn} onClick={() => signIn(account)}>Enter →</button>
+          </div><button type="button" aria-label={`Enter as ${title}`} className="btn btn-outline btn-sm" disabled={!account || signingIn} onClick={() => signIn(account)}>Enter →</button>
         </section>;
       })}
     </div>}
     {!loading && !error && !accounts.length && <p>No demo accounts are available.</p>}
-    <p className="auth-foot">Your account determines which cases and courts you can access.</p>
-    <button type="button" className="auth-btn-ghost" onClick={() => navigate('/')}>← Back to normal login</button>
+    <p className="auth-foot" style={{ marginBottom: showBack ? 10 : 0 }}>Your account determines which cases and courts you can access.</p>
+    {showBack && <button type="button" className="auth-btn-ghost" onClick={() => navigate('/')}>← Back to normal login</button>}
     <LoadingOverlay show={signingIn} />
-  </AuthShell>;
+  </>;
+}
+
+export function QuickLoginPage() {
+  return <AuthShell wide><DemoDirectoryCard showBack /></AuthShell>;
 }

@@ -538,17 +538,21 @@ a { color: var(--blue); }
 .demo-role-title svg, .auth-role-icon { color: var(--gold2); flex: none; }
 .auth-role-icon { display: flex; }
 /* Keep single-task forms narrow and role selection scannable. */
-.account-wrap { width: min(100%, 440px); margin: clamp(20px,5vh,48px) auto 0; padding-inline: 14px; }
-.account-wrap-wide { width: min(100%, 680px); }
+.account-wrap { width: min(100%, 440px); margin: clamp(16px,3.5vh,36px) auto 0; padding-inline: 14px; }
+.account-wrap-wide { width: min(100%, 960px); }
+.account-wrap-split { width: min(100%, 1220px); margin: clamp(14px,3vh,32px) auto 0; padding-inline: 18px; }
+.auth-split { display: grid; grid-template-columns: minmax(320px, 410px) minmax(0, 1fr); gap: 20px; align-items: start; }
 .account-links { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
 .text-action { background: transparent; color: var(--blue); border: none; padding: 8px 2px; font-weight: 600; }
 .text-action:hover { text-decoration: underline; }
 .auth-bottom { margin: 12px auto; padding: 0 16px; }
 .auth-grid .auth-field { margin-bottom: 0; }
 .auth-grid { margin-bottom: 12px; }
-.demo-entry { display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: center; gap: 12px; padding: 10px 0; border-top: 1px solid var(--border); }
-.demo-role-title { margin-bottom: 2px; }
-.demo-entry label { margin-top: 6px; }
+.demo-directory { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 14px; }
+.demo-entry { display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: center; gap: 10px; padding: 10px 12px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--bg3); }
+.demo-role-title { margin-bottom: 2px; font-size: 14px; }
+.demo-entry label { margin-top: 6px; font-size: 12px; }
+.demo-entry .auth-input { min-height: 36px; padding: 6px 10px; font-size: 12px; margin-top: 4px; }
 .docket-intro .overline { margin-bottom: 4px; }
 .docket-intro p:last-child { margin-top: 6px; }
 .case-steps li { padding: 4px 0; gap: 10px; }
@@ -560,8 +564,12 @@ a { color: var(--blue); }
   .nav-item { min-height: 36px; padding-block: 6px; margin-bottom: 2px; }
   .btn-sm { min-height: 32px; }
 }
+@media (max-width: 920px) {
+  .auth-split { grid-template-columns: 1fr; }
+}
 @media (max-width: 640px) {
-  .account-wrap { margin-top: 16px; }
+  .account-wrap, .account-wrap-split { margin-top: 16px; }
+  .demo-directory { grid-template-columns: 1fr; }
   .text-action, .demo-entry button { min-height: 44px; }
   .demo-banner span:last-child { margin-left: 0; }
 }
