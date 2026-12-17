@@ -111,3 +111,16 @@ test('authority sample prioritizes within-capacity judge DEMO-J015 for sessions 
  expect(container.querySelector('select').value).toBe('DEMO-J015');
  expect(api.put).not.toHaveBeenCalled();
 });
+test('authority clear all unreviewed clears each active judge sequentially for score ranking',async()=>{
+ const c={_id:'c1',title:'Boundary dispute',case_number:'DEMO/CHN/2026/2',status:'MANUAL_REVIEW',court_id:'SIM-CIVIL_TRIAL',version:3};
+ const detail={case:c,judges:[{judge_id:'DEMO-J003',active:true},{judge_id:'DEMO-J006',active:true}],clearances:[],audit:[],recommendations:[]};
+ api.get.mockImplementation(url=>Promise.resolve({data:{data:url.includes('catalog')?fullDemoCatalog:url.endsWith('/pending')?[c]:detail}}));
+ api.put.mockResolvedValueOnce({data:{data:{version:4}}}).mockResolvedValueOnce({data:{data:{version:5}}});
+ await mount(<AuthorityPage/>);await act(async()=>button('Boundary dispute').click());
+ await act(async()=>button('Clear all unreviewed (2) for score ranking').click());
+ expect(api.put).toHaveBeenCalledTimes(2);
+ expect(api.put.mock.calls[0][0]).toBe('/authority/cases/c1/clearances/DEMO-J003');
+ expect(api.put.mock.calls[0][1]).toMatchObject({status:'CLEAR',caseVersion:3,recommendNow:false});
+ expect(api.put.mock.calls[1][0]).toBe('/authority/cases/c1/clearances/DEMO-J006');
+ expect(api.put.mock.calls[1][1]).toMatchObject({status:'CLEAR',caseVersion:4,recommendNow:true});
+});
