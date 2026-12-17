@@ -323,7 +323,8 @@ def optimize_schedule(payload: dict[str, Any]) -> dict[str, Any]:
     for ti, t in enumerate(solvable_tasks):
         unsched_terms.append(t['_unsched'])
         urgency = (t.get('urgency') or t.get('priority') or 'Normal').lower()
-        urg_mult = 2 if any(k in urgency for k in ('emerg', 'urgent', 'high', 'senior', 'differently')) else 1
+        base_mult = 2 if any(k in urgency for k in ('emerg', 'urgent', 'high', 'senior', 'differently')) else 1
+        urg_mult = max(base_mult, min(5, int(t.get('priority_weight') or base_mult)))
         earliest_idx = max(0, (t['_earliest_d'] - start_date).days)
 
         orig_idx = None

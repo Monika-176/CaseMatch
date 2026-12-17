@@ -6,6 +6,7 @@ from engine import classify,complexity,recommend_snapshot,model
 from scheduler import optimize_schedule,validate_edits
 from retrieval import search_documents
 from precedents import hybrid_search
+from priority import evaluate_priorities
 
 @asynccontextmanager
 async def lifespan(app):
@@ -78,3 +79,12 @@ class PrecedentSearchInput(BaseModel):
 def precedent_search(x:PrecedentSearchInput):
  try:return hybrid_search(x.description,x.precedents,x.filters,x.top_k)
  except (ValueError,KeyError,TypeError) as e:raise HTTPException(422,'Invalid precedent search input: '+str(e))
+class PriorityEvalInput(BaseModel):
+ model_config=ConfigDict(extra='allow')
+ reference_date:str|None=None
+ policy:dict={}
+ cases:list[dict]=[]
+@app.post('/priority/evaluate',dependencies=[Depends(internal)])
+def priority_evaluate(x:PriorityEvalInput):
+ try:return evaluate_priorities(x.model_dump())
+ except (ValueError,KeyError,TypeError) as e:raise HTTPException(422,'Invalid priority input: '+str(e))

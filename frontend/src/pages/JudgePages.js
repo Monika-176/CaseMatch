@@ -9,6 +9,7 @@ import {
   ScheduleHistoryTab,
   EditHearingModal,
 } from './JudgeScheduler';
+import { PriorityPolicyTab } from './PriorityPolicyTab';
 import api from '../utils/api';
 
 export function JudgeCasesPage() {
@@ -244,6 +245,7 @@ export function JudgeHearingsPage() {
   const tabs = [
     ['calendar', `Calendar & Hearings (${upcoming.length})`],
     ['auto', `Auto-Scheduler (${workspace.drafts?.length || 0} drafts)`],
+    ['priority', 'Priority Policy'],
     ['leave', `Leave & Rescheduling (${workspace.leaves?.filter(l => l.status === 'Recorded').length || 0})`],
     ['preferences', 'Preferences & Capacity'],
     ['history', 'Schedule History'],
@@ -395,10 +397,13 @@ export function JudgeHearingsPage() {
                 </button>
               </Panel>
 
-              <Panel title="⭐ Priority Queue Rule">
-                <div style={{ fontSize: 13, color: 'var(--text2)' }}>
-                  After every 10 regular hearings, 1 case from senior citizens or differently-abled persons is automatically prioritised.
+              <Panel title="Configurable Priority Policy">
+                <div style={{ fontSize: 13, color: 'var(--text2)', marginBottom: 10 }}>
+                  Hearings use configurable priority scoring (<code>P = w1U + w2A + w3V + w4C</code>) for senior citizens, persons with disabilities, urgent cases, custody matters, long-pending cases (with aging), and court-directed special cases after mandatory deadlines.
                 </div>
+                <button type="button" className="btn btn-outline btn-sm" onClick={() => setTab('priority')}>
+                  Open Priority Policy &amp; Verification
+                </button>
               </Panel>
             </div>
           </div>
@@ -407,6 +412,15 @@ export function JudgeHearingsPage() {
 
       {tab === 'auto' && (
         <AutoSchedulerTab cases={cases} drafts={workspace.drafts || []} onRefresh={load} />
+      )}
+
+      {tab === 'priority' && (
+        <PriorityPolicyTab
+          onScheduleGenerated={async () => {
+            await load();
+            setTab('auto');
+          }}
+        />
       )}
 
       {tab === 'leave' && (

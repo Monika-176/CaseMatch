@@ -35,6 +35,17 @@ const caseSchema = new mongoose.Schema({
     enum: ['Normal','Senior Citizen','Differently-Abled','Emergency'],
     default: 'Normal'
   },
+  priority_profile: {
+    senior_citizen_verified:    { type: Boolean, default: false },
+    age_years:                  { type: Number },
+    disability_verified:        { type: Boolean, default: false },
+    accessibility_accommodations: { type: String },
+    statutory_urgency:          { type: Boolean, default: false },
+    custody_matter:             { type: Boolean, default: false },
+    special_direction_ref:      { type: String },
+    verified_by_court:          { type: Boolean, default: false },
+    notes:                      { type: String },
+  },
   status: {
     type: String,
     enum: [

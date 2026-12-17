@@ -16,6 +16,7 @@ app.use('/api',require('./feature1/routes'));
 app.use('/api/schedule',require('./feature2/routes'));
 app.use('/api/criminal-history',require('./feature3/routes'));
 app.use('/api/precedents',require('./feature4/routes'));
+app.use('/api/priority',require('./feature5/routes'));
 app.use('/api/lawyers',require('./routes/lawyers'));
 app.use('/api/hearings',require('./routes/hearings'));
 app.use('/api/notifications',require('./routes/notifications'));

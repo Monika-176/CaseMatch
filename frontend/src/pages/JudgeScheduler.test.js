@@ -177,3 +177,89 @@ test('judge can record leave directly without approval and open edit modal for c
     expect.objectContaining({ reason: 'Personal leave', auto_reschedule: true })
   );
 });
+
+test('judge can configure policy weights, verify case priority, and run policy-based CP-SAT scheduling', async () => {
+  api.get.mockImplementation((url) => {
+    if (url === '/hearings') return Promise.resolve({ data: { data: [sampleHearing] } });
+    if (url === '/cases') return Promise.resolve({ data: { data: [sampleCase] } });
+    if (url === '/schedule/workspace') return Promise.resolve({ data: { data: { ...baseWorkspace, drafts: [] } } });
+    if (url === '/priority/policy') {
+      return Promise.resolve({
+        data: {
+          data: {
+            policy: {
+              weights: { w1_urgency: 0.35, w2_age: 0.25, w3_vulnerable: 0.25, w4_court_policy: 0.15 },
+              aging: { enabled: true, threshold_days: 90, boost_per_30_days: 10, max_age_score: 100 },
+              enabled_categories: { senior_citizen: true, person_with_disability: true, urgent_case: true, custody_matter: true, long_pending: true, special_case: true },
+              category_points: { senior_citizen: 75, person_with_disability: 85, urgent_case: 90, custody_matter: 95, long_pending: 70, special_case: 85 },
+            },
+            cases: [sampleCase],
+            evaluation: {
+              formula: 'P = w1*U + w2*A + w3*V + w4*C',
+              ranked_cases: [
+                {
+                  case_id: 'c1',
+                  case_number: 'DEMO/CHN/2026/001',
+                  title: 'A. Raman v. S. Iyer',
+                  case_age_days: 120,
+                  aging_applied: true,
+                  categories: ['Senior Citizen', 'Long-Pending Case'],
+                  components: { U: 0, A: 70, V: 75, C: 50 },
+                  priority_score: 43.75,
+                  tier: 'ELEVATED_PRIORITY',
+                  cpsat_delay_weight: 3,
+                  accessibility_accommodations: 'Morning slot',
+                },
+              ],
+              experimental_fixed_quota_order: ['DEMO/CHN/2026/001'],
+              policy_disclosure: 'Configurable priority weights are experimental scheduling parameters.',
+            },
+          },
+        },
+      });
+    }
+    return Promise.resolve({ data: { data: [] } });
+  });
+  api.put.mockResolvedValue({
+    data: {
+      data: {
+        policy: {
+          weights: { w1_urgency: 0.4, w2_age: 0.2, w3_vulnerable: 0.25, w4_court_policy: 0.15 },
+          aging: { enabled: true, threshold_days: 90, boost_per_30_days: 10, max_age_score: 100 },
+          enabled_categories: { senior_citizen: true, person_with_disability: true, urgent_case: true, custody_matter: true, long_pending: true, special_case: true },
+          category_points: { senior_citizen: 75, person_with_disability: 85, urgent_case: 90, custody_matter: 95, long_pending: 70, special_case: 85 },
+        },
+        evaluation: {
+          ranked_cases: [
+            {
+              case_id: 'c1',
+              case_number: 'DEMO/CHN/2026/001',
+              title: 'A. Raman v. S. Iyer',
+              case_age_days: 120,
+              aging_applied: true,
+              categories: ['Senior Citizen', 'Long-Pending Case'],
+              components: { U: 0, A: 70, V: 75, C: 50 },
+              priority_score: 43.75,
+              tier: 'ELEVATED_PRIORITY',
+              cpsat_delay_weight: 3,
+              accessibility_accommodations: 'Morning slot',
+            },
+          ],
+        },
+      },
+    },
+  });
+  api.post.mockResolvedValue({ data: { data: { proposal: baseWorkspace.drafts[0], evaluation: {} } } });
+
+  await mount(<JudgeHearingsPage />);
+  await act(async () => btn('Priority Policy').click());
+  expect(container.textContent).toContain('P = w1U + w2A + w3V + w4C');
+  expect(container.textContent).toContain('Senior Citizen');
+  expect(container.textContent).toContain('43.75');
+
+  await act(async () => btn('Save Policy & Recalculate').click());
+  expect(api.put).toHaveBeenCalledWith('/priority/policy', expect.objectContaining({ weights: expect.any(Object) }));
+
+  await act(async () => btn('Run Policy-Based CP-SAT Scheduling').click());
+  expect(api.post).toHaveBeenCalledWith('/priority/schedule', {});
+});
