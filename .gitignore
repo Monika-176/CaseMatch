@@ -28,5 +28,7 @@ backend/uploads/
 .DS_Store
 Thumbs.db
 
-# Local personal run notes
+# Local personal run notes & agent files
 execution.md
+.agent
+.agents/
