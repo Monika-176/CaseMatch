@@ -1,6 +1,14 @@
 import React, { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { Modal, Panel, Badge, Spinner, statusBadge, fmt, HearingItem } from '../components/UI';
+import {
+  CalendarView,
+  AutoSchedulerTab,
+  LeaveTab,
+  PreferencesTab,
+  ScheduleHistoryTab,
+  EditHearingModal,
+} from './JudgeScheduler';
 import api from '../utils/api';
 
 export function JudgeCasesPage() {
@@ -160,8 +168,10 @@ export function JudgeCasesPage() {
 }
 
 export function JudgeHearingsPage() {
+  const [tab, setTab] = useState('calendar');
   const [hearings, setH] = useState([]);
   const [cases, setCases] = useState([]);
+  const [workspace, setWorkspace] = useState({ preferences: {}, leaves: [], leave_dates: [], drafts: [], confirmed_history: [] });
   const [loadError, setLoadError] = useState('');
   const [loading, setLoad] = useState(true);
   const [form, setForm] = useState({ case_id: '', scheduled_date: '', start_time: '10:00 AM', notes: '' });
@@ -171,12 +181,14 @@ export function JudgeHearingsPage() {
   const [postForm, setPostF] = useState({ postpone_reason: '', rescheduled_to: '' });
   const [outcomeId, setOId] = useState(null);
   const [outcome, setOutcome] = useState('');
+  const [editHearing, setEditHearing] = useState(null);
 
   const load = () => {
-    Promise.all([api.get('/hearings'), api.get('/cases')])
-      .then(([h, c]) => {
+    return Promise.all([api.get('/hearings'), api.get('/cases'), api.get('/schedule/workspace').catch(() => null)])
+      .then(([h, c, w]) => {
         setH(h.data.data);
         setCases(c.data.data.filter((x) => ['ALLOCATED', 'IN_PROGRESS'].includes(x.workflow_status) || ['Court Accepted', 'Scheduled', 'Ongoing'].includes(x.status)));
+        if (w?.data?.data) setWorkspace(w.data.data);
       })
       .catch(e => setLoadError(e.response?.data?.message || 'Unable to load records. Please retry.')).finally(() => setLoad(false));
   };
@@ -229,125 +241,185 @@ export function JudgeHearingsPage() {
   const upcoming = hearings.filter((h) => h.status === 'Scheduled');
   const past = hearings.filter((h) => h.status !== 'Scheduled');
 
+  const tabs = [
+    ['calendar', `Calendar & Hearings (${upcoming.length})`],
+    ['auto', `Auto-Scheduler (${workspace.drafts?.length || 0} drafts)`],
+    ['leave', `Leave & Rescheduling (${workspace.leaves?.filter(l => l.status === 'Recorded').length || 0})`],
+    ['preferences', 'Preferences & Capacity'],
+    ['history', 'Schedule History'],
+  ];
+
   return (
-    <div className="grid-2" style={{ alignItems: 'start' }}>
-      <div className="gap-y">
-        {outcomeId && (
-          <Modal title="Mark Hearing Complete" onClose={() => setOId(null)}>
-              <div className="form-group">
-                <label htmlFor="hearing-outcome-notes" className="form-label">Outcome / Notes</label>
-                <textarea id="hearing-outcome-notes" className="form-textarea" style={{ minHeight: 80 }} value={outcome} onChange={(e) => setOutcome(e.target.value)} placeholder="What was decided in this hearing?" />
-              </div>
-              <div style={{ display: 'flex', gap: 8 }}>
-                <button className="btn btn-teal" style={{ flex: 1 }} onClick={() => complete(outcomeId)} disabled={completing === outcomeId}>
-                  {completing === outcomeId ? '…' : '✓ Mark Complete'}
-                </button>
-                <button className="btn btn-outline" style={{ flex: 1 }} onClick={() => setOId(null)}>Cancel</button>
-              </div>
-          </Modal>
-        )}
+    <div className="gap-y">
+      {outcomeId && (
+        <Modal title="Mark Hearing Complete" onClose={() => setOId(null)}>
+            <div className="form-group">
+              <label htmlFor="hearing-outcome-notes" className="form-label">Outcome / Notes</label>
+              <textarea id="hearing-outcome-notes" className="form-textarea" style={{ minHeight: 80 }} value={outcome} onChange={(e) => setOutcome(e.target.value)} placeholder="What was decided in this hearing?" />
+            </div>
+            <div style={{ display: 'flex', gap: 8 }}>
+              <button className="btn btn-teal" style={{ flex: 1 }} onClick={() => complete(outcomeId)} disabled={completing === outcomeId}>
+                {completing === outcomeId ? '…' : '✓ Mark Complete'}
+              </button>
+              <button className="btn btn-outline" style={{ flex: 1 }} onClick={() => setOId(null)}>Cancel</button>
+            </div>
+        </Modal>
+      )}
 
-        {postId && (
-          <Modal title="Postpone Hearing" onClose={() => setPostId(null)}>
-              <div className="form-group">
-                <label htmlFor="hearing-reason" className="form-label">Reason</label>
-                <input id="hearing-reason" className="form-input" value={postForm.postpone_reason} onChange={(e) => setPostF((f) => ({ ...f, postpone_reason: e.target.value }))} />
-              </div>
-              <div className="form-group">
-                <label htmlFor="hearing-reschedule-to" className="form-label">Reschedule To</label>
-                <input id="hearing-reschedule-to" className="form-input" type="date" value={postForm.rescheduled_to} onChange={(e) => setPostF((f) => ({ ...f, rescheduled_to: e.target.value }))} />
-              </div>
-              <div style={{ display: 'flex', gap: 8 }}>
-                <button className="btn btn-amber" style={{ flex: 1, background: 'var(--amber-dim)', color: 'var(--amber)' }} onClick={postpone}>Postpone</button>
-                <button className="btn btn-outline" style={{ flex: 1 }} onClick={() => setPostId(null)}>Cancel</button>
-              </div>
-          </Modal>
-        )}
+      {postId && (
+        <Modal title="Postpone Hearing" onClose={() => setPostId(null)}>
+            <div className="form-group">
+              <label htmlFor="hearing-reason" className="form-label">Reason</label>
+              <input id="hearing-reason" className="form-input" value={postForm.postpone_reason} onChange={(e) => setPostF((f) => ({ ...f, postpone_reason: e.target.value }))} />
+            </div>
+            <div className="form-group">
+              <label htmlFor="hearing-reschedule-to" className="form-label">Reschedule To</label>
+              <input id="hearing-reschedule-to" className="form-input" type="date" value={postForm.rescheduled_to} onChange={(e) => setPostF((f) => ({ ...f, rescheduled_to: e.target.value }))} />
+            </div>
+            <div style={{ display: 'flex', gap: 8 }}>
+              <button className="btn btn-amber" style={{ flex: 1, background: 'var(--amber-dim)', color: 'var(--amber)' }} onClick={postpone}>Postpone</button>
+              <button className="btn btn-outline" style={{ flex: 1 }} onClick={() => setPostId(null)}>Cancel</button>
+            </div>
+        </Modal>
+      )}
 
-        <Panel title={`Upcoming hearings (${upcoming.length})`}>
-          {upcoming.length === 0 && <div className="text-muted">No upcoming hearings.</div>}
-          {upcoming.map((h) => {
-            const d = new Date(h.scheduled_date);
-            return (
-              <div key={h._id}>
-                <HearingItem
-                  day={d.getDate()}
-                  month={d.toLocaleString('en', { month: 'short' })}
-                  caseTitle={h.case_id?.case_number || h.case_id?.title || 'Case'}
-                  sub={`${h.start_time || ''} · ${h.court || ''}`}
-                  badge="Scheduled"
-                  badgeType="blue"
-                />
-                {h.case_id?.case_number && (
-                  <div style={{ paddingLeft: 62, marginTop: -8, marginBottom: 6, fontSize: 12 }}>
-                    <Link to={`/cases/${encodeURIComponent(h.case_id.case_number)}`} style={{ color: 'var(--gold2)' }}>
-                      Open case details
-                    </Link>
-                  </div>
-                )}
-                <div className="flex-row" style={{ paddingLeft: 62, marginTop: -2, marginBottom: 14 }}>
-                  <button className="btn btn-teal btn-sm" onClick={() => setOId(h._id)}>✓ Complete</button>
-                  <button className="btn btn-outline btn-sm" onClick={() => setPostId(h._id)}>⏸ Postpone</button>
-                </div>
-              </div>
-            );
-          })}
-        </Panel>
+      {editHearing && (
+        <EditHearingModal hearing={editHearing} onClose={() => setEditHearing(null)} onSaved={load} />
+      )}
 
-        {past.length > 0 && (
-          <Panel title="Past hearings">
-            {past.map((h) => {
-              const d = new Date(h.scheduled_date);
-              return (
-                <HearingItem
-                  key={h._id}
-                  day={d.getDate()}
-                  month={d.toLocaleString('en', { month: 'short' })}
-                  caseTitle={h.case_id?.case_number || h.case_id?.title || 'Case'}
-                  sub={h.outcome || h.postpone_reason || ''}
-                  badge={h.status}
-                  badgeType={statusBadge(h.status)}
-                />
-              );
-            })}
-          </Panel>
-        )}
-      </div>
-
-      <div className="gap-y">
-        <Panel title="Schedule a hearing">
-          <div className="form-group">
-            <label htmlFor="hearing-select-case" className="form-label">Select Case</label>
-            <select id="hearing-select-case" className="form-select" value={form.case_id} onChange={(e) => setForm((f) => ({ ...f, case_id: e.target.value }))}>
-              <option value="">— Select a case —</option>
-              {cases.map((c) => (
-                <option key={c._id} value={c._id}>{c.case_number || c.title}</option>
-              ))}
-            </select>
-          </div>
-          <div className="form-group">
-            <label htmlFor="hearing-hearing-date" className="form-label">Hearing Date</label>
-            <input id="hearing-hearing-date" className="form-input" type="date" value={form.scheduled_date} onChange={(e) => setForm((f) => ({ ...f, scheduled_date: e.target.value }))} />
-          </div>
-          <div className="form-group">
-            <label htmlFor="hearing-start-time" className="form-label">Start Time</label>
-            <input id="hearing-start-time" className="form-input" value={form.start_time} onChange={(e) => setForm((f) => ({ ...f, start_time: e.target.value }))} />
-          </div>
-          <div className="form-group">
-            <label htmlFor="hearing-notes-optional" className="form-label">Notes (optional)</label>
-            <input id="hearing-notes-optional" className="form-input" value={form.notes} onChange={(e) => setForm((f) => ({ ...f, notes: e.target.value }))} />
-          </div>
-          <button className="btn btn-gold btn-full" onClick={schedule} disabled={scheduling}>
-            {scheduling ? 'Scheduling…' : '📅 Schedule Hearing'}
+      <div className="f2-tabs" role="tablist" aria-label="Judge scheduling workspace">
+        {tabs.map(([id, label]) => (
+          <button
+            key={id}
+            type="button"
+            role="tab"
+            aria-selected={tab === id}
+            className={`btn ${tab === id ? 'btn-gold' : 'btn-outline'}`}
+            onClick={() => setTab(id)}
+          >
+            {label}
           </button>
-        </Panel>
-
-        <Panel title="⭐ Priority Queue Rule">
-          <div style={{ fontSize: 13, color: 'var(--text2)' }}>
-            After every 10 regular hearings, 1 case from senior citizens or differently-abled persons is automatically prioritised.
-          </div>
-        </Panel>
+        ))}
       </div>
+
+      {tab === 'calendar' && (
+        <div className="gap-y">
+          <CalendarView
+            hearings={hearings}
+            leaveDates={workspace.leave_dates}
+            holidays={workspace.preferences?.court_holidays}
+            unavailableDates={workspace.preferences?.unavailable_dates}
+            onEditHearing={(h) => setEditHearing(h)}
+            onCompleteHearing={(id) => setOId(id)}
+            onPostponeHearing={(id) => setPostId(id)}
+          />
+
+          <div className="grid-2" style={{ alignItems: 'start' }}>
+            <div className="gap-y">
+              <Panel title={`Upcoming hearings (${upcoming.length})`}>
+                {upcoming.length === 0 && <div className="text-muted">No upcoming hearings.</div>}
+                {upcoming.map((h) => {
+                  const d = new Date(h.scheduled_date);
+                  return (
+                    <div key={h._id}>
+                      <HearingItem
+                        day={d.getDate()}
+                        month={d.toLocaleString('en', { month: 'short' })}
+                        caseTitle={h.case_id?.case_number || h.case_id?.title || 'Case'}
+                        sub={`${h.start_time || ''} · ${h.session || 'MORNING'} · ${h.court || ''}`}
+                        badge={h.source === 'AUTO_CP_SAT' ? 'CP-SAT' : 'Scheduled'}
+                        badgeType="blue"
+                      />
+                      {h.case_id?.case_number && (
+                        <div style={{ paddingLeft: 62, marginTop: -8, marginBottom: 6, fontSize: 12 }}>
+                          <Link to={`/cases/${encodeURIComponent(h.case_id.case_number)}`} style={{ color: 'var(--gold2)' }}>
+                            Open case details
+                          </Link>
+                        </div>
+                      )}
+                      <div className="flex-row" style={{ paddingLeft: 62, marginTop: -2, marginBottom: 14 }}>
+                        <button className="btn btn-outline btn-sm" onClick={() => setEditHearing(h)}>Edit Schedule</button>
+                        <button className="btn btn-teal btn-sm" onClick={() => setOId(h._id)}>✓ Complete</button>
+                        <button className="btn btn-outline btn-sm" onClick={() => setPostId(h._id)}>⏸ Postpone</button>
+                      </div>
+                    </div>
+                  );
+                })}
+              </Panel>
+
+              {past.length > 0 && (
+                <Panel title="Past hearings">
+                  {past.map((h) => {
+                    const d = new Date(h.scheduled_date);
+                    return (
+                      <HearingItem
+                        key={h._id}
+                        day={d.getDate()}
+                        month={d.toLocaleString('en', { month: 'short' })}
+                        caseTitle={h.case_id?.case_number || h.case_id?.title || 'Case'}
+                        sub={h.outcome || h.postpone_reason || ''}
+                        badge={h.status}
+                        badgeType={statusBadge(h.status)}
+                      />
+                    );
+                  })}
+                </Panel>
+              )}
+            </div>
+
+            <div className="gap-y">
+              <Panel title="Manual Schedule (Quick Add)">
+                <div className="form-group">
+                  <label htmlFor="hearing-select-case" className="form-label">Select Case</label>
+                  <select id="hearing-select-case" className="form-select" value={form.case_id} onChange={(e) => setForm((f) => ({ ...f, case_id: e.target.value }))}>
+                    <option value="">— Select a case —</option>
+                    {cases.map((c) => (
+                      <option key={c._id} value={c._id}>{c.case_number || c.title}</option>
+                    ))}
+                  </select>
+                </div>
+                <div className="form-group">
+                  <label htmlFor="hearing-hearing-date" className="form-label">Hearing Date</label>
+                  <input id="hearing-hearing-date" className="form-input" type="date" value={form.scheduled_date} onChange={(e) => setForm((f) => ({ ...f, scheduled_date: e.target.value }))} />
+                </div>
+                <div className="form-group">
+                  <label htmlFor="hearing-start-time" className="form-label">Start Time</label>
+                  <input id="hearing-start-time" className="form-input" value={form.start_time} onChange={(e) => setForm((f) => ({ ...f, start_time: e.target.value }))} />
+                </div>
+                <div className="form-group">
+                  <label htmlFor="hearing-notes-optional" className="form-label">Notes (optional)</label>
+                  <input id="hearing-notes-optional" className="form-input" value={form.notes} onChange={(e) => setForm((f) => ({ ...f, notes: e.target.value }))} />
+                </div>
+                <button className="btn btn-gold btn-full" onClick={schedule} disabled={scheduling}>
+                  {scheduling ? 'Scheduling…' : '📅 Schedule Hearing'}
+                </button>
+              </Panel>
+
+              <Panel title="⭐ Priority Queue Rule">
+                <div style={{ fontSize: 13, color: 'var(--text2)' }}>
+                  After every 10 regular hearings, 1 case from senior citizens or differently-abled persons is automatically prioritised.
+                </div>
+              </Panel>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {tab === 'auto' && (
+        <AutoSchedulerTab cases={cases} drafts={workspace.drafts || []} onRefresh={load} />
+      )}
+
+      {tab === 'leave' && (
+        <LeaveTab leaves={workspace.leaves || []} drafts={workspace.drafts || []} onRefresh={load} />
+      )}
+
+      {tab === 'preferences' && (
+        <PreferencesTab preferences={workspace.preferences || {}} onRefresh={load} />
+      )}
+
+      {tab === 'history' && (
+        <ScheduleHistoryTab confirmedHistory={workspace.confirmed_history || []} hearings={hearings} />
+      )}
     </div>
   );
 }

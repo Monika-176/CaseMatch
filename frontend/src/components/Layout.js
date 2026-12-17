@@ -19,7 +19,7 @@ const PAGE_TITLES = {
   '/all-cases':    'All Cases',
   '/case-review':  'Case Review',
   '/crime-record': 'Crime Records',
-  '/hearings':     'Hearings',
+  '/hearings':     'Hearings & Calendar',
   '/ai-assist':    'AI Legal Assistant',
   '/leave':        'Leave Request',
   '/leave-review': 'Leave Requests',

@@ -3,6 +3,7 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI,HTTPException,Header,Depends
 from pydantic import BaseModel,Field,ConfigDict
 from engine import classify,complexity,recommend_snapshot,model
+from scheduler import optimize_schedule,validate_edits
 
 @asynccontextmanager
 async def lifespan(app):
@@ -33,3 +34,27 @@ def complexity_case(x:ComplexityInput):return complexity(x.model_dump())
 def rec(x:Snapshot):
  try:return recommend_snapshot(x.model_dump())
  except (ValueError,KeyError,TypeError) as e:raise HTTPException(422,'Invalid validated snapshot: '+str(e))
+class ScheduleOptimizeInput(BaseModel):
+ model_config=ConfigDict(extra='allow')
+ horizon_start:str|None=None
+ horizon_days:int=Field(default=28,ge=1,le=60)
+ preferences:dict={}
+ leave_dates:list[str]=[]
+ court_holidays:list[str]=[]
+ existing_hearings:list[dict]=[]
+ tasks:list[dict]=[]
+class ScheduleValidateInput(BaseModel):
+ model_config=ConfigDict(extra='allow')
+ preferences:dict={}
+ leave_dates:list[str]=[]
+ court_holidays:list[str]=[]
+ existing_hearings:list[dict]=[]
+ edits:list[dict]=[]
+@app.post('/schedule/optimize',dependencies=[Depends(internal)])
+def schedule_optimize(x:ScheduleOptimizeInput):
+ try:return optimize_schedule(x.model_dump())
+ except (ValueError,KeyError,TypeError) as e:raise HTTPException(422,'Invalid scheduling input: '+str(e))
+@app.post('/schedule/validate',dependencies=[Depends(internal)])
+def schedule_validate(x:ScheduleValidateInput):
+ try:return validate_edits(x.model_dump())
+ except (ValueError,KeyError,TypeError) as e:raise HTTPException(422,'Invalid edit validation input: '+str(e))
