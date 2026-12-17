@@ -15,8 +15,7 @@ const EMPTY_REGISTER = {
 };
 
 /* ── Shared shell: hero + card ────────────────────────────────── */
-function AuthShell({ children, wide, split }) {
-  const wrapClass = split ? 'account-wrap-split' : wide ? 'account-wrap account-wrap-wide' : 'account-wrap';
+function AuthShell({ children, wide }) {
   return (
     <div className="auth-page">
       <header className="auth-top">
@@ -28,9 +27,9 @@ function AuthShell({ children, wide, split }) {
         <ThemeToggle />
       </header>
 
-      <div className={wrapClass}>
+      <div className={wide ? 'account-wrap account-wrap-wide' : 'account-wrap'}>
         <main className="auth-main">
-          {split ? <div className="auth-split">{children}</div> : <div className={`auth-card${wide ? ' auth-card-wide' : ''}`}>{children}</div>}
+          <div className={`auth-card${wide ? ' auth-card-wide' : ''}`}>{children}</div>
         </main>
       </div>
 
@@ -127,39 +126,37 @@ export default function LoginPage() {
 
   if (mode === 'login') {
     return (
-      <AuthShell split>
-        <section className="auth-card">
-          <CardHeader title="Welcome back" subtitle="Sign in to continue to your court workspace." />
-          <ErrorBox error={error} />
+      <AuthShell>
+        <CardHeader title="Welcome back" subtitle="Sign in to continue to your court workspace." />
+        <ErrorBox error={error} />
 
-          <form onSubmit={handleLogin}>
-            <Field label="Email address">
-              <input className="auth-input" type="email" placeholder="you@example.com" autoComplete="email"
-                value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} required disabled={loading} />
-            </Field>
-            <Field label="Password">
-              <input className="auth-input" type={showPw ? 'text' : 'password'} placeholder="Enter your password" autoComplete="current-password"
-                value={form.password} onChange={(e) => setForm({ ...form, password: e.target.value })} required disabled={loading} />
-              <button type="button" className="auth-pw-toggle" onClick={() => setShowPw((v) => !v)} aria-label={showPw ? "Hide password" : "Show password"}>
-                {showPw ? 'Hide' : 'Show'}
-              </button>
-            </Field>
-
-            <button type="submit" className="auth-btn-primary" disabled={loading}>
-              {loading ? 'Signing in…' : 'Sign in →'}
+        <form onSubmit={handleLogin}>
+          <Field label="Email address">
+            <input className="auth-input" type="email" placeholder="you@example.com" autoComplete="email"
+              value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} required disabled={loading} />
+          </Field>
+          <Field label="Password">
+            <input className="auth-input" type={showPw ? 'text' : 'password'} placeholder="Enter your password" autoComplete="current-password"
+              value={form.password} onChange={(e) => setForm({ ...form, password: e.target.value })} required disabled={loading} />
+            <button type="button" className="auth-pw-toggle" onClick={() => setShowPw((v) => !v)} aria-label={showPw ? "Hide password" : "Show password"}>
+              {showPw ? 'Hide' : 'Show'}
             </button>
-          </form>
+          </Field>
 
-          <div className="account-links"><span>New to CaseMatch?</span>
-            <button type="button" className="text-action" onClick={() => switchMode('register')}>
-              Create an account
-            </button>
-          </div>
-        </section>
+          <button type="submit" className="auth-btn-primary" disabled={loading}>
+            {loading ? 'Signing in…' : 'Sign in →'}
+          </button>
+        </form>
 
-        <section className="auth-card">
-          <DemoDirectoryCard />
-        </section>
+        <button type="button" className="auth-btn-quick" onClick={() => navigate('/quick-login')}>
+          Demo Login
+        </button>
+
+        <div className="account-links"><span>New to CaseMatch?</span>
+          <button type="button" className="text-action" onClick={() => switchMode('register')}>
+            Create an account
+          </button>
+        </div>
 
         <LoadingOverlay show={loading} />
       </AuthShell>

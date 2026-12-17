@@ -539,9 +539,7 @@ a { color: var(--blue); }
 .auth-role-icon { display: flex; }
 /* Keep single-task forms narrow and role selection scannable. */
 .account-wrap { width: min(100%, 440px); margin: clamp(16px,3.5vh,36px) auto 0; padding-inline: 14px; }
-.account-wrap-wide { width: min(100%, 960px); }
-.account-wrap-split { width: min(100%, 1220px); margin: clamp(14px,3vh,32px) auto 0; padding-inline: 18px; }
-.auth-split { display: grid; grid-template-columns: minmax(320px, 410px) minmax(0, 1fr); gap: 20px; align-items: start; }
+.account-wrap-wide { width: min(100%, 1040px); }
 .account-links { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
 .text-action { background: transparent; color: var(--blue); border: none; padding: 8px 2px; font-weight: 600; }
 .text-action:hover { text-decoration: underline; }
@@ -564,11 +562,8 @@ a { color: var(--blue); }
   .nav-item { min-height: 36px; padding-block: 6px; margin-bottom: 2px; }
   .btn-sm { min-height: 32px; }
 }
-@media (max-width: 920px) {
-  .auth-split { grid-template-columns: 1fr; }
-}
 @media (max-width: 640px) {
-  .account-wrap, .account-wrap-split { margin-top: 16px; }
+  .account-wrap { margin-top: 16px; }
   .demo-directory { grid-template-columns: 1fr; }
   .text-action, .demo-entry button { min-height: 44px; }
   .demo-banner span:last-child { margin-left: 0; }
