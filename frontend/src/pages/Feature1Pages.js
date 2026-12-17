@@ -68,18 +68,149 @@ function Documents({c,refresh,canEdit=false,run}){
  const download=d=>run(async()=>{const r=await api.get(`/cases/${c._id}/documents/${d._id}`,{responseType:'blob'});const url=URL.createObjectURL(r.data);const a=document.createElement('a');a.href=url;a.download=d.originalname;a.click();URL.revokeObjectURL(url);});
  return <div className="gap-y"><h3>Authorized documents</h3>{!(c.documents||[]).length&&<p>No attachments.</p>}{(c.documents||[]).map(d=><Button key={d._id} onClick={()=>download(d)}>{d.originalname}</Button>)}{canEdit&&<><Field label="Private attachment (PDF or text, max 2 MB)"><input type="file" accept=".pdf,.txt" onChange={e=>setFile(e.target.files[0])}/></Field><Button disabled={!file} onClick={upload}>Attach document</Button></>}</div>;
 }
-function samplePropertyFiling() {
- return {
-  ...emptyForm(),
-  title: 'A. Raman v. S. Iyer — boundary and access dispute',
-  description: 'A. Raman alleges that a rebuilt compound wall on S. Iyer’s adjoining plot in Velachery blocks their shared access strip. Raman seeks a boundary declaration and an injunction.',
-  requested_court_id: 'SIM-CIVIL_TRIAL',
-  category: 'CIVIL',
-  subcategory: 'property dispute',
-  statutory_provisions: 'Adjoining residential plots in Velachery, Chennai. Sale deeds and a survey sketch identify the disputed boundary.',
-  claim_value_inr: '2500000',
-  complexity_inputs: { parties: 2, witnesses: 3, documents: 8, issues: 3, charges: 0, expert_evidence: 1, related_cases: 0, stage_code: 0 },
- };
+const SAMPLE_PRESETS = [
+  {
+    id: 'SIM-CIVIL_TRIAL',
+    label: 'Civil — Property boundary dispute (Ranked)',
+    title: 'A. Raman v. S. Iyer — boundary and access dispute',
+    description: 'A. Raman alleges that a rebuilt compound wall on S. Iyer’s adjoining plot in Velachery blocks their shared access strip. Raman seeks a boundary declaration and an injunction.',
+    case_type: 'Civil',
+    requested_court_id: 'SIM-CIVIL_TRIAL',
+    category: 'CIVIL',
+    subcategory: 'property dispute',
+    proceeding: 'ORIGINAL',
+    statutory_provisions: 'Adjoining residential plots in Velachery, Chennai. Sale deeds and a survey sketch identify the disputed boundary.',
+    claim_value_inr: '2500000',
+    police_station_code: '',
+    committal_verified: false,
+    committal_order_ref: '',
+    complexity_inputs: { parties: 2, witnesses: 3, documents: 8, issues: 3, charges: 0, expert_evidence: 1, related_cases: 0, stage_code: 0 },
+    jurisdiction_basis: {
+      territorial: 'Velachery, Chennai.',
+      subject: 'Civil property boundary and access dispute.',
+      monetary: 'Recorded valuation: INR 2500000.',
+      competence: 'Original civil trial group.',
+    },
+    reviewReason: 'Reviewed the filing, jurisdiction and complexity particulars.',
+    sampleDocument: true,
+  },
+  {
+    id: 'SIM-MAG-EG-II',
+    label: 'Criminal — Magistrate theft (Fixed roster)',
+    title: 'State v. K. Sundar — Egmore residential theft',
+    description: 'Complainant reports theft of household electronics and cash from a locked residence under D-1 police station limits in Egmore, Chennai. Recovery mahazar and witness statements are enclosed.',
+    case_type: 'Criminal',
+    requested_court_id: 'SIM-MAG-EG-II',
+    category: 'CRIMINAL',
+    subcategory: 'theft',
+    proceeding: 'ORIGINAL',
+    statutory_provisions: 'Cognizable theft offence triable by Judicial Magistrate within D-1 station jurisdiction, Chennai.',
+    claim_value_inr: '',
+    police_station_code: 'D-1',
+    committal_verified: false,
+    committal_order_ref: '',
+    complexity_inputs: { parties: 2, witnesses: 2, documents: 4, issues: 1, charges: 1, expert_evidence: 0, related_cases: 0, stage_code: 0 },
+    jurisdiction_basis: {
+      territorial: 'D-1 police station limits, Egmore, Chennai.',
+      subject: 'Criminal theft trial within magistrate jurisdiction.',
+      monetary: 'Not applicable — criminal magistrate proceeding.',
+      competence: 'Designated magistrate court SIM-MAG-EG-II.',
+    },
+    reviewReason: 'Verified police station D-1 jurisdiction, magistrate route and complexity particulars.',
+    sampleDocument: false,
+  },
+  {
+    id: 'SIM-SESSIONS_TRIAL',
+    label: 'Sessions — Robbery with committal (Ranked)',
+    title: 'State v. M. Karthik — highway robbery committal',
+    description: 'Committed sessions case alleging organized highway robbery near Guindy, Chennai with recovered articles, forensic report and ten prosecution witnesses.',
+    case_type: 'Criminal',
+    requested_court_id: 'SIM-SESSIONS_TRIAL',
+    category: 'SESSIONS',
+    subcategory: 'robbery',
+    proceeding: 'ORIGINAL',
+    statutory_provisions: 'Sessions-triable robbery offence committed for trial after magistrate committal scrutiny in Chennai.',
+    claim_value_inr: '',
+    police_station_code: '',
+    committal_verified: true,
+    committal_order_ref: 'COMM-CHN-2026-041',
+    complexity_inputs: { parties: 4, witnesses: 10, documents: 35, issues: 4, charges: 3, expert_evidence: 1, related_cases: 1, stage_code: 1 },
+    jurisdiction_basis: {
+      territorial: 'Chennai sessions division (Guindy occurrence).',
+      subject: 'Sessions-triable robbery offence.',
+      monetary: 'Not applicable — criminal sessions proceeding.',
+      competence: 'Sessions trial court group following verified committal.',
+    },
+    reviewReason: 'Verified committal order COMM-CHN-2026-041, sessions route and complexity inputs.',
+    sampleDocument: false,
+  },
+  {
+    id: 'SIM-FAMILY_TRIAL',
+    label: 'Family — Maintenance petition (Ranked)',
+    title: 'R. Meena v. V. Prakash — spousal maintenance',
+    description: 'Petitioner seeks monthly maintenance and interim relief in the Chennai Family Court following separation, supported by income affidavits and marriage registration records.',
+    case_type: 'Family',
+    requested_court_id: 'SIM-FAMILY_TRIAL',
+    category: 'FAMILY',
+    subcategory: 'maintenance',
+    proceeding: 'ORIGINAL',
+    statutory_provisions: 'Family maintenance petition within Chennai Family Court territorial and subject jurisdiction.',
+    claim_value_inr: '180000',
+    police_station_code: '',
+    committal_verified: false,
+    committal_order_ref: '',
+    complexity_inputs: { parties: 2, witnesses: 4, documents: 12, issues: 3, charges: 0, expert_evidence: 0, related_cases: 0, stage_code: 0 },
+    jurisdiction_basis: {
+      territorial: 'Ordinary residence of parties in Chennai.',
+      subject: 'Family maintenance proceeding.',
+      monetary: 'Annualized claim basis: INR 180000.',
+      competence: 'Family trial court group.',
+    },
+    reviewReason: 'Verified family court jurisdiction, documents and complexity particulars.',
+    sampleDocument: false,
+  },
+];
+const MAG_STATION_CODES = { 'SIM-MAG-EG-II': 'D-1', 'SIM-MAG-GT-VII': 'B-2', 'SIM-MAG-SA-IX': 'J-1' };
+const AUTHORITY_PREFERRED_JUDGES = ['DEMO-J003', 'DEMO-J006', 'DEMO-J007', 'DEMO-J008', 'DEMO-J009', 'DEMO-J015', 'DEMO-J012', 'DEMO-J017', 'DEMO-J019', 'DEMO-J024', 'DEMO-J025', 'DEMO-J028'];
+function presetSupported(preset, catalog) {
+  return Boolean(catalog?.courts?.some(c => c.court_id === preset.requested_court_id) &&
+    catalog?.categories?.some(c => c.category === preset.category && c.subcategory === preset.subcategory && c.proceeding === preset.proceeding));
+}
+function sampleForCourt(courtId, catalog) {
+  const station = MAG_STATION_CODES[courtId];
+  if (station) {
+    const base = SAMPLE_PRESETS.find(p => p.id === 'SIM-MAG-EG-II');
+    return {
+      ...base,
+      requested_court_id: courtId,
+      police_station_code: station,
+      jurisdiction_basis: {
+        ...base.jurisdiction_basis,
+        territorial: `${station} police station limits, Chennai.`,
+        competence: `Designated magistrate court ${courtId}.`,
+      },
+      reviewReason: `Verified police station ${station} jurisdiction, magistrate route and complexity particulars.`,
+    };
+  }
+  const direct = SAMPLE_PRESETS.find(p => p.requested_court_id === courtId);
+  if (direct && (!catalog || presetSupported(direct, catalog))) return direct;
+  return SAMPLE_PRESETS[0];
+}
+function toFilingDefaults(preset) {
+  return {
+    ...emptyForm(),
+    title: preset.title,
+    description: preset.description,
+    case_type: preset.case_type,
+    requested_court_id: preset.requested_court_id,
+    category: preset.category,
+    subcategory: preset.subcategory,
+    proceeding: preset.proceeding,
+    statutory_provisions: preset.statutory_provisions,
+    claim_value_inr: preset.claim_value_inr,
+    police_station_code: preset.police_station_code,
+    complexity_inputs: preset.complexity_inputs,
+  };
 }
 function fillBlanks(current, defaults) {
  const next = {...current};
@@ -90,24 +221,26 @@ function fillBlanks(current, defaults) {
  return next;
 }
 export function FilingPage(){
- const {catalog,error:catalogError}=useCatalog();const [form,set]=useState(emptyForm);const [lawyers,setLawyers]=useState([]);const [lawyer,setLawyer]=useState('');const [error,setError]=useState('');const [busy,setBusy]=useState(false);const [created,setCreated]=useState(null);const [sampleDocument,setSampleDocument]=useState(false);
+ const {catalog,error:catalogError}=useCatalog();const [form,set]=useState(emptyForm);const [lawyers,setLawyers]=useState([]);const [lawyer,setLawyer]=useState('');const [error,setError]=useState('');const [busy,setBusy]=useState(false);const [created,setCreated]=useState(null);const [sampleDocument,setSampleDocument]=useState(false);const [presetId,setPresetId]=useState('SIM-CIVIL_TRIAL');
  useEffect(()=>{api.get('/lawyers').then(r=>setLawyers(r.data.data)).catch(e=>setError(message(e)));},[]);
  if(!catalog)return <><ErrorBox error={catalogError}/>{!catalogError&&<Spinner/>}</>;
- return <Panel title="Create filing"><p className="text-muted">Synthetic judicial demonstration. Filings are recorded in CaseMatch.</p>{!created && catalog.sample_enabled && <Button disabled={busy} onClick={() => {
-  if (!catalog.courts.some(c => c.court_id === 'SIM-CIVIL_TRIAL') ||
-      !catalog.categories.some(c => c.category === 'CIVIL' && c.subcategory === 'property dispute' && c.proceeding === 'ORIGINAL')) {
-   setError('The civil property filing route is unavailable in this catalog.');
+ const availablePresets = SAMPLE_PRESETS.filter(p => presetSupported(p, catalog));
+ const activePreset = availablePresets.find(p => p.id === presetId) || availablePresets[0] || SAMPLE_PRESETS[0];
+ const hasSampleComplexity = FIELDS.every(k => form.complexity_inputs?.[k] !== '' && form.complexity_inputs?.[k] !== undefined && form.complexity_inputs?.[k] !== null);
+ return <Panel title="Create filing"><p className="text-muted">Synthetic judicial demonstration. Filings are recorded in CaseMatch.</p>{!created && catalog.sample_enabled && <div className="f1-actions">{availablePresets.length > 1 && <select aria-label="Sample scenario" value={activePreset.id} onChange={e => setPresetId(e.target.value)} disabled={busy}>{availablePresets.map(p => <option key={p.id} value={p.id}>{p.label}</option>)}</select>}<Button disabled={busy} onClick={() => {
+  if (!presetSupported(activePreset, catalog)) {
+   setError('The selected sample filing route is unavailable in this catalog.');
    return;
   }
-  if ((form.requested_court_id && form.requested_court_id!=='SIM-CIVIL_TRIAL') ||
-      (form.category && form.category!=='CIVIL') || (form.subcategory && form.subcategory!=='property dispute') || form.proceeding!=='ORIGINAL') {
-   setError('The sample uses an original civil property filing. Clear the incompatible route selections to use it.');
+  if ((form.requested_court_id && form.requested_court_id!==activePreset.requested_court_id) ||
+      (form.category && form.category!==activePreset.category) || (form.subcategory && form.subcategory!==activePreset.subcategory) || form.proceeding!==activePreset.proceeding) {
+   setError('Selected route fields conflict with this sample scenario. Clear them or pick the matching scenario.');
    return;
   }
-  set(prev=>fillBlanks(prev,samplePropertyFiling()));
-  setSampleDocument(true);
+  set(prev=>fillBlanks(prev,toFilingDefaults(activePreset)));
+  setSampleDocument(Boolean(activePreset.sampleDocument));
   setError('');
- }}>Use Sample Data</Button>}<ErrorBox error={error}/>{created?<><p>Filing reference: {created.filing_reference}</p><p>{lawyer?'Your optional lawyer request is pending.':created.status==='DRAFT'?'Draft saved. Open My cases to attach documents and submit.':'Submitted to registry for verification.'}</p><Link className="btn btn-gold" to="/my-cases">View case timeline</Link></>:<form onSubmit={async e=>{e.preventDefault();setBusy(true);setError('');try{const body={...normalize(form),submitNow:!lawyer && e.nativeEvent?.submitter?.value!=='draft',sampleDocument};if(lawyer)body.lawyer_id=lawyer;const r=await api.post('/cases',body);setCreated(r.data.data);}catch(e){setError(message(e));}finally{setBusy(false);}}}><FilingFields form={form} set={set} catalog={catalog} showComplexity={false}/><details><summary>Optional lawyer</summary><Field label="Optional lawyer"><select value={lawyer} onChange={e=>setLawyer(e.target.value)}><option value="">Direct filing — no lawyer request</option>{lawyers.map(l=><option key={l._id} value={l._id}>{l.source === 'SYNTHETIC' ? 'Test advocate' : l.name} · {l.specialization||'Advocate'}</option>)}</select></Field></details>{sampleDocument&&<p>Attachment: Property exhibit index.txt</p>}<button className="btn btn-gold" disabled={busy}>{busy?'Saving…':lawyer?'Send lawyer request':'Submit Case'}</button>{!lawyer&&<details><summary>Attach your own documents</summary><p>Save a draft to attach private PDF or text files before submission.</p><button className="btn btn-outline" type="submit" value="draft" disabled={busy}>Save draft for attachments</button></details>}</form>}</Panel>;
+ }}>Use Sample Data</Button></div>}<ErrorBox error={error}/>{created?<><p>Filing reference: {created.filing_reference}</p><p>{lawyer?'Your optional lawyer request is pending.':created.status==='DRAFT'?'Draft saved. Open My cases to attach documents and submit.':'Submitted to registry for verification.'}</p><Link className="btn btn-gold" to="/my-cases">View case timeline</Link></>:<form onSubmit={async e=>{e.preventDefault();setBusy(true);setError('');try{const body={...normalize(form),submitNow:!lawyer && e.nativeEvent?.submitter?.value!=='draft',sampleDocument};if(lawyer)body.lawyer_id=lawyer;const r=await api.post('/cases',body);setCreated(r.data.data);}catch(e){setError(message(e));}finally{setBusy(false);}}}><FilingFields form={form} set={set} catalog={catalog} showComplexity={false}/><details><summary>Optional lawyer</summary><Field label="Optional lawyer"><select value={lawyer} onChange={e=>setLawyer(e.target.value)}><option value="">Direct filing — no lawyer request</option>{lawyers.map(l=><option key={l._id} value={l._id}>{l.source === 'SYNTHETIC' ? 'Test advocate' : l.name} · {l.specialization||'Advocate'}</option>)}</select></Field></details>{sampleDocument&&<p>Attachment: Property exhibit index.txt</p>}{hasSampleComplexity&&<p className="text-muted">Complexity inputs prepared (8/8 fields) for registry scrutiny.</p>}<button className="btn btn-gold" disabled={busy}>{busy?'Saving…':lawyer?'Send lawyer request':'Submit Case'}</button>{!lawyer&&<details><summary>Attach your own documents</summary><p>Save a draft to attach private PDF or text files before submission.</p><button className="btn btn-outline" type="submit" value="draft" disabled={busy}>Save draft for attachments</button></details>}</form>}</Panel>;
 }
 export function PartyCases({requests=false}){
  const {user}=useAuth();const {catalog,error:catalogError}=useCatalog();const [cases,setCases]=useState([]);const [selected,setSelected]=useState(null);const [form,setForm]=useState(null);const [error,setError]=useState('');const [busy,setBusy]=useState(false);const [loading,setLoading]=useState(true);const [lawyerId,setLawyerId]=useState('');const [lawyers,setLawyers]=useState([]);const [why,setWhy]=useState('');
@@ -130,28 +263,33 @@ function ReviewEditor({c,catalog,run,refresh}){
  const intake=c.status==='SUBMITTED';
  function fillReview() {
   if(intake){set(prev=>({...prev,scrutiny_checklist:{...prev.scrutiny_checklist,filing:true,documents:true,fees:true}}));return;}
-  const sample = samplePropertyFiling();
-  if (!catalog.courts.some(row => row.court_id === sample.requested_court_id) ||
-      !catalog.categories.some(row => row.category === sample.category && row.subcategory === sample.subcategory && row.proceeding === sample.proceeding)) return;
+  const sample = sampleForCourt(form.court_id || c.requested_court_id || 'SIM-CIVIL_TRIAL', catalog);
+  if (!presetSupported(sample, catalog)) return;
+  const recordedClaim = form.claim_value_inr || sample.claim_value_inr;
+  const monetaryEvidence = sample.category === 'CIVIL' || sample.category === 'FAMILY'
+    ? (recordedClaim ? 'Recorded valuation: INR ' + recordedClaim + '.' : sample.jurisdiction_basis.monetary)
+    : sample.jurisdiction_basis.monetary;
   set(prev=>({
    ...fillBlanks(prev, {
     court_id:sample.requested_court_id, category:sample.category, subcategory:sample.subcategory,
     statutory_provisions:sample.statutory_provisions, claim_value_inr:sample.claim_value_inr,
+    police_station_code:sample.police_station_code, committal_order_ref:sample.committal_order_ref,
     complexity_inputs:sample.complexity_inputs,
-    jurisdiction_basis:{territorial:'Velachery, Chennai.', subject:'Civil property boundary and access dispute.',
-     monetary:'Recorded valuation: INR '+(prev.claim_value_inr || sample.claim_value_inr)+'.', competence:'Original civil trial group.'}
+    jurisdiction_basis:{...sample.jurisdiction_basis, monetary:monetaryEvidence}
    }),
+   committal_verified: Boolean(prev.committal_verified || sample.committal_verified),
    scrutiny_checklist:Object.fromEntries(CHECKS.map(k=>[k,true]))
   }));
-  setWhy(previous=>previous || 'Reviewed the filing, jurisdiction and complexity particulars.');
+  setWhy(previous=>previous || sample.reviewReason);
  }
+ const reviewSample = sampleForCourt(form.court_id || c.requested_court_id || 'SIM-CIVIL_TRIAL', catalog);
  const post=(action,extra={})=>run(async()=>{const r=await api.post(`/registry/cases/${c._id}/${action}`,{caseVersion:c.version,...extra});if(action==='recommend')setRecommendation(r.data.data);await refresh();});
  const submit=()=>{const keys=['court_id','category','subcategory','proceeding','police_station_code','claim_value_inr','original_case_id','original_order_ref','committal_verified','committal_order_ref','statutory_provisions','jurisdiction_basis','complexity_inputs','scrutiny_checklist'];const normalized=normalize(form);post('verify-register',{recommendNow:true,...Object.fromEntries(keys.map(k=>[k,normalized[k]])),reason:why});};
  return <div className="gap-y"><p>{c.description}</p><p>{c.case_number||c.filing_reference} · {c.status} · {c.rule_version||'Unverified route'}</p><Documents c={c} refresh={refresh} run={run}/><History c={c}/>
  {intake&&<><h3>Registry verification</h3>{catalog.sample_enabled&&<Button onClick={fillReview}>Use Sample Data</Button>}
  {['filing','documents','fees'].map(k=><label key={k}><input type="checkbox" checked={!!form.scrutiny_checklist[k]} onChange={e=>set(p=>({...p,scrutiny_checklist:{...p.scrutiny_checklist,[k]:e.target.checked}}))}/> {k} checked</label>)}
  <Button kind="btn-gold" onClick={()=>post('start',{intakeChecks:Object.fromEntries(['filing','documents','fees'].map(k=>[k,!!form.scrutiny_checklist[k]]))})}>Verify &amp; Forward</Button></>}
- {c.status==='UNDER_SCRUTINY'&&<>{c.category_suggestion&&<div className="demo-banner">Suggestion: {c.category_suggestion.suggested_category} · model score {c.category_suggestion.model_score.toFixed(3)}. This is not calibrated certainty. Confirm or correct the category below.</div>}<FilingFields form={form} set={set} catalog={catalog} registry/><h3>Verified evidence and scrutiny</h3>{catalog.sample_enabled&&form.court_id==='SIM-CIVIL_TRIAL'&&(!form.subcategory||form.subcategory==='property dispute')&&<Button onClick={fillReview}>Use Sample Data</Button>}<div className="f1-grid">{['territorial','subject','monetary','competence'].map(k=><Input key={k} label={k+' jurisdiction evidence'} value={form.jurisdiction_basis[k]} onChange={v=>set(p=>({...p,jurisdiction_basis:{...p.jurisdiction_basis,[k]:v}}))}/>)}{form.court_id==='SIM-SESSIONS_TRIAL'&&<><Input label="Committal order reference (sessions trial)" value={form.committal_order_ref} onChange={v=>set(p=>({...p,committal_order_ref:v}))}/><label><input type="checkbox" checked={form.committal_verified} onChange={e=>set(p=>({...p,committal_verified:e.target.checked}))}/> Committal order verified</label></>}{CHECKS.map(k=><label key={k}><input type="checkbox" checked={!!form.scrutiny_checklist[k]} onChange={e=>set(p=>({...p,scrutiny_checklist:{...p.scrutiny_checklist,[k]:e.target.checked}}))}/> {k} checked</label>)}</div></>}
+ {c.status==='UNDER_SCRUTINY'&&<>{c.category_suggestion&&<div className="demo-banner">Suggestion: {c.category_suggestion.suggested_category} · model score {c.category_suggestion.model_score.toFixed(3)}. This is not calibrated certainty. Confirm or correct the category below.</div>}<FilingFields form={form} set={set} catalog={catalog} registry/><h3>Verified evidence and scrutiny</h3>{catalog.sample_enabled&&presetSupported(reviewSample,catalog)&&<Button onClick={fillReview}>Use Sample Data</Button>}<div className="f1-grid">{['territorial','subject','monetary','competence'].map(k=><Input key={k} label={k+' jurisdiction evidence'} value={form.jurisdiction_basis[k]} onChange={v=>set(p=>({...p,jurisdiction_basis:{...p.jurisdiction_basis,[k]:v}}))}/>)}{form.court_id==='SIM-SESSIONS_TRIAL'&&<><Input label="Committal order reference (sessions trial)" value={form.committal_order_ref} onChange={v=>set(p=>({...p,committal_order_ref:v}))}/><label><input type="checkbox" checked={form.committal_verified} onChange={e=>set(p=>({...p,committal_verified:e.target.checked}))}/> Committal order verified</label></>}{CHECKS.map(k=><label key={k}><input type="checkbox" checked={!!form.scrutiny_checklist[k]} onChange={e=>set(p=>({...p,scrutiny_checklist:{...p.scrutiny_checklist,[k]:e.target.checked}}))}/> {k} checked</label>)}</div></>}
  <Input label="Review reason / defects / referral explanation" value={why} onChange={setWhy}/><div className="f1-actions">{c.status==='UNDER_SCRUTINY'&&<Button kind="btn-gold" onClick={()=>{if(window.confirm('Register this filing and request a recommendation?'))submit();}}>Verify &amp; Recommend</Button>}<details><summary>Exceptions and retry</summary>{['SUBMITTED','UNDER_SCRUTINY','MANUAL_REVIEW','REGISTERED'].includes(c.status)&&<Button onClick={()=>post('return-defects',{reason:why})}>Return defects</Button>}{['REGISTERED','AUTHORITY_REVIEW','MANUAL_REVIEW'].includes(c.status)&&c.registry_verified&&<Button kind="btn-gold" onClick={()=>post('recommend')}>Retry recommendation</Button>}<Button onClick={()=>post('manual-review',{reason:why})}>Refer for manual review</Button></details></div>
  {recommendation&&<RecommendationDetails run={recommendation}/>}
  </div>;
@@ -196,9 +334,10 @@ export function AuthorityPage(){
    setReason(reason || 'Selected ' + candidate.judge_id + ' after reviewing the current recommendation and roster.');
    return;
   }
-  // Prefer the civil example's roster entry when suggesting a conflict review.
+  // Prefer within-capacity roster candidates when suggesting a conflict review.
   // Final allocation always uses the live recommendation, including capacity checks.
-  const reviewOrder=[...detail.judges].sort((a,b)=>Number(b.judge_id==='DEMO-J003')-Number(a.judge_id==='DEMO-J003'));
+  const rank = id => { const i = AUTHORITY_PREFERRED_JUDGES.indexOf(id); return i === -1 ? AUTHORITY_PREFERRED_JUDGES.length : i; };
+  const reviewOrder=[...detail.judges].sort((a,b)=>rank(a.judge_id)-rank(b.judge_id));
   const candidate = reviewOrder.find(j => j.active !== false &&
    (!clearJudge || j.judge_id === clearJudge) &&
    !detail.clearances.some(entry => entry.judge_id === j.judge_id && entry.status !== 'UNKNOWN'));

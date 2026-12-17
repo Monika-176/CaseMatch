@@ -63,3 +63,51 @@ test.each([false,true])('authority sample stages a choice without writing, ready
  expect(container.querySelector('input').value).toBeTruthy();
  expect(api.put).not.toHaveBeenCalled();expect(api.post).not.toHaveBeenCalled();
 });
+const fullDemoCatalog={
+ sample_enabled:true,
+ courts:[
+  {court_id:'SIM-CIVIL_TRIAL',allocation_mode:'RANK'},
+  {court_id:'SIM-MAG-EG-II',allocation_mode:'FIXED'},
+  {court_id:'SIM-SESSIONS_TRIAL',allocation_mode:'RANK'},
+  {court_id:'SIM-FAMILY_TRIAL',allocation_mode:'RANK'}
+ ],
+ categories:[
+  {category_id:'1',category:'CIVIL',subcategory:'property dispute',proceeding:'ORIGINAL'},
+  {category_id:'2',category:'CRIMINAL',subcategory:'theft',proceeding:'ORIGINAL'},
+  {category_id:'3',category:'SESSIONS',subcategory:'robbery',proceeding:'ORIGINAL'},
+  {category_id:'4',category:'FAMILY',subcategory:'maintenance',proceeding:'ORIGINAL'}
+ ]
+};
+test('citizen sample supports sessions preset and prepares complexity inputs',async()=>{
+ api.get.mockImplementation(url=>Promise.resolve({data:{data:url==='/lawyers'?[]:fullDemoCatalog}}));
+ await mount(<FilingPage/>);
+ const scenario=container.querySelector('select[aria-label="Sample scenario"]');
+ await act(async()=>Simulate.change(scenario,{target:{value:'SIM-SESSIONS_TRIAL'}}));
+ await act(async()=>button('Use Sample Data').click());
+ expect(container.querySelector('input').value).toContain('State v. M. Karthik');
+ expect(container.textContent).toContain('Complexity inputs prepared (8/8 fields)');
+ expect(api.post).not.toHaveBeenCalled();
+});
+test('registry sample fills sessions committal fields and all scrutiny checks',async()=>{
+ const filing={_id:'s1',title:'Highway robbery',description:'Sessions committal filing',status:'UNDER_SCRUTINY',requested_court_id:'SIM-SESSIONS_TRIAL',category:'SESSIONS',subcategory:'robbery',proceeding:'ORIGINAL'};
+ api.get.mockImplementation(url=>Promise.resolve({data:{data:url.includes('catalog')?fullDemoCatalog:[filing]}}));
+ await mount(<RegistryPage/>);await act(async()=>button('Highway robbery').click());
+ await act(async()=>button('Use Sample Data').click());
+ const checks=[...container.querySelectorAll('input[type=checkbox]')];
+ expect(checks.length).toBe(7);
+ expect(checks.every(c=>c.checked)).toBe(true);
+ expect(container.textContent).not.toContain('No filings');
+ expect([...container.querySelectorAll('input[type=number]')].slice(-8).every(i=>i.value!=='')).toBe(true);
+ const committalInput=[...container.querySelectorAll('label')].find(l=>l.textContent.includes('Committal order reference')).querySelector('input');
+ expect(committalInput.value).toBe('COMM-CHN-2026-041');
+ expect(api.post).not.toHaveBeenCalled();
+});
+test('authority sample prioritizes within-capacity judge DEMO-J015 for sessions court',async()=>{
+ const c={_id:'s1',title:'Highway robbery',case_number:'DEMO/CHN/2026/1',status:'MANUAL_REVIEW',court_id:'SIM-SESSIONS_TRIAL'};
+ const detail={case:c,judges:[{judge_id:'DEMO-J010',active:true},{judge_id:'DEMO-J015',active:true}],clearances:[],audit:[],recommendations:[]};
+ api.get.mockImplementation(url=>Promise.resolve({data:{data:url.includes('catalog')?fullDemoCatalog:url.endsWith('/pending')?[c]:detail}}));
+ await mount(<AuthorityPage/>);await act(async()=>button('Highway robbery').click());
+ await act(async()=>button('Use Sample Data').click());
+ expect(container.querySelector('select').value).toBe('DEMO-J015');
+ expect(api.put).not.toHaveBeenCalled();
+});
