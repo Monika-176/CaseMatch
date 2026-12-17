@@ -4,6 +4,7 @@ from fastapi import FastAPI,HTTPException,Header,Depends
 from pydantic import BaseModel,Field,ConfigDict
 from engine import classify,complexity,recommend_snapshot,model
 from scheduler import optimize_schedule,validate_edits
+from retrieval import search_documents
 
 @asynccontextmanager
 async def lifespan(app):
@@ -58,3 +59,11 @@ def schedule_optimize(x:ScheduleOptimizeInput):
 def schedule_validate(x:ScheduleValidateInput):
  try:return validate_edits(x.model_dump())
  except (ValueError,KeyError,TypeError) as e:raise HTTPException(422,'Invalid edit validation input: '+str(e))
+class RetrievalSearchInput(BaseModel):
+ model_config=ConfigDict(extra='allow')
+ query:str=''
+ documents:list[dict]=[]
+@app.post('/retrieval/search',dependencies=[Depends(internal)])
+def retrieval_search(x:RetrievalSearchInput):
+ try:return {'results':search_documents(x.query,x.documents)}
+ except (ValueError,KeyError,TypeError) as e:raise HTTPException(422,'Invalid retrieval search input: '+str(e))

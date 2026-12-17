@@ -7,6 +7,7 @@ import LoginPage, { QuickLoginPage } from './pages/LoginPage';
 import ProfilePage from './pages/ProfilePage';
 import CaseDetailsPage from './pages/CaseDetailsPage';
 import { JudgeCasesPage, JudgeHearingsPage } from './pages/JudgePages';
+import CriminalHistoryPage from './pages/CriminalHistoryPage';
 import { NotificationsPage } from './pages/SharedPages';
 import { FeatureHome, FilingPage, PartyCases, RegistryPage, AuthorityPage } from './pages/Feature1Pages';
 function Guard({children,roles,permission}){const {user,loading}=useAuth();if(loading)return <Spinner/>;if(!user)return <Navigate to="/" replace/>;if((roles&&!roles.includes(user.role))||(permission&&!user.permissions?.includes(permission)))return <Navigate to="/dashboard" replace/>;return <Layout>{children}</Layout>;}
@@ -24,6 +25,7 @@ function AppRoutes(){const {user,loading}=useAuth();if(loading)return <Spinner/>
 <Route path="/authority" element={<Guard roles={['authority']} permission="allocation:approve"><AuthorityPage/></Guard>}/>
 <Route path="/cases/:caseNumber" element={<Guard roles={['citizen','lawyer','judge','authorized_filer']}><CaseDetailsPage/></Guard>}/>
 <Route path="/hearings" element={<Guard roles={['judge']}><JudgeHearingsPage/></Guard>}/>
+<Route path="/criminal-history" element={<Guard roles={['judge']}><CriminalHistoryPage/></Guard>}/>
 <Route path="*" element={<Navigate to="/dashboard" replace/>}/>
 </Routes>;}
 export default function App(){return <AuthProvider><BrowserRouter><AppRoutes/></BrowserRouter></AuthProvider>;}
