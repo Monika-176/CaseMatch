@@ -73,11 +73,35 @@ function Documents({c,refresh,canEdit=false,run}){
  const download=d=>run(async()=>{const r=await api.get(`/cases/${c._id}/documents/${d._id}`,{responseType:'blob'});const url=URL.createObjectURL(r.data);const a=document.createElement('a');a.href=url;a.download=d.originalname;a.click();URL.revokeObjectURL(url);});
  return <div className="gap-y"><h3>Authorized documents</h3>{!(c.documents||[]).length&&<p>No attachments.</p>}{(c.documents||[]).map(d=><Button key={d._id} onClick={()=>download(d)}>{d.originalname}</Button>)}{canEdit&&<><Field label="Private attachment (PDF or text, max 2 MB)"><input type="file" accept=".pdf,.txt" onChange={e=>setFile(e.target.files[0])}/></Field><Button disabled={!file} onClick={upload}>Attach document</Button></>}</div>;
 }
+function samplePropertyFiling() {
+ return {
+  ...emptyForm(),
+  title: 'A. Raman v. S. Iyer — boundary and access dispute',
+  description: 'A. Raman alleges that a rebuilt compound wall on S. Iyer’s adjoining plot in Velachery blocks their shared access strip. Raman seeks a boundary declaration and an injunction.',
+  requested_court_id: 'SIM-CIVIL_TRIAL',
+  category: 'CIVIL',
+  subcategory: 'property dispute',
+  statutory_provisions: 'Adjoining residential plots in Velachery, Chennai. Sale deeds and a survey sketch identify the disputed boundary.',
+  claim_value_inr: '2500000',
+  complexity_inputs: { parties: 2, witnesses: 3, documents: 8, issues: 3, charges: 0, expert_evidence: 1, related_cases: 0, stage_code: 0 },
+ };
+}
 export function FilingPage(){
  const {catalog,error:catalogError}=useCatalog();const [form,set]=useState(emptyForm);const [lawyers,setLawyers]=useState([]);const [lawyer,setLawyer]=useState('');const [error,setError]=useState('');const [busy,setBusy]=useState(false);const [created,setCreated]=useState(null);
  useEffect(()=>{api.get('/lawyers').then(r=>setLawyers(r.data.data)).catch(e=>setError(message(e)));},[]);
  if(!catalog)return <><ErrorBox error={catalogError}/>{!catalogError&&<Spinner/>}</>;
- return <Panel title="Create filing"><p className="text-muted">Submitting a filing records it in CaseMatch only.</p><ErrorBox error={error}/>{created?<><p>Draft created: {created.filing_reference}</p><p>{lawyer?'Your optional lawyer request is pending.':'Review the draft before submitting it.'}</p><Link className="btn btn-gold" to="/my-cases">Review, attach documents and submit</Link></>:<form onSubmit={async e=>{e.preventDefault();setBusy(true);setError('');try{const body=normalize(form);if(lawyer)body.lawyer_id=lawyer;const r=await api.post('/cases',body);setCreated(r.data.data);}catch(e){setError(message(e));}finally{setBusy(false);}}}><FilingFields form={form} set={set} catalog={catalog}/><Field label="Optional lawyer"><select value={lawyer} onChange={e=>setLawyer(e.target.value)}><option value="">Direct filing — no lawyer request</option>{lawyers.map(l=><option key={l._id} value={l._id}>{l.source === 'SYNTHETIC' ? 'Test advocate' : l.name} · {l.specialization||'Advocate'}</option>)}</select></Field><button className="btn btn-gold" disabled={busy}>{busy?'Saving…':'Save draft'}</button></form>}</Panel>;
+ return <Panel title="Create filing"><p className="text-muted">Submitting a filing records it in CaseMatch only.</p>{!created && <Button disabled={busy} onClick={() => {
+  if (!catalog.courts.some(c => c.court_id === 'SIM-CIVIL_TRIAL') ||
+      !catalog.categories.some(c => c.category === 'CIVIL' && c.subcategory === 'property dispute' && c.proceeding === 'ORIGINAL')) {
+   setError('The civil property filing route is unavailable in this catalog.');
+   return;
+  }
+  if ((JSON.stringify(form) !== JSON.stringify(emptyForm()) || lawyer) &&
+      !window.confirm('Replace the current filing details with the sample case?')) return;
+  set(samplePropertyFiling());
+  setLawyer('');
+  setError('');
+ }}>Use sample data</Button>}<ErrorBox error={error}/>{created?<><p>Draft created: {created.filing_reference}</p><p>{lawyer?'Your optional lawyer request is pending.':'Review the draft before submitting it.'}</p><Link className="btn btn-gold" to="/my-cases">Review, attach documents and submit</Link></>:<form onSubmit={async e=>{e.preventDefault();setBusy(true);setError('');try{const body=normalize(form);if(lawyer)body.lawyer_id=lawyer;const r=await api.post('/cases',body);setCreated(r.data.data);}catch(e){setError(message(e));}finally{setBusy(false);}}}><FilingFields form={form} set={set} catalog={catalog}/><Field label="Optional lawyer"><select value={lawyer} onChange={e=>setLawyer(e.target.value)}><option value="">Direct filing — no lawyer request</option>{lawyers.map(l=><option key={l._id} value={l._id}>{l.source === 'SYNTHETIC' ? 'Test advocate' : l.name} · {l.specialization||'Advocate'}</option>)}</select></Field><button className="btn btn-gold" disabled={busy}>{busy?'Saving…':'Save draft'}</button></form>}</Panel>;
 }
 export function PartyCases({requests=false}){
  const {user}=useAuth();const {catalog,error:catalogError}=useCatalog();const [cases,setCases]=useState([]);const [selected,setSelected]=useState(null);const [form,setForm]=useState(null);const [error,setError]=useState('');const [busy,setBusy]=useState(false);const [loading,setLoading]=useState(true);const [lawyerId,setLawyerId]=useState('');const [lawyers,setLawyers]=useState([]);const [why,setWhy]=useState('');
