@@ -5,6 +5,7 @@ from pydantic import BaseModel,Field,ConfigDict
 from engine import classify,complexity,recommend_snapshot,model
 from scheduler import optimize_schedule,validate_edits
 from retrieval import search_documents
+from precedents import hybrid_search
 
 @asynccontextmanager
 async def lifespan(app):
@@ -67,3 +68,13 @@ class RetrievalSearchInput(BaseModel):
 def retrieval_search(x:RetrievalSearchInput):
  try:return {'results':search_documents(x.query,x.documents)}
  except (ValueError,KeyError,TypeError) as e:raise HTTPException(422,'Invalid retrieval search input: '+str(e))
+class PrecedentSearchInput(BaseModel):
+ model_config=ConfigDict(extra='allow')
+ description:str=Field(min_length=1,max_length=10000)
+ precedents:list[dict]=[]
+ filters:dict={}
+ top_k:int=Field(default=6,ge=1,le=20)
+@app.post('/precedents/search',dependencies=[Depends(internal)])
+def precedent_search(x:PrecedentSearchInput):
+ try:return hybrid_search(x.description,x.precedents,x.filters,x.top_k)
+ except (ValueError,KeyError,TypeError) as e:raise HTTPException(422,'Invalid precedent search input: '+str(e))
