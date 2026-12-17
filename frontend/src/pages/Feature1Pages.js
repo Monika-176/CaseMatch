@@ -101,7 +101,7 @@ export function FilingPage(){
   set(samplePropertyFiling());
   setLawyer('');
   setError('');
- }}>Use sample data</Button>}<ErrorBox error={error}/>{created?<><p>Draft created: {created.filing_reference}</p><p>{lawyer?'Your optional lawyer request is pending.':'Review the draft before submitting it.'}</p><Link className="btn btn-gold" to="/my-cases">Review, attach documents and submit</Link></>:<form onSubmit={async e=>{e.preventDefault();setBusy(true);setError('');try{const body=normalize(form);if(lawyer)body.lawyer_id=lawyer;const r=await api.post('/cases',body);setCreated(r.data.data);}catch(e){setError(message(e));}finally{setBusy(false);}}}><FilingFields form={form} set={set} catalog={catalog}/><Field label="Optional lawyer"><select value={lawyer} onChange={e=>setLawyer(e.target.value)}><option value="">Direct filing — no lawyer request</option>{lawyers.map(l=><option key={l._id} value={l._id}>{l.source === 'SYNTHETIC' ? 'Test advocate' : l.name} · {l.specialization||'Advocate'}</option>)}</select></Field><button className="btn btn-gold" disabled={busy}>{busy?'Saving…':'Save draft'}</button></form>}</Panel>;
+ }}>Use Sample Data</Button>}<ErrorBox error={error}/>{created?<><p>Draft created: {created.filing_reference}</p><p>{lawyer?'Your optional lawyer request is pending.':'Review the draft before submitting it.'}</p><Link className="btn btn-gold" to="/my-cases">Review, attach documents and submit</Link></>:<form onSubmit={async e=>{e.preventDefault();setBusy(true);setError('');try{const body=normalize(form);if(lawyer)body.lawyer_id=lawyer;const r=await api.post('/cases',body);setCreated(r.data.data);}catch(e){setError(message(e));}finally{setBusy(false);}}}><FilingFields form={form} set={set} catalog={catalog}/><Field label="Optional lawyer"><select value={lawyer} onChange={e=>setLawyer(e.target.value)}><option value="">Direct filing — no lawyer request</option>{lawyers.map(l=><option key={l._id} value={l._id}>{l.source === 'SYNTHETIC' ? 'Test advocate' : l.name} · {l.specialization||'Advocate'}</option>)}</select></Field><button className="btn btn-gold" disabled={busy}>{busy?'Saving…':'Save draft'}</button></form>}</Panel>;
 }
 export function PartyCases({requests=false}){
  const {user}=useAuth();const {catalog,error:catalogError}=useCatalog();const [cases,setCases]=useState([]);const [selected,setSelected]=useState(null);const [form,setForm]=useState(null);const [error,setError]=useState('');const [busy,setBusy]=useState(false);const [loading,setLoading]=useState(true);const [lawyerId,setLawyerId]=useState('');const [lawyers,setLawyers]=useState([]);const [why,setWhy]=useState('');
@@ -112,7 +112,17 @@ export function PartyCases({requests=false}){
  const c=selected;const canEdit=c&&editable(c)&&(user.role!=='lawyer'||c.lawyer_request_status==='ACCEPTED');
  return <div className="f1-columns"><Panel title={requests?'Client case requests':'My cases'}><ErrorBox error={error||catalogError}/>{loading?<Spinner/>:!cases.length?<p>{error ? null : 'No cases found.'}</p>:<div className="gap-y">{cases.map(x=><Button key={x._id} onClick={()=>choose(x)}><span>{x.title} · {x.workflow_status||x.status}<br/><small>{x.case_number||x.filing_reference}</small></span></Button>)}</div>}{user.role==='citizen'&&<Link className="btn btn-gold" to="/file-case">New filing</Link>}</Panel>
  {c&&<Panel title={c.title}><fieldset disabled={busy} className="f1-fieldset"><p><Badge>{c.workflow_status||c.status}</Badge> · Lawyer request: {c.lawyer_request_status||'Legacy'}</p><p>Case ID: {c.case_id||'Legacy'}</p><p>Allocated judge: {c.judge_id?.name||c.assigned_judge_id||'Awaiting authorized allocation'}</p>{c.defect_reasons&&<div className="f1-error">Registry defects: {c.defect_reasons}</div>}
- {canEdit&&catalog&&form?<><FilingFields form={form} set={setForm} catalog={catalog}/><div className="f1-actions"><Button onClick={()=>run(async()=>{await api.patch(`/cases/${c._id}`,{...normalize(form),caseVersion:c.version});await load();})}>Save corrections</Button><Button kind="btn-gold" onClick={()=>run(async()=>{if(!window.confirm('Submit the saved filing for registry scrutiny?'))return;await api.post(`/cases/${c._id}/submit`,{caseVersion:c.version});await load();})}>Submit saved filing</Button></div></>:<p>{c.description}</p>}
+ {canEdit&&catalog&&form?<><Button onClick={() => {
+  if (!catalog.courts.some(row => row.court_id === 'SIM-CIVIL_TRIAL') ||
+      !catalog.categories.some(row => row.category === 'CIVIL' && row.subcategory === 'property dispute' && row.proceeding === 'ORIGINAL')) {
+   setError('The civil property filing route is unavailable in this catalog.');
+   return;
+  }
+  if (window.confirm('Replace the editable filing fields with the sample property case?')) {
+   setForm(samplePropertyFiling());
+   setError('');
+  }
+ }}>Use Sample Data</Button><FilingFields form={form} set={setForm} catalog={catalog}/><div className="f1-actions"><Button onClick={()=>run(async()=>{await api.patch(`/cases/${c._id}`,{...normalize(form),caseVersion:c.version});await load();})}>Save corrections</Button><Button kind="btn-gold" onClick={()=>run(async()=>{if(!window.confirm('Submit the saved filing for registry scrutiny?'))return;await api.post(`/cases/${c._id}/submit`,{caseVersion:c.version});await load();})}>Submit saved filing</Button></div></>:<p>{c.description}</p>}
  {requests&&<><Input label="Reason for declining request" value={why} onChange={setWhy}/><div className="f1-actions"><Button onClick={()=>run(async()=>{await api.patch(`/cases/${c._id}/lawyer-accept`,{});await load();})}>Accept request</Button><Button onClick={()=>run(async()=>{await api.patch(`/cases/${c._id}/lawyer-reject`,{reason:why});await load();})}>Decline request</Button></div></>}
  {user.role==='citizen'&&(c.workflow_status||c.status)==='DRAFT'&&<><Field label="Request another lawyer"><select value={lawyerId} onChange={e=>setLawyerId(e.target.value)}><option value="">Select lawyer</option>{lawyers.map(l=><option key={l._id} value={l._id}>{l.source === 'SYNTHETIC' ? 'Test advocate' : l.name}</option>)}</select></Field><Button disabled={!lawyerId} onClick={()=>run(async()=>{await api.post(`/cases/${c._id}/request-lawyer`,{lawyer_id:lawyerId,caseVersion:c.version});await load();})}>Send lawyer request</Button></>}
  <Documents c={c} refresh={load} canEdit={canEdit} run={run}/><History c={c}/>{c.case_number&&<Link to={'/cases/'+encodeURIComponent(c.case_number)}>View hearings and final order</Link>}{c.judgment&&<p><strong>Final order:</strong> {c.judgment}</p>}
@@ -122,19 +132,35 @@ function ReviewEditor({c,catalog,run,refresh}){
  const [form,set]=useState(()=>({...emptyForm(),...c,court_id:c.court_id||c.requested_court_id,complexity_inputs:c.complexity_inputs||emptyForm().complexity_inputs,scrutiny_checklist:c.scrutiny_checklist||{},jurisdiction_basis:c.jurisdiction_basis||{},committal_verified:c.committal_verified||false,committal_order_ref:c.committal_order_ref||''}));
  const [why,setWhy]=useState('');const [recommendation,setRecommendation]=useState(null);
  function fillReview() {
-  if ((Object.values(form.jurisdiction_basis || {}).some(Boolean) || why) && !window.confirm('Replace the jurisdiction notes and review reason?')) return;
-  set(prev => ({...prev, jurisdiction_basis: {
-   territorial: 'District recorded on filing: ' + c.district,
-   subject: form.category + ' / ' + form.subcategory,
-   monetary: form.claim_value_inr === '' || form.claim_value_inr == null ? 'No monetary claim value recorded.' : 'Recorded claim value: INR ' + form.claim_value_inr + '.',
-   competence: form.proceeding + ' proceeding submitted for review in ' + form.court_id + '.',
-  }}));
-  setWhy('Reviewed the filing particulars and jurisdiction entries for ' + form.court_id + '.');
+  const sample = samplePropertyFiling();
+  if (!catalog.courts.some(row => row.court_id === sample.requested_court_id) ||
+      !catalog.categories.some(row => row.category === sample.category && row.subcategory === sample.subcategory && row.proceeding === sample.proceeding)) return;
+  if (!window.confirm('Fill the civil property review and mark all six scrutiny checks? Review before registering.')) return;
+  set(prev => ({
+   ...prev,
+   court_id: sample.requested_court_id,
+   category: sample.category,
+   subcategory: sample.subcategory,
+   proceeding: sample.proceeding,
+   statutory_provisions: sample.statutory_provisions,
+   claim_value_inr: sample.claim_value_inr,
+   complexity_inputs: sample.complexity_inputs,
+   original_case_id: '', original_order_ref: '', police_station_code: '',
+   committal_verified: false, committal_order_ref: '',
+   scrutiny_checklist: Object.fromEntries(CHECKS.map(key => [key, true])),
+   jurisdiction_basis: {
+    territorial: 'The adjoining plots are in Velachery, Chennai.',
+    subject: 'Civil suit concerning the boundary and access between adjoining plots.',
+    monetary: 'The filing records a claim value of INR 2,500,000.',
+    competence: 'Original property dispute within the Chennai civil trial group.',
+   },
+  }));
+  setWhy('Reviewed the civil property filing, jurisdiction particulars and complexity inputs.');
  }
  const post=(action,extra={})=>run(async()=>{const r=await api.post(`/registry/cases/${c._id}/${action}`,{caseVersion:c.version,...extra});if(action==='recommend')setRecommendation(r.data.data);await refresh();});
  const submit=()=>{const keys=['court_id','category','subcategory','proceeding','police_station_code','claim_value_inr','original_case_id','original_order_ref','committal_verified','committal_order_ref','statutory_provisions','jurisdiction_basis','complexity_inputs','scrutiny_checklist'];const normalized=normalize(form);post('verify-register',{...Object.fromEntries(keys.map(k=>[k,normalized[k]])),reason:why});};
  return <div className="gap-y"><p>{c.description}</p><p>{c.case_number||c.filing_reference} · {c.status} · {c.rule_version||'Unverified route'}</p><Documents c={c} refresh={refresh} run={run}/><History c={c}/>
- {['SUBMITTED','UNDER_SCRUTINY','Filed to Court'].includes(c.status)&&<><div className="f1-actions">{c.status!=='UNDER_SCRUTINY'&&<Button onClick={()=>post('start')}>Start scrutiny</Button>}<Button onClick={()=>post('classify')}>Suggest category with ML</Button></div>{c.category_suggestion&&<div className="demo-banner">Suggestion: {c.category_suggestion.suggested_category} · model score {c.category_suggestion.model_score.toFixed(3)}. This is not calibrated certainty. Confirm or correct the category below.</div>}<FilingFields form={form} set={set} catalog={catalog} registry/><h3>Verified evidence and scrutiny</h3><Button onClick={fillReview}>Use sample data</Button><div className="f1-grid">{['territorial','subject','monetary','competence'].map(k=><Input key={k} label={k+' jurisdiction evidence'} value={form.jurisdiction_basis[k]} onChange={v=>set(p=>({...p,jurisdiction_basis:{...p.jurisdiction_basis,[k]:v}}))}/>)}<Input label="Committal order reference (sessions trial)" value={form.committal_order_ref} onChange={v=>set(p=>({...p,committal_order_ref:v}))}/><label><input type="checkbox" checked={form.committal_verified} onChange={e=>set(p=>({...p,committal_verified:e.target.checked}))}/> Committal order verified</label>{CHECKS.map(k=><label key={k}><input type="checkbox" checked={!!form.scrutiny_checklist[k]} onChange={e=>set(p=>({...p,scrutiny_checklist:{...p.scrutiny_checklist,[k]:e.target.checked}}))}/> {k} checked</label>)}</div></>}
+ {['SUBMITTED','UNDER_SCRUTINY','Filed to Court'].includes(c.status)&&<><div className="f1-actions">{c.status!=='UNDER_SCRUTINY'&&<Button onClick={()=>post('start')}>Start scrutiny</Button>}<Button onClick={()=>post('classify')}>Suggest category with ML</Button></div>{c.category_suggestion&&<div className="demo-banner">Suggestion: {c.category_suggestion.suggested_category} · model score {c.category_suggestion.model_score.toFixed(3)}. This is not calibrated certainty. Confirm or correct the category below.</div>}<FilingFields form={form} set={set} catalog={catalog} registry/><h3>Verified evidence and scrutiny</h3><Button disabled={c.requested_court_id !== samplePropertyFiling().requested_court_id || c.title !== samplePropertyFiling().title} onClick={fillReview}>Use Sample Data</Button><div className="f1-grid">{['territorial','subject','monetary','competence'].map(k=><Input key={k} label={k+' jurisdiction evidence'} value={form.jurisdiction_basis[k]} onChange={v=>set(p=>({...p,jurisdiction_basis:{...p.jurisdiction_basis,[k]:v}}))}/>)}<Input label="Committal order reference (sessions trial)" value={form.committal_order_ref} onChange={v=>set(p=>({...p,committal_order_ref:v}))}/><label><input type="checkbox" checked={form.committal_verified} onChange={e=>set(p=>({...p,committal_verified:e.target.checked}))}/> Committal order verified</label>{CHECKS.map(k=><label key={k}><input type="checkbox" checked={!!form.scrutiny_checklist[k]} onChange={e=>set(p=>({...p,scrutiny_checklist:{...p.scrutiny_checklist,[k]:e.target.checked}}))}/> {k} checked</label>)}</div></>}
  <Input label="Review reason / defects / referral explanation" value={why} onChange={setWhy}/><div className="f1-actions">{['SUBMITTED','UNDER_SCRUTINY'].includes(c.status)&&<Button kind="btn-gold" onClick={()=>{if(window.confirm('Register this verified filing? No judge will be assigned yet.'))submit();}}>Verify and register</Button>}{['SUBMITTED','UNDER_SCRUTINY','MANUAL_REVIEW','REGISTERED'].includes(c.status)&&<Button onClick={()=>post('return-defects',{reason:why})}>Return defects</Button>}{['REGISTERED','AUTHORITY_REVIEW','MANUAL_REVIEW'].includes(c.status)&&c.registry_verified&&<Button kind="btn-gold" onClick={()=>post('recommend')}>Generate fresh recommendation</Button>}<Button onClick={()=>post('manual-review',{reason:why})}>Refer for manual review</Button></div>
  {recommendation&&<RecommendationDetails run={recommendation}/>}
  </div>;
@@ -161,17 +187,26 @@ export function AuthorityPage(){
  useEffect(()=>{load().catch(e=>setError(message(e))).finally(()=>setLoading(false));},[load]);
  const select=async id=>{const r=await api.get(`/authority/cases/${id}/recommendations`);setDetail(r.data.data);setChosen('');setReason('');setClearJudge('');setClearStatus('UNKNOWN');};
  async function run(fn){setBusy(true);setError('');try{await fn();}catch(e){setError(message(e));}finally{setBusy(false);}}
- function fillReason() {
-  if (reason && !window.confirm('Replace the current review reason?')) return;
-  const reasons = {
-   CLEAR: 'Reviewed the parties and available conflict records. No conflict identified.',
-   BLOCK: 'Conflict identified during review of the parties and candidate.',
-   UNKNOWN: 'Available information is insufficient to confirm clearance.',
-  };
-  setReason(chosen ? 'Selected ' + chosen + ' after reviewing eligibility, workload and roster details.' : reasons[clearStatus]);
+ function fillAuthoritySample() {
+  setError('');
+  if (latest?.status === 'READY' && !clearJudge) {
+   const candidate = latest.result?.recommendations?.find(j => !j.reason_codes?.includes('CAPACITY_REVIEW_REQUIRED'));
+   if (!candidate) { setError('No recommended judge is available for approval.'); return; }
+   setChosen(candidate.judge_id);
+   setReason('Selected ' + candidate.judge_id + ' after reviewing the current recommendation and roster.');
+   return;
+  }
+  const candidate = detail.judges.find(j => j.active !== false &&
+   (!clearJudge || j.judge_id === clearJudge) &&
+   !detail.clearances.some(entry => entry.judge_id === j.judge_id && entry.status !== 'UNKNOWN'));
+  if (!candidate) { setError('No unreviewed candidate available. Generate a fresh recommendation in Registry after clearance review.'); return; }
+  setChosen('');
+  setClearJudge(candidate.judge_id);
+  setClearStatus('CLEAR');
+  setReason('Reviewed the parties and available conflict records for ' + candidate.judge_id + '. No conflict identified.');
  }
  const c=detail?.case;const latest=detail?.recommendations[0];
- return <div className="gap-y"><ErrorBox error={error}/><div className="f1-columns"><Panel title="Competent Judicial Authority"><p>Only explicitly authorized courts are shown. Registry and authority use separate accounts.</p>{loading?<Spinner/>:!cases.length?<p>{error ? null : 'No registered cases awaiting review.'}</p>:<div className="gap-y">{cases.map(x=><Button key={x._id} onClick={()=>run(()=>select(x._id))}>{x.title} · {x.status}</Button>)}</div>}</Panel>{detail&&<Panel title={c.case_number}><fieldset className="f1-fieldset" disabled={busy}><p>{c.title} · {c.category} / {c.subcategory} · {c.proceeding}</p><p>{c.court_id} · Case version {c.version}</p><History c={c}/><h3>Explicit conflict review</h3><p>Review each candidate individually. Missing clearance is UNKNOWN. Known blocks cannot be overridden.</p><Field label="Candidate judge"><select value={clearJudge} onChange={e=>{setClearJudge(e.target.value);setChosen('');setReason('');setClearStatus('UNKNOWN');}}><option value="">Select candidate for review</option>{detail.judges.map(j=><option key={j.judge_id} value={j.judge_id}>{j.judge_id} · {detail.clearances.find(x=>x.judge_id===j.judge_id)?.status||'UNKNOWN'}</option>)}</select></Field><Field label="Clearance decision"><select value={clearStatus} onChange={e=>{setClearStatus(e.target.value);setChosen('');setReason('');}}><option>UNKNOWN</option><option>CLEAR</option><option>BLOCK</option></select></Field><Button onClick={fillReason}>Use sample data</Button><Input label="Reason (required for clearance, return, tied or non-top choice)" value={reason} onChange={setReason}/><Button disabled={!clearJudge||!reason.trim()} onClick={()=>run(async()=>{await api.put(`/authority/cases/${c._id}/clearances/${clearJudge}`,{status:clearStatus,reason,caseVersion:c.version});await select(c._id);await load();})}>Save individual conflict review</Button>
+ return <div className="gap-y"><ErrorBox error={error}/><div className="f1-columns"><Panel title="Competent Judicial Authority"><p>Only explicitly authorized courts are shown. Registry and authority use separate accounts.</p>{loading?<Spinner/>:!cases.length?<p>{error ? null : 'No registered cases awaiting review.'}</p>:<div className="gap-y">{cases.map(x=><Button key={x._id} onClick={()=>run(()=>select(x._id))}>{x.title} · {x.status}</Button>)}</div>}</Panel>{detail&&<Panel title={c.case_number}><fieldset className="f1-fieldset" disabled={busy}><p>{c.title} · {c.category} / {c.subcategory} · {c.proceeding}</p><p>{c.court_id} · Case version {c.version}</p><History c={c}/><h3>Explicit conflict review</h3><p>Review each candidate individually. Missing clearance is UNKNOWN. Known blocks cannot be overridden.</p><Field label="Candidate judge"><select value={clearJudge} onChange={e=>{setClearJudge(e.target.value);setChosen('');setReason('');setClearStatus('UNKNOWN');}}><option value="">Select candidate for review</option>{detail.judges.map(j=><option key={j.judge_id} value={j.judge_id}>{j.judge_id} · {detail.clearances.find(x=>x.judge_id===j.judge_id)?.status||'UNKNOWN'}</option>)}</select></Field><Field label="Clearance decision"><select value={clearStatus} onChange={e=>{setClearStatus(e.target.value);setChosen('');setReason('');}}><option>UNKNOWN</option><option>CLEAR</option><option>BLOCK</option></select></Field><Button onClick={fillAuthoritySample}>Use Sample Data</Button><Input label="Reason (required for clearance, return, tied or non-top choice)" value={reason} onChange={setReason}/><Button disabled={!clearJudge||!reason.trim()} onClick={()=>run(async()=>{await api.put(`/authority/cases/${c._id}/clearances/${clearJudge}`,{status:clearStatus,reason,caseVersion:c.version});await select(c._id);await load();})}>Save individual conflict review</Button>
  {latest?<RecommendationDetails run={latest} selected={chosen} onSelect={id=>{setChosen(id);setReason('');setClearJudge('');}}/>:<p>No recommendation yet. After clearance review, the registry generates a recommendation.</p>}
  <div className="f1-actions"><Button kind="btn-gold" disabled={!chosen||latest?.status!=='READY'} onClick={()=>run(async()=>{if(!window.confirm(`Approve allocation to ${chosen}?`))return;await api.post(`/authority/cases/${c._id}/approve`,{recommendationId:latest.recommendation_id,judgeId:chosen,caseVersion:c.version,reason,idempotencyKey:crypto.randomUUID()});setDetail(null);await load();})}>Approve allocation</Button><Button disabled={!reason.trim()} onClick={()=>run(async()=>{await api.post(`/authority/cases/${c._id}/return`,{reason,caseVersion:c.version});await select(c._id);await load();})}>Return / refer exception</Button></div><details><summary>Restricted audit trail</summary><ol>{detail.audit.map(a=><li key={a._id}>{new Date(a.timestamp).toLocaleString()} · {a.actor_role} · {a.action}: {a.reason}</li>)}</ol></details></fieldset>{busy&&<p role="status">Checking current eligibility and saving…</p>}</Panel>}</div></div>;
 }
