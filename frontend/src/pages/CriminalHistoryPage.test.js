@@ -138,7 +138,7 @@ test('retrieves chronological convictions by Aadhaar and switches to document re
   expect(container.textContent).toContain('IX Metropolitan Magistrate Court, Saidapet');
   expect(container.textContent).toContain('1 year simple imprisonment');
 
-  await act(async () => btn('3.2 Criminal Case Document Retrieval').click());
+  await act(async () => btn('Criminal Case Document Retrieval').click());
   const qInput = container.querySelector('#doc-nlp-query');
   await act(async () => Simulate.change(qInput, { target: { value: 'gold burglary' } }));
   await act(async () => btn('Retrieve Case Documents').click());

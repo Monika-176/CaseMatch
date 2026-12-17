@@ -267,7 +267,7 @@ export default function CriminalHistoryPage() {
             className={`btn ${tab === 'convictions' ? 'btn-gold' : 'btn-outline'}`}
             onClick={() => setTab('convictions')}
           >
-            3.1 Previous Conviction History
+            Previous Conviction History
           </button>
           <button
             type="button"
@@ -276,7 +276,7 @@ export default function CriminalHistoryPage() {
             className={`btn ${tab === 'documents' ? 'btn-gold' : 'btn-outline'}`}
             onClick={() => setTab('documents')}
           >
-            3.2 Criminal Case Document Retrieval
+            Criminal Case Document Retrieval
           </button>
         </div>
 
