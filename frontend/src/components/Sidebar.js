@@ -11,7 +11,7 @@ const NAV={
  authorized_filer:[common[0],{to:'/file-case',icon:'file',label:'Controlled Filing'},{to:'/my-cases',icon:'folder',label:'My Filings'},common[1]],
  registry:[common[0],{to:'/registry',icon:'court',label:'Registry / Scrutiny'},common[1]],
  authority:[common[0],{to:'/authority',icon:'scales',label:'Allocation Review'},common[1]],
- judge:[{to:'/my-cases',icon:'folder',label:'Assigned Cases'},{to:'/hearings',icon:'calendar',label:'Hearings & Calendar'},{to:'/criminal-history',icon:'book',label:'Criminal History'},{to:'/similar-cases',icon:'scales',label:'Similar Cases'},common[1]],
+ judge:[{to:'/my-cases',icon:'folder',label:'Assigned Cases'},{to:'/hearings',icon:'calendar',label:'Hearings & Calendar'},{to:'/daily-summaries',icon:'file',label:'Daily Summaries'},{to:'/criminal-history',icon:'book',label:'Criminal History'},{to:'/similar-cases',icon:'scales',label:'Similar Cases'},common[1]],
  court_manager:common,principal_judge:common
 };
 const ROLE_LABELS={citizen:'Citizen',lawyer:'Advocate',authorized_filer:'Authorized Filer',registry:'Court Registry / Scrutiny',authority:'Competent Judicial Authority',judge:'Judge',court_manager:'Court Manager',principal_judge:'Principal Judge'};

@@ -7,6 +7,7 @@ from scheduler import optimize_schedule,validate_edits
 from retrieval import search_documents
 from precedents import hybrid_search
 from priority import evaluate_priorities
+from summarizer import extract_document_text,summarize_case_proceeding,build_daily_report
 
 @asynccontextmanager
 async def lifespan(app):
@@ -88,3 +89,34 @@ class PriorityEvalInput(BaseModel):
 def priority_evaluate(x:PriorityEvalInput):
  try:return evaluate_priorities(x.model_dump())
  except (ValueError,KeyError,TypeError) as e:raise HTTPException(422,'Invalid priority input: '+str(e))
+class ExtractDocInput(BaseModel):
+ model_config=ConfigDict(extra='allow')
+ filename:str
+ mimetype:str=''
+ content_base64:str
+class SummarizeCaseInput(BaseModel):
+ model_config=ConfigDict(extra='allow')
+ case_number:str=''
+ hearing_date:str=''
+ case_stage:str=''
+ case_status:str=''
+ next_hearing:str=''
+ sources:list[dict]=[]
+ disable_llm:bool=False
+class DailyReportInput(BaseModel):
+ model_config=ConfigDict(extra='allow')
+ report_date:str
+ court_name:str=''
+ summaries:list[dict]=[]
+@app.post('/summarize/extract',dependencies=[Depends(internal)])
+def summarize_extract(x:ExtractDocInput):
+ try:return extract_document_text(x.filename,x.mimetype,x.content_base64)
+ except (ValueError,KeyError,TypeError) as e:raise HTTPException(422,'Invalid document extraction input: '+str(e))
+@app.post('/summarize/case',dependencies=[Depends(internal)])
+def summarize_case(x:SummarizeCaseInput):
+ try:return summarize_case_proceeding(x.model_dump())
+ except (ValueError,KeyError,TypeError) as e:raise HTTPException(422,'Invalid case summary input: '+str(e))
+@app.post('/summarize/daily-report',dependencies=[Depends(internal)])
+def summarize_daily_report(x:DailyReportInput):
+ try:return build_daily_report(x.report_date,x.court_name,x.summaries)
+ except (ValueError,KeyError,TypeError) as e:raise HTTPException(422,'Invalid daily report input: '+str(e))

@@ -22,6 +22,7 @@ const PAGE_TITLES = {
   '/hearings':     'Hearings & Calendar',
   '/criminal-history': 'Criminal History & Documents',
   '/similar-cases': 'Similar Case & Judgment Retrieval',
+  '/daily-summaries': 'Automatic Daily Case Summarization',
   '/ai-assist':    'AI Legal Assistant',
   '/leave':        'Leave Request',
   '/leave-review': 'Leave Requests',
